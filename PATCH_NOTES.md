@@ -29,7 +29,7 @@
 - New screen "What my productions need" (pick it like the other farm screens): a row for every input of every
   production of the farm. Inputs a switched-on line needs that are empty are red with a blinking stripe and come
   first, low ones (under 25 % or out within 3 in-game hours) are amber, then the ones with enough; inputs only an
-  off line uses are grey. Each row shows how much it takes to fill up, how long the stock lasts and how much of it
+  off line uses are gray. Each row shows how much it takes to fill up, how long the stock lasts and how much of it
   your silos hold; empty and low inputs are also alerts.
 - Silo Mount, Wall Mount and Hanging: the height can be set again in the monitor's settings ("Height", bottom
   edge 0.5 to 12 m above the ground). The screen still grows upwards from it when you change its size.

@@ -1,5 +1,5 @@
 -- Digital DTM (DTM Mods): the monitor's settings in multiplayer (picked storage, connected silos, screen
--- size, brightness, colours, title). A client sends them to the server, the server applies them and passes
+-- size, brightness, colors, title). A client sends them to the server, the server applies them and passes
 -- them on to everyone, so all players see the same screen.
 
 StorageMonitorSettingsEvent = {}

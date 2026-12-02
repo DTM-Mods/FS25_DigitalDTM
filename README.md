@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <b>A live colour screen next to your silo: how full it is, what's in it and how much room is left, at a glance. And
+  <b>A live color screen next to your silo: how full it is, what's in it and how much room is left, at a glance. And
   screens for your whole farm: fields, weather, vehicles, contracts, pens and productions.</b>
 </p>
 
@@ -34,7 +34,7 @@ pens, all productions, money), today's best prices, or the last in-game day as a
 - **My fields:** the crop on every field and how far it has grown; the fields ready to harvest first, then withered and to
   sow; what each needs: lime, fertilizer, plowing, rolling, weeds; the expected harvest and what it's worth; and how long
   it stays dry (a warning when fields are ready and rain is coming).
-- **Map of my fields:** every field of the farm drawn in the colour of its crop's state, with its number.
+- **Map of my fields:** every field of the farm drawn in the color of its crop's state, with its number.
 - **When to sell:** for every product in your silos the best month on the game's seasonal prices and how much more the
   stock is worth then.
 - **Production profit:** what every running production line earns per in-game hour: outputs at the best price, less the
@@ -62,11 +62,11 @@ pens, all productions, money), today's best prices, or the last in-game day as a
   a message when a product sells for the price you wait for.
 
 - **How full:** the percent in big numbers, green, then amber from 75 % and red from 90 %.
-- **Used, free and total capacity**, and one bar across the screen with every product in its own colour.
+- **Used, free and total capacity**, and one bar across the screen with every product in its own color.
 - **Every product at once** with its amount, a fill bar and its percent. The list adds columns (up to 3) and shrinks
   its text until everything fits, up to 42 products. Only beyond that it pages: by itself, or with Page Up / Page Down in
   front of the screen.
-- **Real product icons:** every product with the game's own icon, in its colour.
+- **Real product icons:** every product with the game's own icon, in its color.
 - **Rates and time left:** how fast a storage fills or empties ("+18,000 l/h") and when it is full or empty; a rate
   per product; which input of a production runs out first; how long the animals' food lasts.
 - **Price board:** switch a screen to prices: the best price for every product in the storage and where to sell it,
@@ -92,7 +92,7 @@ pens, all productions, money), today's best prices, or the last in-game day as a
 - **Any size:** 0.8 to 12 m wide (the Kiosk up to 3 m, the Wall up to 6 m).
 - **Any height:** the Silo Mount, Wall Mount and Hanging models set their bottom edge 0.5 to 12 m above the ground.
 - **Readable at night:** the screen glows; five brightness levels.
-- **Four colour themes:** night blue, green, amber terminal and daylight.
+- **Four color themes:** night blue, green, amber terminal and daylight.
 - **Your own title** on the screen.
 - **Seven models** in the shop under Buildings > Tools, free-standing, on a wall or hanging:
 
@@ -138,7 +138,7 @@ to 6 m), and it is read from further away when bigger.
 </p>
 
 <p align="center">
-  <img src="src/screens/themes.png" alt="The four colour themes" width="100%">
+  <img src="src/screens/themes.png" alt="The four color themes" width="100%">
 </p>
 
 <p align="center">
@@ -189,7 +189,7 @@ to 6 m), and it is read from further away when bigger.
    - **Screen size**: 0.8 to 12 m wide (Kiosk up to 3 m, Wall up to 6 m). The Silo Mount and Wall Mount keep their bottom edge 2 m above the ground
      (Hanging: 2.5 m) and grow upwards; the others grow from the ground, posts and all.
    - **Brightness**: very dim to very bright (screen glow, bars and text).
-   - **Colours**: night blue, green, amber terminal, daylight.
+   - **Colors**: night blue, green, amber terminal, daylight.
    - **Title**: type your own, or leave it empty for the storage's name.
    - **Screen shows**: the storage, prices (the price board), or history (the last in-game day as a chart).
    - **Products shown**: all, or the ones you tick (up to 8); one alone is shown big.
@@ -207,7 +207,7 @@ to 6 m), and it is read from further away when bigger.
   <img src="https://raw.githubusercontent.com/DTM-Mods/.github/main/assets/multiplayer.jpg" alt="Multiplayer" width="100%">
 </p>
 
-- The settings (storage, connected silos, size, brightness, colours, title, screen mode, alerts, nearly full level,
+- The settings (storage, connected silos, size, brightness, colors, title, screen mode, alerts, nearly full level,
   price alert, slideshow) are synced: everyone on the server sees the same, and they are saved with the game. Paging is
   each player's own.
 - A monitor shows the data of the farm that owns it, to everyone who looks at it: a player of another farm visiting
@@ -249,7 +249,7 @@ How it works:
 - **The screen:** the glass uses the game's `glowShader` (`staticLight`) with a baked panel texture per theme
   (`textures/screen_<theme>.dds`, swapped with `setMaterialDiffuseMapFromFile`); `lightControl` is the brightness.
   Text is drawn each frame with `renderText3D`. Bars are copies of a hidden 1 x 1 m glowing rectangle (`barTemplate`)
-  placed, sized and coloured (`emitColor`) by the script; product icons are copies of `iconTemplate` with the fill type's
+  placed, sized and colored (`emitColor`) by the script; product icons are copies of `iconTemplate` with the fill type's
   HUD image as texture. The game does not draw `drawDebugTriangle` in normal play, and two bars at the same depth
   flicker, so bars never overlap.
 - **The storage:** one entry per building (`spec_silo.storages`, `spec_siloExtension.storage`,
@@ -291,7 +291,7 @@ python tools/build_mod.py                           checks, tests, build/FS25_Di
 ```
 
 Needs Blender 5.2 with the GIANTS I3D exporter, GIANTS Editor 10.0.14 (`textureTool.exe`), Python with Pillow and
-[lupa](https://pypi.org/project/lupa/). `python tests/run_tests.py` runs the Lua offline on Lua 5.1 stubs of the engine.
+[lupa](https://pypi.org/project/lupa/). `python tests/run_all.py` runs the Lua offline on Lua 5.1 stubs of the engine (the specs in `docs/specs/`).
 The PNG masters in `src/` stay out of the zip (`.modignore`).
 
 <p align="center">
@@ -306,7 +306,7 @@ The PNG masters in `src/` stay out of the zip (`.modignore`).
 ### 1.4.0.2
 
 - Fixed: monitors could show the game's script error "setMaterial: Unknown entity id" while their lists changed (pages,
-  farm screens). The game frees a material no shape uses, and the screens kept the ids of icon and colour materials to
+  farm screens). The game frees a material no shape uses, and the screens kept the ids of icon and color materials to
   use again. They now make a new one each time an icon or theme changes and never keep one, as DashboardLive does.
 
 ### 1.4.0.1
@@ -315,7 +315,7 @@ The PNG masters in `src/` stay out of the zip (`.modignore`).
   stock. A monitor now always shows the farm that owns it.
 - Fixed: after a monitor was removed, the others could show the game's script error "setMaterial: Unknown entity id"
   every frame (their product icons were made from the removed monitor). Each kind of monitor now makes its own icons
-  and colour themes, and a removal makes them again.
+  and color themes, and a removal makes them again.
 
 ### 1.4.0.0
 
@@ -356,7 +356,7 @@ The PNG masters in `src/` stay out of the zip (`.modignore`).
 
 ### 1.1.0.0
 
-- Real product icons, four colour themes, five brightness levels, a glowing screen readable at night, your own title.
+- Real product icons, four color themes, five brightness levels, a glowing screen readable at night, your own title.
 - Every model can be resized (0.8 to 6 m wide); a collision for every size, so monitors can be selected and sold at
   any size (the Silo Mount could not be selected before).
 - New kinds of storage: productions (lines running, missing inputs, output full), animal pens (animals, food, water,

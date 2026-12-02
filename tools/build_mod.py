@@ -3,7 +3,7 @@
     python tools/build_mod.py
 
 Checks: every file the XMLs point to exists, GIANTS' limits (at most 128 files, Lua files at most 0.5 MB,
-known file types only), Lua syntax, and the offline tests (tests/run_tests.py).
+known file types only), Lua syntax, and the offline tests (tests/run_all.py).
 """
 import os
 import re
@@ -104,7 +104,7 @@ def main():
             except ET.ParseError as e:
                 check(False, "%s: %s" % (rel, e))
     check_refs(set(shipped))
-    r = subprocess.run([sys.executable, os.path.join(ROOT, "tests", "run_tests.py")], capture_output=True, text=True)
+    r = subprocess.run([sys.executable, os.path.join(ROOT, "tests", "run_all.py")], capture_output=True, text=True)
     check(r.returncode == 0, "tests failed:\n" + r.stdout + r.stderr)
     if errors:
         print("\n".join("ERROR: " + e for e in errors))

@@ -4,7 +4,7 @@
         <text name="shopItem_storageMonitor_kiosk"     text="Better Digital Display (Kiosk)"/>
         <text name="shopItem_storageMonitor_wall"      text="Better Digital Display (Wall)"/>
         <text name="shopItem_storageMonitor_billboard" text="Better Digital Display (Billboard)"/>
-        <text name="function_storageMonitor"           text="Live colour screen for silos, productions, animal pens, bunker silos, sheds, beehives and the farm's money: capacity, every product, rates, prices and alerts."/>
+        <text name="function_storageMonitor"           text="Live color screen for silos, productions, animal pens, bunker silos, sheds, beehives and the farm's money: capacity, every product, rates, prices and alerts."/>
 
         <text name="storageMonitor_showing"    text="Showing"/>
         <text name="storageMonitor_noStorage"  text="No storage nearby"/>
@@ -39,13 +39,13 @@
         <text name="storageMonitor_sizeText" text="Size of the screen. It grows upwards from its bottom edge."/>
         <text name="storageMonitor_sizeOption" text="%.1f m wide, %.1f m high"/>
         <text name="storageMonitor_menuBrightness" text="Brightness (now: %s)"/>
-        <text name="storageMonitor_menuTheme" text="Colours (now: %s)"/>
+        <text name="storageMonitor_menuTheme" text="Colors (now: %s)"/>
         <text name="storageMonitor_menuTitleNow" text="Title (now: %s)"/>
         <text name="storageMonitor_menuTitleSet" text="Title: type your own"/>
         <text name="storageMonitor_brightnessTitle" text="Brightness"/>
         <text name="storageMonitor_brightnessText" text="How strongly the screen, its bars and its text glow:"/>
-        <text name="storageMonitor_themeTitle" text="Colours"/>
-        <text name="storageMonitor_themeText" text="Colours of the screen:"/>
+        <text name="storageMonitor_themeTitle" text="Colors"/>
+        <text name="storageMonitor_themeText" text="Colors of the screen:"/>
         <text name="storageMonitor_titlePrompt" text="Title on the screen (empty: the storage's name)"/>
         <text name="storageMonitor_sizeTextGround" text="Size of the monitor. It grows from the ground."/>
         <text name="storageMonitor_bright1" text="Very dim"/>

@@ -1,13 +1,13 @@
 -- Digital DTM (FS25_DigitalDTM, DTM Mods): a placeable screen that shows the nearest silo, production or animal storage
--- live: used and total capacity, percent full, and every product with its own colour and bar.
+-- live: used and total capacity, percent full, and every product with its own color and bar.
 --
 -- The model holds a dark "screen" texture with the panels baked in. Everything that changes is drawn on
 -- top of it on the client only: text with renderText3D every frame (depth tested), bars as copies of the
--- model's hidden glowing rectangle (barTemplate), placed and coloured by the script. Nothing is drawn on
+-- model's hidden glowing rectangle (barTemplate), placed and colored by the script. Nothing is drawn on
 -- a dedicated server.
 --
 -- Screen coordinates ("design units"): u from 0 (left) to 1.6 (right), v from 0 (top) to 1 (bottom).
--- The screen node sits in the centre of the glass, x right, y up, z out of the glass towards the viewer.
+-- The screen node sits in the center of the glass, x right, y up, z out of the glass towards the viewer.
 
 StorageMonitor = {}
 StorageMonitor.MOD_NAME = g_currentModName
@@ -50,7 +50,7 @@ StorageMonitor.MODES = {
 }
 StorageMonitor.MODE_PRICES = 2
 StorageMonitor.MODE_HISTORY = 3
--- "nearly full" levels to choose from (alerts, and the red / amber colours: amber from 15 below)
+-- "nearly full" levels to choose from (alerts, and the red / amber colors: amber from 15 below)
 StorageMonitor.FULL_LEVELS = {70, 75, 80, 85, 90, 95, 100}
 StorageMonitor.fullAt = 90                  -- the level of the monitor being drawn
 -- price alert: steps above today's best price to choose from
@@ -103,7 +103,7 @@ StorageMonitor.ALERT_FULL = 90              -- % a silo / shed / tank counts as 
 StorageMonitor.ALERT_LOW = 0.10             -- ratio animal food, water, straw count as low
 StorageMonitor.ALERT_REPEAT = 600000        -- ms before the same message is shown again
 StorageMonitor.ALERT_CYCLE = 3000           -- ms each alert stays in the footer when there are several
-StorageMonitor.MIN_LEVEL = 1                -- products below this many litres are not listed
+StorageMonitor.MIN_LEVEL = 1                -- products below this many liters are not listed
 -- rates: a sample of the levels every HISTORY_STEP in-game hours, kept for HISTORY_SPAN hours; a rate needs
 -- RATE_MIN_SPAN hours of samples
 StorageMonitor.HISTORY_STEP = 5 / 60
@@ -116,10 +116,10 @@ StorageMonitor.MID_DATA_INTERVAL = 2500     -- ms between reads beyond half the 
 StorageMonitor.FAR_SCAN_INTERVAL = 120000   -- ms between looks for storages around a monitor nobody is near
 StorageMonitor.MAX_DRAWN = 8
 StorageMonitor.PANEL_ROWS = 3               -- rows of production lines / conditions in the top panel
-StorageMonitor.OFFSET_BAR = 0.004           -- metres in front of the glass: bars
-StorageMonitor.BAR_GLOW = 0.2               -- glow strength of the bars (emitColor = colour x this); 1.0
-                                            -- washed every colour out to white in the game
-StorageMonitor.OFFSET_TEXT = 0.009          -- metres in front of the glass: text
+StorageMonitor.OFFSET_BAR = 0.004           -- meters in front of the glass: bars
+StorageMonitor.BAR_GLOW = 0.2               -- glow strength of the bars (emitColor = color x this); 1.0
+                                            -- washed every color out to white in the game
+StorageMonitor.OFFSET_TEXT = 0.009          -- meters in front of the glass: text
 
 -- The list shrinks its text and adds columns until every product fits; only past 3 columns at the
 -- smallest text it pages. Text size = row height x TEXT_PER_ROW (design units).
@@ -149,8 +149,8 @@ StorageMonitor.LAYOUT = {
     pageBar     = {0.600, 0.962, 1.000, 0.968},
 }
 
--- colours (r, g, b, a)
--- colours (r, g, b, a) of the theme being drawn; applyTheme fills them in from THEMES
+-- colors (r, g, b, a)
+-- colors (r, g, b, a) of the theme being drawn; applyTheme fills them in from THEMES
 StorageMonitor.COLORS = {
     text      = {0.90, 0.95, 1.00, 1},
     dim       = {0.50, 0.58, 0.69, 1},
@@ -166,8 +166,8 @@ StorageMonitor.COLORS = {
     output    = {0.98, 0.70, 0.30, 1},
 }
 
--- Colour themes: a screen texture (tools/make_textures.py, same order) and the colours drawn on it.
--- monoPercent: percentages in the text colour (pale product colours do not read on a light screen).
+-- Color themes: a screen texture (tools/make_textures.py, same order) and the colors drawn on it.
+-- monoPercent: percentages in the text color (pale product colors do not read on a light screen).
 StorageMonitor.THEMES = {
     {id = "night", key = "storageMonitor_theme1", fallback = "Night blue", texture = "textures/screen_night.dds", colors = {}},
     {id = "field", key = "storageMonitor_theme2", fallback = "Green", texture = "textures/screen_field.dds", colors = {
@@ -189,7 +189,7 @@ for key, value in pairs(StorageMonitor.COLORS) do
     StorageMonitor.THEMES[1].colors[key] = value
 end
 
--- Product colours by fill type name. Anything not listed gets a colour from PALETTE by its name.
+-- Product colors by fill type name. Anything not listed gets a color from PALETTE by its name.
 StorageMonitor.FILLTYPE_COLORS = {
     WHEAT = {0.93, 0.76, 0.33}, BARLEY = {0.85, 0.66, 0.36}, OAT = {0.89, 0.83, 0.58}, RYE = {0.72, 0.58, 0.38},
     CANOLA = {0.98, 0.90, 0.20}, SORGHUM = {0.80, 0.42, 0.25}, MAIZE = {1.00, 0.78, 0.10}, CORN = {1.00, 0.78, 0.10},
@@ -222,7 +222,7 @@ StorageMonitor.PALETTE = {
 local LAYOUT = StorageMonitor.LAYOUT
 local COLORS = StorageMonitor.COLORS
 
--- puts the colours of theme index into COLORS (missing ones from the night theme)
+-- puts the colors of theme index into COLORS (missing ones from the night theme)
 function StorageMonitor.applyTheme(index)
     local theme = StorageMonitor.THEMES[index] or StorageMonitor.THEMES[1]
     local night = StorageMonitor.THEMES[1].colors
@@ -240,7 +240,7 @@ function StorageMonitor.log(fmt, ...)
     print(string.format("[StorageMonitor] " .. fmt, ...))
 end
 
--- stable colour for a fill type name
+-- stable color for a fill type name
 function StorageMonitor.colorForName(name)
     name = tostring(name or "")
     local known = StorageMonitor.FILLTYPE_COLORS[name]
@@ -254,7 +254,7 @@ function StorageMonitor.colorForName(name)
     return StorageMonitor.PALETTE[(h % #StorageMonitor.PALETTE) + 1]
 end
 
--- colour for a fill percentage (0..100): red from the monitor's "nearly full" level, amber from 15 below it
+-- color for a fill percentage (0..100): red from the monitor's "nearly full" level, amber from 15 below it
 function StorageMonitor.levelColor(percent)
     local full = StorageMonitor.fullAt or 90
     if percent >= full then
@@ -329,7 +329,7 @@ function StorageMonitor.shortNumber(n)
     return string.format("%s%d", sign, math.floor(a + 0.5))
 end
 
--- a rate in litres per in-game hour: "+18,000 l/h"
+-- a rate in liters per in-game hour: "+18,000 l/h"
 function StorageMonitor.formatRate(perHour)
     local sign = perHour >= 0 and "+" or "-"
     return sign .. StorageMonitor.formatVolume(math.abs(perHour)) .. "/h"
@@ -385,7 +385,7 @@ end
 StorageMonitor.eachStorage = eachStorage
 
 --- Builds what the screen shows from a list of sources.
--- source = {storage = Storage} or {levels = {[fillTypeIndex] = litres}, capacity = number|nil}
+-- source = {storage = Storage} or {levels = {[fillTypeIndex] = liters}, capacity = number|nil}
 -- roles  = {[fillTypeIndex] = "in"|"out"} (productions), or nil
 -- Shared-capacity storages (Storage.capacity set) count their capacity once; the others add up their
 -- per-product capacities. Returns {items, used, capacity, count}.
@@ -434,7 +434,7 @@ function StorageMonitor.buildSnapshot(sources, roles, fillTypeInfo)
             end
         elseif src.objects ~= nil then
             -- bale / pallet shed: on clients each group holds ONE sample object and numObjects, so the
-            -- litres are the sample's fill level x numObjects (as on the server)
+            -- liters are the sample's fill level x numObjects (as on the server)
             fillLevels = {}
             for _, info in ipairs(src.objects.objectInfos or {}) do
                 local sample = info.objects ~= nil and info.objects[1] or nil
@@ -530,7 +530,7 @@ function StorageMonitor.buildSnapshot(sources, roles, fillTypeInfo)
 end
 
 --- Remembers the levels of a snapshot every HISTORY_STEP in-game hours (the last HISTORY_SPAN hours) and
--- puts the rates into it: snapshot.rate (all products, litres per in-game hour), item.rate, snapshot.foodRate.
+-- puts the rates into it: snapshot.rate (all products, liters per in-game hour), item.rate, snapshot.foodRate.
 -- history is the monitor's table; it starts again when the storage changes or the time jumps.
 function StorageMonitor.updateRates(history, snapshot, now, key, food)
     if now == nil then
@@ -714,10 +714,10 @@ end
 
 function StorageMonitor.registerXMLPaths(schema, basePath)
     schema:setXMLSpecializationType("StorageMonitor")
-    schema:register(XMLValueType.NODE_INDEX, basePath .. ".storageMonitor#screenNode", "Centre of the screen glass, z towards the viewer")
-    schema:register(XMLValueType.FLOAT, basePath .. ".storageMonitor#width", "Screen width in metres (height is width / 1.6)", 2.4)
+    schema:register(XMLValueType.NODE_INDEX, basePath .. ".storageMonitor#screenNode", "Center of the screen glass, z towards the viewer")
+    schema:register(XMLValueType.FLOAT, basePath .. ".storageMonitor#width", "Screen width in meters (height is width / 1.6)", 2.4)
     schema:register(XMLValueType.FLOAT, basePath .. ".storageMonitor#drawDistance", "Distance up to which the screen is drawn", 45)
-    schema:register(XMLValueType.FLOAT, basePath .. ".storageMonitor#maxWidth", "Largest screen size offered, in metres (default: the largest there is)")
+    schema:register(XMLValueType.FLOAT, basePath .. ".storageMonitor#maxWidth", "Largest screen size offered, in meters (default: the largest there is)")
     schema:register(XMLValueType.FLOAT, basePath .. ".storageMonitor#searchRadius", "Storages further away are not shown", StorageMonitor.SEARCH_RADIUS)
     schema:register(XMLValueType.NODE_INDEX, basePath .. ".storageMonitor#playerTrigger", "Trigger for the monitor's actions")
     schema:register(XMLValueType.NODE_INDEX, basePath .. ".storageMonitor#barTemplate", "Hidden 1 x 1 m glowing rectangle, copied for every bar")
@@ -742,10 +742,10 @@ function StorageMonitor.initSpecialization()
     schema:register(XMLValueType.FLOAT, key .. "#pickX", "Position of the picked storage", 0)
     schema:register(XMLValueType.FLOAT, key .. "#pickZ", "Position of the picked storage", 0)
     schema:register(XMLValueType.BOOL, key .. "#connected", "Also show the silos connected to it", false)
-    schema:register(XMLValueType.FLOAT, key .. "#size", "Screen width in metres")
-    schema:register(XMLValueType.FLOAT, key .. "#height", "Raised mounts: height of the bottom edge above the ground in metres")
+    schema:register(XMLValueType.FLOAT, key .. "#size", "Screen width in meters")
+    schema:register(XMLValueType.FLOAT, key .. "#height", "Raised mounts: height of the bottom edge above the ground in meters")
     schema:register(XMLValueType.INT, key .. "#brightness", "Brightness level 1..5", StorageMonitor.DEFAULT_BRIGHTNESS)
-    schema:register(XMLValueType.INT, key .. "#theme", "Colour theme 1..4", 1)
+    schema:register(XMLValueType.INT, key .. "#theme", "Color theme 1..4", 1)
     schema:register(XMLValueType.STRING, key .. "#title", "Custom title, empty = the storage's name", "")
     schema:register(XMLValueType.INT, key .. "#mode", "1 = the storage, 2 = prices", 1)
     schema:register(XMLValueType.INT, key .. "#alerts", "1 = off, 2 = on the screen, 3 = also as a message", StorageMonitor.DEFAULT_ALERTS)
@@ -1204,8 +1204,8 @@ function StorageMonitor.allowedWidths(spec)
     return list
 end
 
--- resizes the screen to the given width in metres (clamped to the model's sizes) and, on a raised mount (silo
--- mount, wall mount, hanging), puts its bottom edge at the given height in metres (clamped to HEIGHTS; nil
+-- resizes the screen to the given width in meters (clamped to the model's sizes) and, on a raised mount (silo
+-- mount, wall mount, hanging), puts its bottom edge at the given height in meters (clamped to HEIGHTS; nil
 -- keeps it). A raised mount grows upwards from its bottom edge and keeps its depth; a free-standing monitor
 -- grows from the ground, posts and all. Each size has its own collision; the collisions move with the height.
 function StorageMonitor:setStorageMonitorSize(width, bottom)
@@ -1320,8 +1320,8 @@ function StorageMonitor.currentPick(spec)
 end
 
 -- settings: see getStorageMonitorSettings. pick: {x, z} of the storage to show, or nil for the nearest;
--- connected: also show the silos connected to it; size: screen width in metres; height: a raised mount's
--- bottom edge above the ground in metres; brightness: 1..5;
+-- connected: also show the silos connected to it; size: screen width in meters; height: a raised mount's
+-- bottom edge above the ground in meters; brightness: 1..5;
 -- theme: 1..4; title: custom title or "" for the storage's own name
 function StorageMonitor:setStorageMonitorSettings(settings, noEventSend)
     local spec = self.spec_storageMonitor
@@ -2096,7 +2096,7 @@ end
 
 -- ---------------------------------------------------------------------------------------------------
 -- boards: screens of the whole farm that list fields, the weather, vehicles, contracts, pens or productions.
--- A board panel has rows {id, title, icon, swatch, value, valueColor, sub, subColor, ratio, ratioColor} (colours
+-- A board panel has rows {id, title, icon, swatch, value, valueColor, sub, subColor, ratio, ratioColor} (colors
 -- are COLORS keys or {r, g, b}, resolved when drawn, so the theme applies), its own numbers for the summary,
 -- and problems {id, text} for the alerts.
 -- ---------------------------------------------------------------------------------------------------
@@ -2117,7 +2117,7 @@ local function clamp01(v)
     return math.max(0, math.min(1, tonumber(v) or 0))
 end
 
--- puts a product's icon (the game's own) and colour on a row, when there is one
+-- puts a product's icon (the game's own) and color on a row, when there is one
 local function withProductIcon(row, fillTypeIndex)
     local info = fillTypeIndex ~= nil and fillTypeInfo(fillTypeIndex) or nil
     if info ~= nil and info.icon ~= nil and info.icon ~= "" then
@@ -2343,7 +2343,7 @@ function StorageMonitor.readFields(farmId)
     return panel
 end
 
--- weather types: text and colour by the type's name (the game's WeatherType)
+-- weather types: text and color by the type's name (the game's WeatherType)
 StorageMonitor.WEATHER_TEXTS = {
     SUN = {"storageMonitor_wSun", "Sunny", "warn"},
     CLOUDY = {"storageMonitor_wCloudy", "Cloudy", "dim"},
@@ -2791,7 +2791,7 @@ end
 
 --- What the farm's productions need: a row for every input of every production, the ones to deliver first
 -- on top. Red (and blinking): empty while a switched-on line uses it; amber: low (under PROD_LOW of its room
--- or out within PROD_LOW_HOURS); green: enough; grey: no line that is switched on uses it. Each row says how
+-- or out within PROD_LOW_HOURS); green: enough; gray: no line that is switched on uses it. Each row says how
 -- much it takes to fill up, how long the stock lasts and how much of the product the farm's silos hold.
 -- How fast an input goes is the lines' nominal rate (cycles per hour x amount per cycle, shared between the
 -- switched-on lines), so it is an estimate.
@@ -2980,7 +2980,7 @@ function StorageMonitor.readSellPlan(sources)
     return panel
 end
 
--- a price per litre for a fill type: the best selling price, else the game's base price (what an input is
+-- a price per liter for a fill type: the best selling price, else the game's base price (what an input is
 -- worth when you sell it instead), 0 when nobody pays for it
 function StorageMonitor.unitPrice(fillTypeIndex)
     local best = StorageMonitor.bestPrice(fillTypeIndex)
@@ -3118,7 +3118,7 @@ function StorageMonitor.readOpenContracts(farmId)
     return panel
 end
 
--- a farm's colour as {r, g, b}, or nil
+-- a farm's color as {r, g, b}, or nil
 local function farmColor(farm)
     local c = call(farm, "getColor")
     if type(c) ~= "table" and Farm ~= nil and type(Farm.COLORS) == "table" and farm.color ~= nil then
@@ -3278,7 +3278,7 @@ function StorageMonitor.readFieldMap(farmId, fieldsPanel)
     local area = StorageMonitor.MAP_AREA
     local w, h = area[3] - area[1], area[4] - area[2]
     local spanX, spanZ = math.max(1, maxX - minX), math.max(1, maxZ - minZ)
-    local scale = math.min(w / spanX, h / spanZ)           -- design units per metre
+    local scale = math.min(w / spanX, h / spanZ)           -- design units per meter
     local cell = w / StorageMonitor.MAP_COLS
     local cols = math.max(1, math.floor(spanX * scale / cell + 0.5))
     local rows = math.max(1, math.floor(spanZ * scale / cell + 0.5))
@@ -3390,7 +3390,7 @@ local function stationName(station)
     return tostring(name)
 end
 
---- Best price per litre of a fill type and where: {price, station}, or nil when nobody buys it.
+--- Best price per liter of a fill type and where: {price, station}, or nil when nobody buys it.
 function StorageMonitor.bestPrice(fillTypeIndex)
     local cache = StorageMonitor.priceCache
     if cache == nil or StorageMonitor.clock - cache.time >= StorageMonitor.PRICE_INTERVAL then
@@ -3431,7 +3431,7 @@ function StorageMonitor.priceTrend(fillTypeIndex)
     return (nextFactor / now - 1) * 100
 end
 
---- Puts prices into the snapshot's items: price (per litre), station, value (level x price), trend; and the
+--- Puts prices into the snapshot's items: price (per liter), station, value (level x price), trend; and the
 -- totals: snapshot.value, snapshot.rising, snapshot.falling, snapshot.topItem, snapshot.topStation.
 function StorageMonitor.addPrices(snapshot)
     local value, rising, falling = 0, 0, 0
@@ -3799,7 +3799,7 @@ local function toWorld(f, u, v, dz)
 end
 
 -- Bars are real glowing rectangles: copies of the model's hidden "barTemplate" (glowShader, staticLight),
--- each placed, sized and coloured by the script. The game does not draw debug triangles in normal play.
+-- each placed, sized and colored by the script. The game does not draw debug triangles in normal play.
 -- A frame fills slots from 1; endBars hides the slots not used this frame.
 local barSpec = nil     -- the monitor being drawn
 local barFace = nil     -- the screen face being drawn (its templates, bars and icons)
@@ -3844,7 +3844,7 @@ local function rect(f, u0, v0, u1, v1, c, brightness)
     StorageMonitor.placeSlot(f, slot, u0, v0, u1, v1, c, brightness)
 end
 
--- places a copy of the template at u0..u1 x v0..v1 (design units) with the glow colour c
+-- places a copy of the template at u0..u1 x v0..v1 (design units) with the glow color c
 function StorageMonitor.placeSlot(f, slot, u0, v0, u1, v1, c, brightness)
     local h = f.localScale or f.scale
     local x, y = (u0 - StorageMonitor.DESIGN_W * 0.5) * h, (0.5 - v0) * h
@@ -3867,8 +3867,8 @@ function StorageMonitor.placeSlot(f, slot, u0, v0, u1, v1, c, brightness)
 end
 
 -- The product's own icon (its HUD image, as the game's menus show it) on a copy of the icon template,
--- glowing in colour c; the same way DashboardLive puts fill type icons on vehicle screens. Returns false
--- when there is no icon to show, the caller then draws a coloured square.
+-- glowing in color c; the same way DashboardLive puts fill type icons on vehicle screens. Returns false
+-- when there is no icon to show, the caller then draws a colored square.
 local function icon(f, u0, v0, side, path, c)
     local spec = barFace
     if spec == nil or spec.iconTemplate == nil or path == nil or path == "" or getMaterial == nil
@@ -3910,7 +3910,7 @@ local function icon(f, u0, v0, side, path, c)
     return true
 end
 
--- icon colour: the product's colour, or the text colour on a light screen
+-- icon color: the product's color, or the text color on a light screen
 local function iconColor(item)
     if currentTheme ~= nil and currentTheme.monoPercent then
         return COLORS.text
@@ -4006,7 +4006,7 @@ function StorageMonitor:drawWideList(f, snapshot, layout, first)
     text(f, L.rowBarU[1], L.listHeadV, headSize, StorageMonitor.getText("storageMonitor_colLevel", "FILL"), COLORS.dim, RenderText.ALIGN_LEFT, true)
     text(f, 1.385, L.listHeadV, headSize, StorageMonitor.getText("storageMonitor_colAmount", "AMOUNT"), COLORS.dim, RenderText.ALIGN_RIGHT, true)
     text(f, 1.535, L.listHeadV, headSize, "%", COLORS.dim, RenderText.ALIGN_RIGHT, true)
-    -- a rate per product (litres per in-game hour) when any of them changes: the bar gets shorter for it
+    -- a rate per product (liters per in-game hour) when any of them changes: the bar gets shorter for it
     local withRates = false
     for row = 1, layout.rows do
         local item = snapshot.items[first + row]
@@ -4437,7 +4437,7 @@ function StorageMonitor:drawCapacityPanel(f, snapshot)
             COLORS.dim, RenderText.ALIGN_RIGHT, false)
     end
 
-    -- stacked bar: every product in its colour, then the free space; the pieces sit side by side (never on
+    -- stacked bar: every product in its color, then the free space; the pieces sit side by side (never on
     -- top of each other, which flickers)
     local u = sb[1]
     if snapshot.used > 0 then
@@ -4487,7 +4487,7 @@ end
 
 local ratioBar = ratioBarRow
 
--- colour of a condition: full is good, unless inverted (manure: full is bad)
+-- color of a condition: full is good, unless inverted (manure: full is bad)
 local function conditionColor(ratio, inverted)
     if inverted then           -- a tank that should not run full (manure, slurry)
         return StorageMonitor.levelColor(ratio * 100)
@@ -4666,7 +4666,7 @@ function StorageMonitor:drawKindPanel(f, snapshot)
     end
 end
 
--- a colour of a board: a COLORS key or {r, g, b}
+-- a color of a board: a COLORS key or {r, g, b}
 local function colorOf(c)
     if type(c) == "string" then
         return COLORS[c] or COLORS.text
@@ -4684,7 +4684,7 @@ local function warnCount(n, key)
 end
 
 --- What the top panel of a board shows: {label, big, bigColor, note, noteColor, cells = {{title, value, color}},
--- heads = {title column, middle column, value column}} (colours as COLORS keys).
+-- heads = {title column, middle column, value column}} (colors as COLORS keys).
 function StorageMonitor.boardSummary(panel)
     local T = StorageMonitor.getText
     local kind = panel.kind
@@ -4902,7 +4902,7 @@ function StorageMonitor:drawRowList(f, snapshot, layout, first)
         end
         return c.text
     end
-    -- the row's icon (a crop) or a coloured square
+    -- the row's icon (a crop) or a colored square
     local function mark(r, u, vc, side)
         local tint = iconColor({color = colorOf(r.iconColor or r.swatch)})
         if r.icon == nil or not icon(f, u - side * 0.05, vc - side * 0.5, side, r.icon, tint) then
@@ -4910,7 +4910,7 @@ function StorageMonitor:drawRowList(f, snapshot, layout, first)
             rect(f, u, vc - half, u + half * 2, vc + half, colorOf(r.swatch))
         end
     end
-    -- a row to act on: a stripe in its colour left of it (blinking: urgent), its name in the colour too
+    -- a row to act on: a stripe in its color left of it (blinking: urgent), its name in the color too
     local function flag(r, u1, vc)
         if r.flag ~= nil and (not r.blink or StorageMonitor.clock % 1000 < 650) then
             local half = layout.rowH * 0.38
@@ -4982,7 +4982,7 @@ function StorageMonitor:drawRowList(f, snapshot, layout, first)
 end
 
 --- The history graph in place of the list: a column per GRAPH_STEP over the last GRAPH_SPAN in-game hours,
--- how full (in percent of the capacity, coloured as the level) or, without a capacity, the amount (money:
+-- how full (in percent of the capacity, colored as the level) or, without a capacity, the amount (money:
 -- the balance). The last column is now.
 function StorageMonitor:drawGraph(f, snapshot)
     local T = StorageMonitor.getText
@@ -5093,7 +5093,7 @@ function StorageMonitor:drawGraph(f, snapshot)
     end
 end
 
--- the field map: every field of the farm in the colour of its crop's state, its number on it, and a legend
+-- the field map: every field of the farm in the color of its crop's state, its number on it, and a legend
 function StorageMonitor:drawFieldMap(f, snapshot)
     local T = StorageMonitor.getText
     local panel = snapshot.panel
@@ -5578,7 +5578,7 @@ function StorageMonitor.openSettings(monitor)
     table.insert(entries, {text = string.format(T("storageMonitor_menuBrightness", "Brightness (now: %s)"), T(level.key, level.fallback)),
         run = function() StorageMonitor.openBrightness(monitor) end})
     local theme = StorageMonitor.THEMES[spec.theme]
-    table.insert(entries, {text = string.format(T("storageMonitor_menuTheme", "Colours (now: %s)"), T(theme.key, theme.fallback)),
+    table.insert(entries, {text = string.format(T("storageMonitor_menuTheme", "Colors (now: %s)"), T(theme.key, theme.fallback)),
         run = function() StorageMonitor.openTheme(monitor) end})
     table.insert(entries, {text = spec.title ~= "" and string.format(T("storageMonitor_menuTitleNow", "Title (now: %s)"), spec.title)
         or T("storageMonitor_menuTitleSet", "Title: type your own"),
@@ -5971,8 +5971,8 @@ function StorageMonitor.openTheme(monitor)
     for i, theme in ipairs(StorageMonitor.THEMES) do
         table.insert(options, StorageMonitor.getText(theme.key, theme.fallback) .. mark(i == spec.theme))
     end
-    StorageMonitor.showOptions(StorageMonitor.getText("storageMonitor_themeTitle", "Colours"),
-        StorageMonitor.getText("storageMonitor_themeText", "Colours of the screen:"), options,
+    StorageMonitor.showOptions(StorageMonitor.getText("storageMonitor_themeTitle", "Colors"),
+        StorageMonitor.getText("storageMonitor_themeText", "Colors of the screen:"), options,
         function(index)
             if StorageMonitor.THEMES[index] ~= nil then
                 change(monitor, "theme", index)

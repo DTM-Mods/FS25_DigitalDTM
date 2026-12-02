@@ -6,7 +6,11 @@ import os
 import re
 import sys
 
-import lupa
+sys.dont_write_bytecode = True
+try:
+    import lupa.lua51 as lupa       # real Lua 5.1, as in the game (lupa 2.x)
+except ImportError:                  # older lupa: its default runtime
+    import lupa
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -197,7 +201,7 @@ sFar = makeStorage({[100] = 5000}, 500000, {}, 16, 0)
 extFar.spec_siloExtension = {storage = sFar}
 local st = station(mainSilo, {sMain, sNear, sFar})
 
-otherFarm = placeable("Neighbour Silo", 2, 0, 2)
+otherFarm = placeable("Neighbor Silo", 2, 0, 2)
 otherFarm.spec_silo = {storages = {makeStorage({[100] = 7}, 100000, {}, 2, 0, 2)}}
 faraway = placeable("Far Silo", 300, 0)
 faraway.spec_silo = {storages = {makeStorage({[100] = 7}, 100000, {}, 300, 0)}}
@@ -313,13 +317,13 @@ def show_logs(lua):
 
 def test_helpers(lua):
     SM = lua.globals().StorageMonitor
-    check(SM.groupDigits(1234567) == "1,234,567", "groupDigits")
-    check(SM.percent(0.4, 100) == 1, "tiny amounts show 1 %")
-    check(SM.percent(99.7, 100) == 99, "not 100 % before full")
-    check(SM.percent(100, 100) == 100, "full is 100 %")
-    check(SM.percent(5, 0) == 0, "no capacity")
-    check(lua.eval('StorageMonitor.colorForName("X_MOD") == StorageMonitor.colorForName("X_MOD")'), "stable colour")
-    check(lua.eval("StorageMonitor.levelColor(80) == StorageMonitor.COLORS.warn"), "level colours")
+    check(SM.groupDigits(1234567) == "1,234,567", "DISP-070 groupDigits")
+    check(SM.percent(0.4, 100) == 1, "STORE-033 tiny amounts show 1 %")
+    check(SM.percent(99.7, 100) == 99, "STORE-033 not 100 % before full")
+    check(SM.percent(100, 100) == 100, "STORE-033 full is 100 %")
+    check(SM.percent(5, 0) == 0, "STORE-033 no capacity")
+    check(lua.eval('StorageMonitor.colorForName("X_MOD") == StorageMonitor.colorForName("X_MOD")'), "STORE-039 stable color")
+    check(lua.eval("StorageMonitor.levelColor(80) == StorageMonitor.COLORS.warn"), "DISP-063 level colors")
 
 
 def test_snapshot(lua):
@@ -351,18 +355,18 @@ def test_snapshot(lua):
         snap2 = StorageMonitor.buildSnapshot({{storage = prod}}, {[100] = "in"}, function(i) return fillTypes[i] end)
     """)
     s1, s2 = lua.globals().snap1, lua.globals().snap2
-    check(s1.capacity == 1000000, "shared capacity counted once (got %s)" % s1.capacity)
-    check(s1.count == 2 and s1["items"][1].percent == 25 and s1["items"][2].percent == 1, "shared silo items")
-    check(s2.capacity == 10000 and s2["items"][1].percent == 50, "per product capacities: room of the stored products (%s)" % s2.capacity)
+    check(s1.capacity == 1000000, "STORE-030 shared capacity counted once (got %s)" % s1.capacity)
+    check(s1.count == 2 and s1["items"][1].percent == 25 and s1["items"][2].percent == 1, "STORE-030 STORE-033 shared silo items")
+    check(s2.capacity == 10000 and s2["items"][1].percent == 50, "STORE-030 per product capacities: room of the stored products (%s)" % s2.capacity)
     s4 = lua.globals().snap4
     pct = {s4["items"][i].title: s4["items"][i].percent for i in range(1, s4.count + 1)}
     check(pct == {"Slurry": 84, "Total Mixed Ration": 99, "Straw": 49, "Milk": 6, "Buffalo Milk": 1},
-          "cow barn per product: %s" % pct)
+          "STORE-030 cow barn per product: %s" % pct)
     check(s4.capacity == 2000000 + 400000 * 3 + 1200000 and lua.globals().StorageMonitor.percent(s4.used, s4.capacity) == 70,
-          "cow barn total %s, %s %%" % (s4.capacity, lua.globals().StorageMonitor.percent(s4.used, s4.capacity)))
+          "STORE-030 cow barn total %s, %s %%" % (s4.capacity, lua.globals().StorageMonitor.percent(s4.used, s4.capacity)))
     s3 = lua.globals().snap3
     check(s3.capacity == 5000000 and s3["items"][1].percent == 83,
-          "fermenting silo: 4,140,863 of 5,000,000 l = 83 %% (got %s, %s %%)" % (s3.capacity, s3["items"][1].percent))
+          "STORE-030 fermenting silo: 4,140,863 of 5,000,000 l = 83 %% (got %s, %s %%)" % (s3.capacity, s3["items"][1].percent))
 
 
 def test_list_layout(lua):
@@ -372,13 +376,13 @@ def test_list_layout(lua):
         lay = SM.computeListLayout(n)
         seen_cols.append((n, lay.cols, lay.pages))
         if n <= 42:
-            check(lay.pages == 1 and lay.perPage >= n, "%d products fit on one page (%s)" % (n, (lay.cols, lay.rows)))
+            check(lay.pages == 1 and lay.perPage >= n, "DISP-020 %d products fit on one page (%s)" % (n, (lay.cols, lay.rows)))
         else:
-            check(lay.pages > 1, "%d products page" % n)
-        check(lay.size >= 0.018 - 1e-9, "%d products: text not below the minimum (%.4f)" % (n, lay.size))
-        check(lay.rows * lay.rowH <= 0.899 - 0.468 + 1e-9, "%d products: rows fit the panel" % n)
+            check(lay.pages > 1, "DISP-020 %d products page" % n)
+        check(lay.size >= 0.018 - 1e-9, "DISP-020 %d products: text not below the minimum (%.4f)" % (n, lay.size))
+        check(lay.rows * lay.rowH <= 0.899 - 0.468 + 1e-9, "DISP-020 %d products: rows fit the panel" % n)
     check(SM.computeListLayout(7).cols == 1 and SM.computeListLayout(20).cols == 2 and SM.computeListLayout(30).cols == 3,
-          "columns grow with the products: %s" % seen_cols)
+          "DISP-020 columns grow with the products: %s" % seen_cols)
 
 
 def test_world(lua):
@@ -388,23 +392,23 @@ def test_world(lua):
     cands = g.cands
     names = [cands[i].name for i in range(1, len(cands) + 1)]
     check(names == ["Multifruit Silo", "Bakery", "Multifruit Silo B", "Grain Silo", "All silos of my farm", "All my productions", "What my productions need", "When to sell", "Production profit", "Message board"],
-          "one entry per building, nearest first, other farm and far ones left out, farm screens last: %s" % names)
+          "STORE-001 STORE-002 STORE-003 FARM-002 one entry per building, nearest first, other farm and far ones left out, farm screens last: %s" % names)
 
     lua.execute("frame()")
     show_logs(lua)
     spec = g.m.spec_storageMonitor
     t = texts(lua)
-    check(spec.target.name == "Multifruit Silo", "shows the silo next to it, not the whole complex")
-    check(spec.snapshot.capacity == 1000000 and spec.snapshot.used == 100021, "only that silo's contents")
-    check("MULTIFRUIT SILO" in t and "14:05" in t and "10%" in t, "header, clock, percent: %s" % t[:6])
-    check(lua.eval("overlappingBars()") == 0, "no bar lies on another (%d pairs)" % lua.eval("overlappingBars()"))
+    check(spec.target.name == "Multifruit Silo", "STORE-010 shows the silo next to it, not the whole complex")
+    check(spec.snapshot.capacity == 1000000 and spec.snapshot.used == 100021, "STORE-001 only that silo's contents")
+    check("MULTIFRUIT SILO" in t and "14:05" in t and "10%" in t, "DISP-001 DISP-002 header, clock, percent: %s" % t[:6])
+    check(lua.eval("overlappingBars()") == 0, "DISP-050 no bar lies on another (%d pairs)" % lua.eval("overlappingBars()"))
     check(lua.eval("visibleBars() + visibleIcons()") >= 9, "bars drawn: background, 2 segments, level line, icon or swatch, track and fill per product (%d)" % lua.eval("visibleBars()"))
-    check(list(g.calls.depth.values()) == [True, False], "text depth test on and back off")
+    check(list(g.calls.depth.values()) == [True, False], "DISP-083 text depth test on and back off")
 
     # connected silos: the whole complex
     lua.execute("set(m, 'connected', true) m:rescanStorageMonitor() frame()")
-    check(spec.snapshot.capacity == 2500000 and spec.snapshot.used == 706021, "connected: silo + main + other extension")
-    check("MULTIFRUIT SILO + 2 CONNECTED" in texts(lua), "connected title: %s" % texts(lua)[:2])
+    check(spec.snapshot.capacity == 2500000 and spec.snapshot.used == 706021, "STORE-012 connected: silo + main + other extension")
+    check("MULTIFRUIT SILO + 2 CONNECTED" in texts(lua), "STORE-012 connected title: %s" % texts(lua)[:2])
 
     # pick the bakery from the settings menu
     lua.execute("""
@@ -417,11 +421,11 @@ def test_world(lua):
         dialogs[2].callback(3)          -- 1 = nearest, 2 = Multifruit Silo, 3 = Bakery
         frame()
     """)
-    check(spec.target.name == "Bakery", "picked storage shown")
-    check(spec.pick is not None and abs(spec.pick[1] - 10) < 1e-6, "pick remembers where the building is")
-    check("IN" in texts(lua) and "OUT" in texts(lua), "production tags")
+    check(spec.target.name == "Bakery", "SET-011 picked storage shown")
+    check(spec.pick is not None and abs(spec.pick[1] - 10) < 1e-6, "STORE-011 SET-011 pick remembers where the building is")
+    check("IN" in texts(lua) and "OUT" in texts(lua), "DISP-021 STORE-007 production tags")
     opts = list(g.pickOptions.values())
-    check(opts[0].startswith("Always the nearest") and opts[2].startswith("Bakery"), "pick list: %s" % opts)
+    check(opts[0].startswith("Always the nearest") and opts[2].startswith("Bakery"), "SET-010 pick list: %s" % opts)
 
     # the pick survives a new building that is nearer
     lua.execute("""
@@ -430,12 +434,12 @@ def test_world(lua):
         table.insert(g_currentMission.placeableSystem.placeables, shed)
         m:rescanStorageMonitor()
     """)
-    check(spec.target.name == "Bakery", "pick stays when something nearer is built")
+    check(spec.target.name == "Bakery", "STORE-011 pick stays when something nearer is built")
 
     # behind the screen nothing is drawn
     lua.execute("nodes[camera] = {0, 2, -6} frame() nodes[camera] = {0, 2, 6}")
-    check(len(g.calls.text) == 0, "not drawn from behind")
-    check(lua.eval("visibleBars()") == 0, "bars hidden from behind")
+    check(len(g.calls.text) == 0, "DISP-081 not drawn from behind")
+    check(lua.eval("visibleBars()") == 0, "DISP-081 bars hidden from behind")
 
 
 def test_all_products_and_paging(lua):
@@ -456,16 +460,16 @@ def test_all_products_and_paging(lua):
     g = lua.globals()
     spec = g.m.spec_storageMonitor
     t = texts(lua)
-    check(spec.layout.cols == 3 and spec.layout.pages == 1, "30 products: 3 columns, one page")
-    check(lua.eval("overlappingBars()") == 0, "30 products: no bar lies on another (%d pairs)" % lua.eval("overlappingBars()"))
-    check(all(("%d l" % (i * 1000)) in t for i in range(1, 31)), "all 30 amounts on screen at once")
-    check(not any(x.startswith("PAGE") for x in t), "no page indicator when everything fits")
+    check(spec.layout.cols == 3 and spec.layout.pages == 1, "DISP-020 30 products: 3 columns, one page")
+    check(lua.eval("overlappingBars()") == 0, "DISP-050 30 products: no bar lies on another (%d pairs)" % lua.eval("overlappingBars()"))
+    check(all(("%d l" % (i * 1000)) in t for i in range(1, 31)), "DISP-020 all 30 amounts on screen at once")
+    check(not any(x.startswith("PAGE") for x in t), "DISP-030 no page indicator when everything fits")
 
     lua.execute("fill(60) m.spec_storageMonitor.page = 1 frame()")
     t = texts(lua)
-    check(spec.layout.pages == 2, "60 products: 2 pages")
-    check("PAGE 1/2" in t, "page indicator")
-    check(g.actionActive["STORAGE_MONITOR_PAGE_DOWN"] is not True, "page keys hidden away from the monitor")
+    check(spec.layout.pages == 2, "DISP-020 60 products: 2 pages")
+    check("PAGE 1/2" in t, "DISP-030 page indicator")
+    check(g.actionActive["STORAGE_MONITOR_PAGE_DOWN"] is not True, "KEY-012 page keys hidden away from the monitor")
     lua.execute("""
         StorageMonitor.registerActionEvents()
         StorageMonitor.activeMonitor = m
@@ -473,13 +477,13 @@ def test_all_products_and_paging(lua):
         StorageMonitor.onActionPageDown()
         frame()
     """)
-    check(g.actionActive["STORAGE_MONITOR_PAGE_DOWN"] is True, "page keys shown at a monitor with pages")
-    check(spec.page == 2 and "PAGE 2/2" in texts(lua), "page down")
-    check(spec.manualTime > 0, "manual paging pauses the automatic turn")
+    check(g.actionActive["STORAGE_MONITOR_PAGE_DOWN"] is True, "KEY-012 page keys shown at a monitor with pages")
+    check(spec.page == 2 and "PAGE 2/2" in texts(lua), "KEY-010 page down")
+    check(spec.manualTime > 0, "KEY-011 manual paging pauses the automatic turn")
     lua.execute("for i = 1, 100 do for _, l in ipairs(listeners) do l:update(StorageMonitor.PAGE_TIME / 10) end end")
-    check(spec.page == 2, "page stays put after page down")
+    check(spec.page == 2, "KEY-011 page stays put after page down")
     lua.execute("StorageMonitor.onActionPageUp()")
-    check(spec.page == 1, "page up")
+    check(spec.page == 1, "KEY-010 page up")
 
 
 def test_mount_size(lua):
@@ -501,21 +505,21 @@ def test_mount_size(lua):
     """)
     g = lua.globals()
     spec = g.m.spec_storageMonitor
-    check(len(list(g.menu.values())) == 13, "menu: pick, connected, size, height, brightness, colours, title, screen, products, alerts, full at, price alert, slideshow: %s" % list(g.menu.values()))
-    check(list(g.sizes.values())[8].startswith("4.8 m wide, 3.0 m high"), "size list: %s" % list(g.sizes.values())[:3])
-    check(abs(spec.mountWidth - 4.8) < 1e-6 and abs(spec.sizeScale - 2.0) < 1e-6, "size chosen: %s" % spec.mountWidth)
+    check(len(list(g.menu.values())) == 13, "SET-001 menu: pick, connected, size, height, brightness, colors, title, screen, products, alerts, full at, price alert, slideshow: %s" % list(g.menu.values()))
+    check(list(g.sizes.values())[8].startswith("4.8 m wide, 3.0 m high"), "MOUNT-001 size list: %s" % list(g.sizes.values())[:3])
+    check(abs(spec.mountWidth - 4.8) < 1e-6 and abs(spec.sizeScale - 2.0) < 1e-6, "MOUNT-001 size chosen: %s" % spec.mountWidth)
     sc = g.scales[g.mountNode]
-    check(abs(sc[1] - 2) < 1e-6 and abs(sc[2] - 2) < 1e-6 and abs(sc[3] - 1) < 1e-6, "silo mount scaled 2 x 2 x 1")
-    check(abs(g.nodes[g.mountNode][2] - (2 + 0.846 * 2)) < 1e-6, "bottom edge stays at 2 m: %s" % g.nodes[g.mountNode][2])
-    check(abs(g.after / g.before - 2) < 1e-6, "text twice as big on a twice as wide screen")
+    check(abs(sc[1] - 2) < 1e-6 and abs(sc[2] - 2) < 1e-6 and abs(sc[3] - 1) < 1e-6, "MOUNT-003 silo mount scaled 2 x 2 x 1")
+    check(abs(g.nodes[g.mountNode][2] - (2 + 0.846 * 2)) < 1e-6, "MOUNT-003 bottom edge stays at 2 m: %s" % g.nodes[g.mountNode][2])
+    check(abs(g.after / g.before - 2) < 1e-6, "MOUNT-004 text twice as big on a twice as wide screen")
     on = [g.names[c.node] for c in spec.collisions.values() if g.rigid[c.node] == "static"]
-    check(on == ["collision_480"], "only the 4.8 m collision is on: %s" % on)
+    check(on == ["collision_480"], "MOUNT-020 only the 4.8 m collision is on: %s" % on)
     lua.execute("set(m, 'size', 50)")
-    check(abs(spec.mountWidth - 12) < 1e-6, "size clamped to the largest: %s" % spec.mountWidth)
+    check(abs(spec.mountWidth - 12) < 1e-6, "MOUNT-001 size clamped to the largest: %s" % spec.mountWidth)
     # a model with a maxWidth (the kiosk: 3 m) offers and takes only the sizes up to it
     lua.execute("m.spec_storageMonitor.maxWidth = 3.0 set(m, 'size', 50)")
-    check(abs(spec.mountWidth - 3) < 1e-6, "size clamped to the model's maxWidth: %s" % spec.mountWidth)
-    check(len(list(g.StorageMonitor.allowedWidths(spec).values())) == 6, "a 3 m model offers 6 sizes")
+    check(abs(spec.mountWidth - 3) < 1e-6, "MOUNT-001 size clamped to the model's maxWidth: %s" % spec.mountWidth)
+    check(len(list(g.StorageMonitor.allowedWidths(spec).values())) == 6, "MOUNT-001 a 3 m model offers 6 sizes")
     lua.execute("m.spec_storageMonitor.maxWidth = nil set(m, 'size', 50)")
 
     # free-standing: grows from the ground, uniformly
@@ -527,11 +531,11 @@ def test_mount_size(lua):
     s2 = g.g2.spec_storageMonitor
     sc = g.scales[s2.mountNode]
     check(abs(sc[1] - 0.5) < 1e-6 and abs(sc[3] - 0.5) < 1e-6 and abs(g.nodes[s2.mountNode][2]) < 1e-6,
-          "free-standing scaled 0.5 x 0.5 x 0.5 from the ground")
-    check(len(list(g.menuG.values())) == 12, "free-standing monitors have the size entry too, but no height")
-    check(not any(v.startswith("Height") for v in g.menuG.values()), "no height on a free-standing monitor")
+          "MOUNT-003 free-standing scaled 0.5 x 0.5 x 0.5 from the ground")
+    check(len(list(g.menuG.values())) == 12, "SET-001 MOUNT-011 free-standing monitors have the size entry too, but no height")
+    check(not any(v.startswith("Height") for v in g.menuG.values()), "MOUNT-011 no height on a free-standing monitor")
     on = [g.names[c.node] for c in s2.collisions.values() if g.rigid[c.node] == "static"]
-    check(on == ["collision_120"], "free-standing: only the 1.2 m collision is on: %s" % on)
+    check(on == ["collision_120"], "MOUNT-020 free-standing: only the 1.2 m collision is on: %s" % on)
 
 
 def test_mount_height_and_collisions(lua):
@@ -560,23 +564,23 @@ def test_mount_height_and_collisions(lua):
     g = lua.globals()
     spec = g.spec
     menu = list(g.menu.values())
-    check(menu[3] == "Height (now: 2.0 m above the ground)", "height entry after the size: %s" % menu[3])
+    check(menu[3] == "Height (now: 2.0 m above the ground)", "SET-001 MOUNT-010 height entry after the size: %s" % menu[3])
     hs = list(g.heights.values())
-    check(hs[0] == "0.5 m" and hs[3] == "2.0 m (as bought)  <" and len(hs) == 16, "height list: %s" % hs[:5])
-    check(abs(spec.mountBottom - 5.0) < 1e-6, "height chosen: %s" % spec.mountBottom)
-    check(abs(g.nodes[g.mountNode][2] - (5.0 + 0.846)) < 1e-6, "the screen moved up: %s" % g.nodes[g.mountNode][2])
-    check(abs(g.nodes[g.group][2] - 3.0) < 1e-6, "the collisions moved up 3 m with it: %s" % g.nodes[g.group][2])
+    check(hs[0] == "0.5 m" and hs[3] == "2.0 m (as bought)  <" and len(hs) == 16, "MOUNT-010 height list: %s" % hs[:5])
+    check(abs(spec.mountBottom - 5.0) < 1e-6, "MOUNT-010 height chosen: %s" % spec.mountBottom)
+    check(abs(g.nodes[g.mountNode][2] - (5.0 + 0.846)) < 1e-6, "MOUNT-010 MOUNT-003 the screen moved up: %s" % g.nodes[g.mountNode][2])
+    check(abs(g.nodes[g.group][2] - 3.0) < 1e-6, "MOUNT-021 the collisions moved up 3 m with it: %s" % g.nodes[g.group][2])
     calls = [(g.names[c[1]], c[2]) for c in g.rigidCalls.values()]
     check(calls == [("collision_240", "none"), ("collision_240", "static")],
-          "the collision that is on is made again where it is now: %s" % calls)
+          "MOUNT-021 the collision that is on is made again where it is now: %s" % calls)
     # bigger: still from the new bottom edge
     lua.execute("set(m, 'size', 4.8)")
-    check(abs(g.nodes[g.mountNode][2] - (5.0 + 0.846 * 2)) < 1e-6, "4.8 m grows up from 5 m")
+    check(abs(g.nodes[g.mountNode][2] - (5.0 + 0.846 * 2)) < 1e-6, "MOUNT-003 4.8 m grows up from 5 m")
     on = [g.names[c.node] for c in spec.collisions.values() if g.rigid[c.node] == "static"]
-    check(on == ["collision_480"], "only the 4.8 m collision is on: %s" % on)
-    check(abs(g.nodes[g.group][2] - 3.0) < 1e-6, "a size change keeps the collisions' height")
+    check(on == ["collision_480"], "MOUNT-020 only the 4.8 m collision is on: %s" % on)
+    check(abs(g.nodes[g.group][2] - 3.0) < 1e-6, "MOUNT-021 a size change keeps the collisions' height")
     lua.execute("set(m, 'height', 99)")
-    check(abs(spec.mountBottom - 12) < 1e-6, "height clamped to the highest")
+    check(abs(spec.mountBottom - 12) < 1e-6, "MOUNT-010 height clamped to the highest")
 
     # saved and loaded
     lua.execute("""
@@ -593,13 +597,13 @@ def test_mount_height_and_collisions(lua):
         StorageMonitor.onPostFinalizePlacement(m2)
     """)
     s2 = g.m2.spec_storageMonitor
-    check(g.saved["k#height"] == 3.5, "height saved: %s" % g.saved["k#height"])
+    check(g.saved["k#height"] == 3.5, "SET-070 height saved: %s" % g.saved["k#height"])
     check(abs(s2.mountBottom - 3.5) < 1e-6 and abs(g.nodes[s2.collisionGroup][2] - 1.5) < 1e-6,
-          "height loaded, collisions moved before the game puts them into physics")
-    check(g.loadedRigid == 0, "no collision is switched before the monitor is in physics (%d)" % g.loadedRigid)
+          "SET-070 MOUNT-021 height loaded, collisions moved before the game puts them into physics")
+    check(g.loadedRigid == 0, "MOUNT-020 no collision is switched before the monitor is in physics (%d)" % g.loadedRigid)
     on = [g.names[c.node] for c in s2.collisions.values() if g.rigid[c.node] == "static"]
-    check(on == ["collision_480"], "after placing, only the saved size's collision is on: %s" % on)
-    check(len(list(g.m2.pickObjects.values())) == 14, "every size's collision is a pick object")
+    check(on == ["collision_480"], "MOUNT-020 after placing, only the saved size's collision is on: %s" % on)
+    check(len(list(g.m2.pickObjects.values())) == 14, "MOUNT-022 every size's collision is a pick object")
 
     # a pick object the game did not collect is added to the mission
     lua.execute("""
@@ -609,7 +613,7 @@ def test_mount_height_and_collisions(lua):
         StorageMonitor.onPostFinalizePlacement(m3)
     """)
     check(len(list(g.pickAdded.values())) == 1 and len(list(g.m3.pickObjects.values())) == 14,
-          "a missing pick object is added (%d)" % len(list(g.pickAdded.values())))
+          "MOUNT-022 a missing pick object is added (%d)" % len(list(g.pickAdded.values())))
 
     # synced: the height goes over the network with the other settings
     lua.execute("""
@@ -617,12 +621,12 @@ def test_mount_height_and_collisions(lua):
         StorageMonitor.writeSettings(stream, m:getStorageMonitorSettings())
         got = StorageMonitor.readSettings(stream)
     """)
-    check(abs(g.got.height - 3.5) < 1e-6 and abs(g.got.size - 4.8) < 1e-6, "height and size synced")
+    check(abs(g.got.height - 3.5) < 1e-6 and abs(g.got.size - 4.8) < 1e-6, "SET-071 height and size synced")
 
     # a free-standing monitor ignores a height
     lua.execute("g3 = newMonitor('ground') set(g3, 'height', 6)")
     s3 = g.g3.spec_storageMonitor
-    check(abs(g.nodes[s3.mountNode][2]) < 1e-6 and abs(g.nodes[s3.collisionGroup][2]) < 1e-6, "free-standing: no height")
+    check(abs(g.nodes[s3.mountNode][2]) < 1e-6 and abs(g.nodes[s3.collisionGroup][2]) < 1e-6, "MOUNT-011 free-standing: no height")
 
 
 def test_prod_needs(lua):
@@ -658,23 +662,23 @@ def test_prod_needs(lua):
     rows = [panel.rows[i] for i in range(1, len(panel.rows) + 1)]
     titles = [r.title for r in rows]
     check(titles == ["Mill Bakery: Flour", "Confectionery: Sugar", "Confectionery: Water", "Confectionery: Flour", "Bakery: Chaff"],
-          "empty first, then low, then enough, then unused: %s" % titles)
+          "PROD-010 PROD-013 empty first, then low, then enough, then unused: %s" % titles)
     r = {x.title: x for x in rows}
     check(r["Mill Bakery: Flour"].swatch == "full" and r["Mill Bakery: Flour"].blink and r["Mill Bakery: Flour"].flag == "full",
-          "an empty input is red and blinks")
-    check(r["Mill Bakery: Flour"].sub == "Empty, silos: 7000 l", "empty flour, the silos hold some: %s" % r["Mill Bakery: Flour"].sub)
-    check(r["Mill Bakery: Flour"].value == "5000 l", "it takes 5,000 l to fill up: %s" % r["Mill Bakery: Flour"].value)
+          "PROD-010 FARM-014 an empty input is red and blinks")
+    check(r["Mill Bakery: Flour"].sub == "Empty, silos: 7000 l", "PROD-012 empty flour, the silos hold some: %s" % r["Mill Bakery: Flour"].sub)
+    check(r["Mill Bakery: Flour"].value == "5000 l", "PROD-012 it takes 5,000 l to fill up: %s" % r["Mill Bakery: Flour"].value)
     check(r["Confectionery: Sugar"].swatch == "warn" and r["Confectionery: Sugar"].sub == "Low, lasts 2.0 h",
-          "sugar: 1,000 l at 500 l/h lasts 2 h, low: %s" % r["Confectionery: Sugar"].sub)
-    check(r["Confectionery: Water"].swatch == "ok" and r["Confectionery: Water"].flag is None, "water: enough, not flagged")
+          "PROD-010 PROD-011 PROD-012 sugar: 1,000 l at 500 l/h lasts 2 h, low: %s" % r["Confectionery: Sugar"].sub)
+    check(r["Confectionery: Water"].swatch == "ok" and r["Confectionery: Water"].flag is None, "PROD-010 water: enough, not flagged")
     check(r["Confectionery: Flour"].swatch == "dim" and r["Confectionery: Flour"].sub == "No line uses it now",
-          "flour at the confectionery: only an off line uses it, so it is not a problem")
-    check(panel.empty == 1 and panel.low == 1 and panel.count == 5 and panel.productions == 3, "counts: 1 empty, 1 low of 5 inputs at 3 productions")
-    check(abs(panel.toFill - (5000 + 9000 + 1000)) < 1e-6, "to fill up counts the used inputs only: %s" % panel.toFill)
-    check("INPUTS EMPTY" in t and any(x.startswith("First: Mill Bakery") for x in t), "top panel: %s" % t[:20])
+          "PROD-010 flour at the confectionery: only an off line uses it, so it is not a problem")
+    check(panel.empty == 1 and panel.low == 1 and panel.count == 5 and panel.productions == 3, "PROD-014 counts: 1 empty, 1 low of 5 inputs at 3 productions")
+    check(abs(panel.toFill - (5000 + 9000 + 1000)) < 1e-6, "PROD-014 to fill up counts the used inputs only: %s" % panel.toFill)
+    check("INPUTS EMPTY" in t and any(x.startswith("First: Mill Bakery") for x in t), "PROD-014 top panel: %s" % t[:20])
     ids = lua.eval("alertIds()")
-    check(ids.startswith("need") and ids.count(",") == 1, "empty and low inputs are alerts: %s" % ids)
-    check(lua.eval("overlappingBars()") == 0, "needs: no bar lies on another")
+    check(ids.startswith("need") and ids.count(",") == 1, "PROD-013 empty and low inputs are alerts: %s" % ids)
+    check(lua.eval("overlappingBars()") == 0, "DISP-050 needs: no bar lies on another")
 
 
 def test_biogas_plant(lua):
@@ -734,21 +738,21 @@ def test_biogas_plant(lua):
     """)
     names = lua.eval('prodNames("allProductions")').split("|")
     check(names[:3] == ["Mill Bakery", "BGA (1) Fermenter", "BGA (1) Power plant"],
-          "the game's list first, the biogas plant's merged points included: %s" % names)
-    check("PlanET Fermenter B" not in names, "a fermenter the DLC merged away is not listed: %s" % names)
-    check("Bakery" in names, "a production the walk found but the list does not have stays: %s" % names)
-    check(lua.eval("hasScreen(fermenter)") and lua.eval("hasScreen(bhkw)"), "the fermenter and power plant get their own screens")
+          "STORE-020 the game's list first, the biogas plant's merged points included: %s" % names)
+    check("PlanET Fermenter B" not in names, "STORE-020 a fermenter the DLC merged away is not listed: %s" % names)
+    check("Bakery" in names, "STORE-020 a production the walk found but the list does not have stays: %s" % names)
+    check(lua.eval("hasScreen(fermenter)") and lua.eval("hasScreen(bhkw)"), "STORE-021 the fermenter and power plant get their own screens")
     lua.execute('showScreen("allProductions")')
     t = texts(lua)
-    check(any("BGA (1) Fermenter" in x for x in t), "the all-productions screen shows the biogas plant: %s" % t[:20])
+    check(any("BGA (1) Fermenter" in x for x in t), "STORE-020 the all-productions screen shows the biogas plant: %s" % t[:20])
     lua.execute('showScreen("prodNeeds")')
     t = texts(lua)
-    check(any("Silage" in x for x in t), "what my productions need lists the fermenter's silage: %s" % t[:30])
+    check(any("Silage" in x for x in t), "STORE-020 what my productions need lists the fermenter's silage: %s" % t[:30])
     # without the DLC's methods a silo is not a biogas part; without a manager the walk is all there is
-    check(not lua.eval("StorageMonitor.isBiogasPart(mainSilo)"), "a plain silo is no biogas part")
+    check(not lua.eval("StorageMonitor.isBiogasPart(mainSilo)"), "STORE-022 a plain silo is no biogas part")
     lua.execute("g_currentMission.productionChainManager = nil")
     names = lua.eval('prodNames("allProductions")').split("|")
-    check("BGA (1) Fermenter" not in names and "PlanET Fermenter B" in names, "no manager: the walk's list as before: %s" % names)
+    check("BGA (1) Fermenter" not in names and "PlanET Fermenter B" in names, "STORE-022 no manager: the walk's list as before: %s" % names)
 
 
 def test_look_and_title(lua):
@@ -783,14 +787,14 @@ def test_look_and_title(lua):
     """)
     g = lua.globals()
     t = texts(lua)
-    check(g.wheatIcons >= 1, "wheat shows its HUD icon (%d icons)" % g.wheatIcons)
-    check(abs(g.glow5 / g.glow1 - 2.2) < 1e-6 and abs(g.bar5 / g.bar1 - 2.2) < 1e-6, "brightness: screen and bars glow 2.2 x")
-    check(str(g.glassTexture).endswith("textures/screen_amber.dds"), "theme 3 puts the amber texture on the glass: %s" % g.glassTexture)
-    check("MAIN GRAIN SILO" in t, "custom title in the header: %s" % t[:2])
+    check(g.wheatIcons >= 1, "DISP-051 wheat shows its HUD icon (%d icons)" % g.wheatIcons)
+    check(abs(g.glow5 / g.glow1 - 2.2) < 1e-6 and abs(g.bar5 / g.bar1 - 2.2) < 1e-6, "DISP-062 brightness: screen and bars glow 2.2 x")
+    check(str(g.glassTexture).endswith("textures/screen_amber.dds"), "DISP-060 theme 3 puts the amber texture on the glass: %s" % g.glassTexture)
+    check("MAIN GRAIN SILO" in t, "DISP-001 SET-022 custom title in the header: %s" % t[:2])
     for name in ("m2", "m3"):
         sp = g[name].spec_storageMonitor
         check(sp.title == "Main Grain Silo" and sp.theme == 3 and sp.brightness == 5,
-              "%s: settings %s" % ("saved and loaded" if name == "m2" else "synced", (sp.title, sp.theme, sp.brightness)))
+              "SET-070 SET-071 %s: settings %s" % ("saved and loaded" if name == "m2" else "synced", (sp.title, sp.theme, sp.brightness)))
 
 
 KINDS = r"""
@@ -867,41 +871,41 @@ def test_kinds(lua):
     lua.execute('show("Bakery")')
     t = texts(lua)
     panel = spec.snapshot.panel
-    check(panel.kind == "production" and panel.running == 1 and len(panel.lines) == 3, "bakery: 1 of 3 lines running")
+    check(panel.kind == "production" and panel.running == 1 and len(panel.lines) == 3, "KIND-010 bakery: 1 of 3 lines running")
     states = [panel.lines[i].state for i in range(1, 4)]
-    check(states == ["running", "missing", "off"], "bakery line states: %s" % states)
-    check("1/3" in t and "Running" in t and "Missing inputs" in t, "bakery panel text: %s" % t[:12])
+    check(states == ["running", "missing", "off"], "KIND-010 bakery line states: %s" % states)
+    check("1/3" in t and "Running" in t and "Missing inputs" in t, "KIND-011 bakery panel text: %s" % t[:12])
     flour = [spec.snapshot["items"][i] for i in range(1, spec.snapshot.count + 1) if spec.snapshot["items"][i].title == "Flour"]
-    check(len(flour) == 1 and flour[0].missing is True, "empty flour (an input) is listed and marked missing")
+    check(len(flour) == 1 and flour[0].missing is True, "STORE-031 empty flour (an input) is listed and marked missing")
 
     lua.execute('show("Cow Barn")')
     t = texts(lua)
     panel = spec.snapshot.panel
-    check(panel.kind == "husbandry" and panel.animals == 24 and panel.maxAnimals == 40, "barn: 24/40 animals")
+    check(panel.kind == "husbandry" and panel.animals == 24 and panel.maxAnimals == 40, "KIND-020 barn: 24/40 animals")
     titles = [panel.conditions[i].title for i in range(1, len(panel.conditions) + 1)]
-    check(titles == ["Food", "Productivity", "Water", "Straw", "Liquid manure"], "barn conditions: %s" % titles)
-    check("24/40" in t and "60%" in t and "30%" in t, "barn panel text: %s" % t[:14])
+    check(titles == ["Food", "Productivity", "Water", "Straw", "Liquid manure"], "KIND-021 barn conditions: %s" % titles)
+    check("24/40" in t and "60%" in t and "30%" in t, "KIND-020 KIND-021 barn panel text: %s" % t[:14])
 
     lua.execute('show("Bunker Silo")')
     t = texts(lua)
     panel = spec.snapshot.panel
-    check(panel.kind == "bunker" and panel.bunkers[1].state == "fermenting" and panel.bunkers[1].percent == 45, "bunker 45 % fermenting")
+    check(panel.kind == "bunker" and panel.bunkers[1].state == "fermenting" and panel.bunkers[1].percent == 45, "KIND-030 bunker 45 % fermenting")
     check("45%" in t and spec.snapshot["items"][1].title == "Silage" and spec.snapshot["items"][1].level == 250000,
-          "bunker shows silage 250,000 l: %s" % t[:8])
+          "STORE-035 KIND-031 bunker shows silage 250,000 l: %s" % t[:8])
 
     lua.execute('show("Bunker Row")')
     t = texts(lua)
     panel = spec.snapshot.panel
-    check(panel.ready == 1 and len(panel.bunkers) == 2 and "1/2" in t, "multi bunker: 1 of 2 ready")
+    check(panel.ready == 1 and len(panel.bunkers) == 2 and "1/2" in t, "KIND-031 multi bunker: 1 of 2 ready")
 
     lua.execute('show("Bale Shed")')
     t = texts(lua)
     panel = spec.snapshot.panel
-    check(panel.kind == "objects" and panel.count == 30 and panel.capacity == 120, "shed 30/120")
+    check(panel.kind == "objects" and panel.count == 30 and panel.capacity == 120, "KIND-032 shed 30/120")
     hay = [spec.snapshot["items"][i] for i in range(1, spec.snapshot.count + 1) if spec.snapshot["items"][i].title == "Hay"]
-    check(len(hay) == 1 and hay[0].level == 72000 and hay[0].count == 18, "18 hay bales = 72,000 l on a client")
-    check("18x" in t and "25%" in t, "shed text (count column, 30/120 = 25 %%): %s" % t[:10])
-    check(lua.eval("overlappingBars()") == 0, "kind panels: no bar lies on another")
+    check(len(hay) == 1 and hay[0].level == 72000 and hay[0].count == 18, "STORE-034 18 hay bales = 72,000 l on a client")
+    check("18x" in t and "25%" in t, "DISP-023 KIND-032 shed text (count column, 30/120 = 25 %%): %s" % t[:10])
+    check(lua.eval("overlappingBars()") == 0, "DISP-050 kind panels: no bar lies on another")
 
 
 def test_rates(lua):
@@ -923,20 +927,20 @@ def test_rates(lua):
     g = lua.globals()
     spec = g.spec
     t = texts(lua)
-    check(g.noRate is None, "no rate before a quarter of an in-game hour")
-    check(abs(spec.snapshot.rate - 50000) < 1e-6, "silo rate 50,000 l/h (%s)" % spec.snapshot.rate)
+    check(g.noRate is None, "HIST-001 no rate before a quarter of an in-game hour")
+    check(abs(spec.snapshot.rate - 50000) < 1e-6, "HIST-001 silo rate 50,000 l/h (%s)" % spec.snapshot.rate)
     wheat = [spec.snapshot["items"][i] for i in range(1, spec.snapshot.count + 1) if spec.snapshot["items"][i].title == "Wheat"][0]
-    check(abs(wheat.rate - 50000) < 1e-6, "wheat rate")
+    check(abs(wheat.rate - 50000) < 1e-6, "HIST-001 wheat rate")
     # 1,000,000 - 150,021 free at 50,000 l/h: full in 17 h
-    check(any(x.startswith("+50000 l/h") and "FULL IN 17 h" in x for x in t), "rate and time to full: %s" % [x for x in t if "/h" in x])
-    check("+50k/h" in t, "rate in the product row: %s" % [x for x in t if "/h" in x])
-    check(lua.eval("overlappingBars()") == 0, "rates: no bar lies on another")
+    check(any(x.startswith("+50000 l/h") and "FULL IN 17 h" in x for x in t), "KIND-003 HIST-003 rate and time to full: %s" % [x for x in t if "/h" in x])
+    check("+50k/h" in t, "HIST-005 rate in the product row: %s" % [x for x in t if "/h" in x])
+    check(lua.eval("overlappingBars()") == 0, "DISP-050 rates: no bar lies on another")
     SM = g.StorageMonitor
     check(SM.formatDuration(0.5) == "30 min" and SM.formatDuration(3.25) == "3.2 h" and SM.formatDuration(60) == "2.5 days",
-          "durations: %s %s %s" % (SM.formatDuration(0.5), SM.formatDuration(3.25), SM.formatDuration(60)))
+          "HIST-004 durations: %s %s %s" % (SM.formatDuration(0.5), SM.formatDuration(3.25), SM.formatDuration(60)))
     # the storage changes: the history starts again
     lua.execute("set(m, 'pick', {30, 0}) m:rescanStorageMonitor() StorageMonitor.refreshStorageMonitorData(m)")
-    check(spec.snapshot.rate is None, "another storage: no rate from the old one")
+    check(spec.snapshot.rate is None, "HIST-002 another storage: no rate from the old one")
 
 
 def test_prices(lua):
@@ -973,16 +977,16 @@ def test_prices(lua):
     t = texts(lua)
     items = {snap["items"][i].title: snap["items"][i] for i in range(1, snap.count + 1)}
     wheat, chaff = items["Wheat"], items["Chaff"]
-    check(abs(wheat.price - 0.42) < 1e-9 and wheat.station == "Grain Elevator", "wheat: best price at the elevator, not the own production")
-    check(abs(wheat.value - 42000) < 1e-6 and abs(snap.value - 42002.1) < 1e-6, "stock value %s" % snap.value)
-    check(abs(wheat.trend - 10) < 1e-6 and abs(chaff.trend + 20) < 1e-6, "seasonal trends %s %s" % (wheat.trend, chaff.trend))
-    check(snap["items"][1].title == "Wheat", "most valuable first")
+    check(abs(wheat.price - 0.42) < 1e-9 and wheat.station == "Grain Elevator", "PRICE-001 PRICE-002 wheat: best price at the elevator, not the own production")
+    check(abs(wheat.value - 42000) < 1e-6 and abs(snap.value - 42002.1) < 1e-6, "PRICE-010 stock value %s" % snap.value)
+    check(abs(wheat.trend - 10) < 1e-6 and abs(chaff.trend + 20) < 1e-6, "PRICE-003 seasonal trends %s %s" % (wheat.trend, chaff.trend))
+    check(snap["items"][1].title == "Wheat", "PRICE-010 most valuable first")
     check("$42,002" in t and "Grain Elevator" in t and "$420" in t and "+10%" in t and "-20%" in t,
-          "price board text: %s" % t[:30])
-    check("1 rising  1 falling" in t, "rising / falling count")
-    check(lua.eval("overlappingBars()") == 0, "price board: no bar lies on another")
+          "PRICE-011 PRICE-012 PRICE-003 price board text: %s" % t[:30])
+    check("1 rising  1 falling" in t, "PRICE-011 rising / falling count")
+    check(lua.eval("overlappingBars()") == 0, "DISP-050 price board: no bar lies on another")
     lua.execute("set(m, 'mode', 1) StorageMonitor.refreshStorageMonitorData(m) frame()")
-    check(not spec.snapshot.prices and "STOCK VALUE" not in texts(lua), "back to the storage")
+    check(not spec.snapshot.prices and "STOCK VALUE" not in texts(lua), "SET-030 back to the storage")
 
 
 def test_alerts(lua):
@@ -1012,19 +1016,19 @@ def test_alerts(lua):
     g = lua.globals()
     spec = g.spec
     keys = [spec.alertList[i].key for i in range(1, len(spec.alertList) + 1)]
-    check(keys == ["full"], "silo at 94 %%: one alert (%s)" % keys)
-    check(g.afterFirst == 0, "what is already there when the monitor starts is not announced")
+    check(keys == ["full"], "ALERT-001 silo at 94 %%: one alert (%s)" % keys)
+    check(g.afterFirst == 0, "ALERT-020 what is already there when the monitor starts is not announced")
     lua.execute("sNear.fillLevels[100] = 100000 StorageMonitor.refreshStorageMonitorData(m) sNear.fillLevels[100] = 990000 StorageMonitor.refreshStorageMonitorData(m)")
     check(len(g.notes) == 1 and "Multifruit Silo: Nearly full: 99%" == g.notes[1].text and g.notes[1].kind == 7,
-          "a new alert gives one message: %s" % [g.notes[i].text for i in range(1, len(g.notes) + 1)])
+          "ALERT-020 a new alert gives one message: %s" % [g.notes[i].text for i in range(1, len(g.notes) + 1)])
     lua.execute("sNear.fillLevels[100] = 100000 StorageMonitor.refreshStorageMonitorData(m) sNear.fillLevels[100] = 990000 StorageMonitor.refreshStorageMonitorData(m)")
-    check(len(g.notes) == 1, "the same alert again within 10 minutes: no second message")
+    check(len(g.notes) == 1, "ALERT-022 the same alert again within 10 minutes: no second message")
     lua.execute("frame()")
     t = texts(lua)
-    check(any(x.startswith("! Nearly full: 99%") for x in t), "alert in the footer: %s" % [x for x in t if x.startswith("!")])
-    check(g.stripe > g.stripeOff, "the stripe blinks (%s / %s bars)" % (g.stripe, g.stripeOff))
+    check(any(x.startswith("! Nearly full: 99%") for x in t), "ALERT-010 alert in the footer: %s" % [x for x in t if x.startswith("!")])
+    check(g.stripe > g.stripeOff, "ALERT-010 the stripe blinks (%s / %s bars)" % (g.stripe, g.stripeOff))
     lua.execute("set(m, 'alerts', 1) StorageMonitor.refreshStorageMonitorData(m) frame()")
-    check(len(spec.alertList) == 0 and not any(x.startswith("!") for x in texts(lua)), "alerts off")
+    check(len(spec.alertList) == 0 and not any(x.startswith("!") for x in texts(lua)), "ALERT-011 alerts off")
     # another farm's monitor never sends a message
     lua.execute("""
         m2 = newMonitor(false)
@@ -1034,7 +1038,7 @@ def test_alerts(lua):
         sNear.fillLevels[100] = 100 StorageMonitor.refreshStorageMonitorData(m2)
         sNear.fillLevels[100] = 990000 StorageMonitor.announced = {} StorageMonitor.refreshStorageMonitorData(m2)
     """)
-    check(len(g.notes) == 1, "another farm's monitor: no message")
+    check(len(g.notes) == 1, "ALERT-021 another farm's monitor: no message")
 
 
 KINDS2 = r"""
@@ -1107,44 +1111,44 @@ def test_more_kinds(lua):
     spec = g.m.spec_storageMonitor
     names = [c.name for c in g.StorageMonitor.collectStorageCandidates(g.m).values()]
     check(names == ["Manure Heap", "Greenhouse", "Beehives", "Cow Barn", "My farm's money", "All my animal pens", "All my productions", "What my productions need", "Production profit", "Message board"],
-          "candidates: heap, greenhouse, the beehives as one, barn, then money, all pens, all productions: %s" % names)
+          "STORE-006 FARM-002 candidates: heap, greenhouse, the beehives as one, barn, then money, all pens, all productions: %s" % names)
 
     lua.execute('show("Manure Heap")')
     t = texts(lua)
-    check(spec.snapshot.capacity == 200000 and spec.snapshot.used == 150000 and "75%" in t, "manure heap 150,000 of 200,000 l")
+    check(spec.snapshot.capacity == 200000 and spec.snapshot.used == 150000 and "75%" in t, "STORE-036 manure heap 150,000 of 200,000 l")
 
     lua.execute('show("Greenhouse")')
     t = texts(lua)
     keys = [spec.alertList[i].key for i in range(1, len(spec.alertList) + 1)]
-    check(spec.snapshot.panel.noWater is True and "No water" in t, "greenhouse without water: %s" % t[:12])
-    check("noWater" in keys and "empty_141" in keys, "greenhouse alerts: %s" % keys)
+    check(spec.snapshot.panel.noWater is True and "No water" in t, "KIND-012 greenhouse without water: %s" % t[:12])
+    check("noWater" in keys and "empty_141" in keys, "ALERT-003 ALERT-002 greenhouse alerts: %s" % keys)
 
     lua.execute('show("Beehives")')
     t = texts(lua)
     panel = spec.snapshot.panel
     check(panel.kind == "beehive" and panel.hives == 2 and abs(panel.honeyPerDay - 30) < 1e-6 and panel.palletFull,
-          "beehives: 2 hives, 30 l a day, pallet spot full")
-    check("2" in t and "30 l" in t and "Full" in t, "beehive panel text: %s" % t[:16])
-    check([spec.alertList[i].key for i in range(1, len(spec.alertList) + 1)] == ["palletFull"], "beehive alert")
+          "KIND-040 STORE-006 beehives: 2 hives, 30 l a day, pallet spot full")
+    check("2" in t and "30 l" in t and "Full" in t, "KIND-040 beehive panel text: %s" % t[:16])
+    check([spec.alertList[i].key for i in range(1, len(spec.alertList) + 1)] == ["palletFull"], "ALERT-005 beehive alert")
 
     lua.execute('show("Cow Barn")')
     t = texts(lua)
     panel = spec.snapshot.panel
-    check(abs(panel.foodHours - 36) < 1e-6 and "Food for 36 h" in t, "36,000 l of food at 1,000 l/h: 36 h (%s)" % panel.foodHours)
+    check(abs(panel.foodHours - 36) < 1e-6 and "Food for 36 h" in t, "KIND-022 36,000 l of food at 1,000 l/h: 36 h (%s)" % panel.foodHours)
     keys = [spec.alertList[i].key for i in range(1, len(spec.alertList) + 1)]
-    check(keys == ["low_Water"], "barn: water low; productivity is not a supply (%s)" % keys)
+    check(keys == ["low_Water"], "ALERT-004 barn: water low; productivity is not a supply (%s)" % keys)
 
     lua.execute('show("My farm\'s money")')
     t = texts(lua)
     panel = spec.snapshot.panel
     check(panel.kind == "finance" and panel.money == 1250000 and panel.income == 42000 and panel.expenses == -151200,
-          "finance panel %s %s %s" % (panel.money, panel.income, panel.expenses))
-    check(spec.snapshot.count == 3 and panel.lines[1].name == "newVehiclesCost", "finance lines, biggest first, zero left out")
-    check("$1,250,000" in t and "$200,000" in t and "+$42,000" in t and "-$109,200" in t, "finance text: %s" % t[:22])
-    check(lua.eval("overlappingBars()") == 0, "new kinds: no bar lies on another")
+          "KIND-050 finance panel %s %s %s" % (panel.money, panel.income, panel.expenses))
+    check(spec.snapshot.count == 3 and panel.lines[1].name == "newVehiclesCost", "KIND-051 finance lines, biggest first, zero left out")
+    check("$1,250,000" in t and "$200,000" in t and "+$42,000" in t and "-$109,200" in t, "KIND-050 KIND-051 finance text: %s" % t[:22])
+    check(lua.eval("overlappingBars()") == 0, "DISP-050 new kinds: no bar lies on another")
     # money and prices do not mix: the money screen stays
     lua.execute("set(m, 'mode', 2) StorageMonitor.refreshStorageMonitorData(m) frame()")
-    check(spec.snapshot.finance is True and not spec.snapshot.prices, "money ignores the price board setting")
+    check(spec.snapshot.finance is True and not spec.snapshot.prices, "KIND-052 PRICE-013 money ignores the price board setting")
 
 
 FARM = r"""
@@ -1240,7 +1244,7 @@ local function vehicle(id, name, fuel, damage, ai, farm, extra)
     return v
 end
 g_currentMission.vehicleSystem = {vehicles = {vehicle(1, "Fendt 942", 0.05, 0.1, true), vehicle(2, "Case Magnum", 0.8, 0.75, false),
-    vehicle(3, "Plough", 0, 0, false, 1, {spec_attachable = {}}), vehicle(4, "Neighbour Truck", 0.5, 0, false, 2),
+    vehicle(3, "Plow", 0, 0, false, 1, {spec_attachable = {}}), vehicle(4, "Neighbor Truck", 0.5, 0, false, 2),
     vehicle(5, "Contract Combine", 0.5, 0, false, 1, {propertyState = 3})}}
 
 -- contracts: one running at 95 %, one finished
@@ -1285,68 +1289,68 @@ def test_farm_screens(lua):
     spec = g.spec
     kinds = [c.kind for c in g.StorageMonitor.collectStorageCandidates(g.m).values()]
     check(kinds[-12:] == ["farm", "fields", "weather", "fleet", "contracts", "allPens", "allProductions", "prodNeeds", "sellPlan", "profit", "fieldMap", "message"],
-          "farm screens at the end of the list: %s" % kinds)
+          "FARM-001 farm screens at the end of the list: %s" % kinds)
     pick_nearest = lua.eval("StorageMonitor.choose(StorageMonitor.collectStorageCandidates(m), nil).kind")
-    check(pick_nearest == "silo", "the nearest is never a farm screen (%s)" % pick_nearest)
+    check(pick_nearest == "silo", "STORE-010 the nearest is never a farm screen (%s)" % pick_nearest)
 
     lua.execute('showScreen("fields")')
     t = texts(lua)
     panel = spec.snapshot.panel
     titles = [panel.rows[i].title for i in range(1, len(panel.rows) + 1)]
     check(panel.count == 3 and panel.ready == 1 and panel.withered == 1 and panel.growing == 1,
-          "fields: 3 own, 1 ready, 1 withered, 1 growing (%s)" % titles)
-    check(titles == ["Field 12  Wheat", "Field 3  Wheat", "Field 7  Canola"], "ready first, then withered, then growing: %s" % titles)
-    check(abs(panel.area - 17) < 1e-6 and "17.0 ha" in t, "own area 17 ha")
-    check(panel.rows[3].sub == "Lime" and panel.work == 1, "the canola field needs lime: %s" % panel.rows[3].sub)
-    check(g.fieldUpdates == 3, "each own field's ground is read fresh (%d)" % g.fieldUpdates)
-    check("READY TO HARVEST" in t and "Harvest" in t and "Withered" in t and "Growing 43%" in t, "fields text: %s" % t[:30])
+          "FIELD-001 FIELD-002 fields: 3 own, 1 ready, 1 withered, 1 growing (%s)" % titles)
+    check(titles == ["Field 12  Wheat", "Field 3  Wheat", "Field 7  Canola"], "FIELD-004 FIELD-005 ready first, then withered, then growing: %s" % titles)
+    check(abs(panel.area - 17) < 1e-6 and "17.0 ha" in t, "FIELD-020 FIELD-011 own area 17 ha")
+    check(panel.rows[3].sub == "Lime" and panel.work == 1, "FIELD-010 FIELD-011 the canola field needs lime: %s" % panel.rows[3].sub)
+    check(g.fieldUpdates == 3, "FIELD-001 each own field's ground is read fresh (%d)" % g.fieldUpdates)
+    check("READY TO HARVEST" in t and "Harvest" in t and "Withered" in t and "Growing 43%" in t, "FIELD-003 FIELD-020 fields text: %s" % t[:30])
     ids = lua.eval("alertIds()")
-    check(ids == "ready_12,withered_3,harvestRain", "fields alerts (rain in 2 h with a field ready): %s" % ids)
-    check(spec.layout.pages == 1 and not spec.snapshot.prices, "a board has no prices")
-    check(lua.eval("overlappingBars()") == 0, "fields: no bar lies on another")
+    check(ids == "ready_12,withered_3,harvestRain", "FIELD-022 fields alerts (rain in 2 h with a field ready): %s" % ids)
+    check(spec.layout.pages == 1 and not spec.snapshot.prices, "FARM-010 a board has no prices")
+    check(lua.eval("overlappingBars()") == 0, "DISP-050 fields: no bar lies on another")
     # read once for all monitors every 10 s
     lua.execute("frame() frame()")
-    check(g.fieldUpdates == 3, "fields are read at most every 10 s (%d)" % g.fieldUpdates)
+    check(g.fieldUpdates == 3, "FARM-016 fields are read at most every 10 s (%d)" % g.fieldUpdates)
 
     lua.execute('showScreen("weather")')
     t = texts(lua)
     panel = spec.snapshot.panel
-    check(panel.now.id == "SUN" and panel.change.hours == 2 and panel.change.info.id == "RAIN", "sunny, rain in 2 h")
-    check("18°" in t and "Rain in 2 h" in t and "21° / 9°" in t and "17:00" in t and "Tomorrow" in t, "weather text: %s" % t[:40])
-    check(lua.eval("alertIds()") == "wetSoon", "rain within 3 h is an alert")
+    check(panel.now.id == "SUN" and panel.change.hours == 2 and panel.change.info.id == "RAIN", "WX-011 sunny, rain in 2 h")
+    check("18°" in t and "Rain in 2 h" in t and "21° / 9°" in t and "17:00" in t and "Tomorrow" in t, "WX-010 WX-011 WX-020 weather text: %s" % t[:40])
+    check(lua.eval("alertIds()") == "wetSoon", "WX-031 rain within 3 h is an alert")
 
     lua.execute('showScreen("fleet")')
     t = texts(lua)
     panel = spec.snapshot.panel
     names = [panel.rows[i].title for i in range(1, len(panel.rows) + 1)]
-    check(names == ["Fendt 942", "Case Magnum"], "fleet: own driven vehicles, the helper low on fuel first: %s" % names)
-    check(panel.helpers == 1 and panel.lowFuel == 1 and panel.repair == 1, "1 helper, 1 low on fuel, 1 to repair")
+    check(names == ["Fendt 942", "Case Magnum"], "FLEET-001 FLEET-013 fleet: own driven vehicles, the helper low on fuel first: %s" % names)
+    check(panel.helpers == 1 and panel.lowFuel == 1 and panel.repair == 1, "FLEET-020 1 helper, 1 low on fuel, 1 to repair")
     ids = lua.eval("alertIds()")
-    check(ids == "fuel_Fendt 942,damage_Case Magnum", "fleet alerts: %s" % ids)
-    check("Helper working" in t and "5%" in t and "Parked, damage 75%" in t, "fleet text: %s" % t[:30])
+    check(ids == "fuel_Fendt 942,damage_Case Magnum", "FLEET-021 fleet alerts: %s" % ids)
+    check("Helper working" in t and "5%" in t and "Parked, damage 75%" in t, "FLEET-010 FLEET-011 FLEET-012 fleet text: %s" % t[:30])
 
     lua.execute('showScreen("contracts")')
     t = texts(lua)
     panel = spec.snapshot.panel
-    check(panel.count == 1 and panel.almostDone == 1 and panel.reward == 40000, "1 contract running, almost done")
-    check("Harvesting" in t and "95%" in t and "Field 9  $40,000" in t, "contracts text: %s" % t[:24])
+    check(panel.count == 1 and panel.almostDone == 1 and panel.reward == 40000, "CONTR-001 CONTR-003 1 contract running, almost done")
+    check("Harvesting" in t and "95%" in t and "Field 9  $40,000" in t, "CONTR-001 contracts text: %s" % t[:24])
 
     lua.execute('showScreen("allPens")')
     t = texts(lua)
     panel = spec.snapshot.panel
-    check(panel.count == 2 and panel.animals == 40 and panel.maxAnimals == 60 and panel.lowSupply == 1, "pens: 40/60 animals, 1 low on water")
-    check(panel.rows[1].title == "Cow Barn" and panel.rows[1].sub.startswith("Water 5%"), "the pen lowest on a supply first, lowest supply first: %s" % panel.rows[1].sub)
-    check("36 h" in t, "food lasts 36 h (36,000 l at 1,000 l/h): %s" % t[:30])
-    check(any("Cow Barn" in spec.alertList[i].text for i in range(1, len(spec.alertList) + 1)), "a pen low on water is an alert")
+    check(panel.count == 2 and panel.animals == 40 and panel.maxAnimals == 60 and panel.lowSupply == 1, "PEN-010 pens: 40/60 animals, 1 low on water")
+    check(panel.rows[1].title == "Cow Barn" and panel.rows[1].sub.startswith("Water 5%"), "PEN-001 PEN-002 the pen lowest on a supply first, lowest supply first: %s" % panel.rows[1].sub)
+    check("36 h" in t, "PEN-010 food lasts 36 h (36,000 l at 1,000 l/h): %s" % t[:30])
+    check(any("Cow Barn" in spec.alertList[i].text for i in range(1, len(spec.alertList) + 1)), "PEN-011 a pen low on water is an alert")
 
     lua.execute('showScreen("allProductions")')
     t = texts(lua)
     panel = spec.snapshot.panel
     rows = {panel.rows[i].title: panel.rows[i] for i in range(1, len(panel.rows) + 1)}
     check(panel.count == 2 and panel.missing == 1 and rows["Mill Bakery"].sub == "Missing: Flour" and panel.rows[1].title == "Mill Bakery",
-          "productions: the mill bakery misses flour, first: %s" % list(rows))
-    check("0/1" in t and "Missing: Flour" in t, "productions text: %s" % t[:24])
-    check(lua.eval("overlappingBars()") == 0, "farm screens: no bar lies on another")
+          "PROD-001 PROD-002 productions: the mill bakery misses flour, first: %s" % list(rows))
+    check("0/1" in t and "Missing: Flour" in t, "PROD-001 PROD-004 productions text: %s" % t[:24])
+    check(lua.eval("overlappingBars()") == 0, "DISP-050 farm screens: no bar lies on another")
 
 
 def test_history_and_settings(lua):
@@ -1373,19 +1377,19 @@ def test_history_and_settings(lua):
     spec = g.spec
     t = texts(lua)
     n = len(spec.snapshot.graph)
-    check(spec.snapshot.showGraph and 30 <= n <= 49, "history: a sample per half hour for 24 h (%d)" % n)
-    check("LAST 24 IN-GAME HOURS" in t and "NOW 10%" in t and "100%" in t, "graph text: %s" % [x for x in t if "%" in x or "HOURS" in x])
-    check(spec.layout.pages == 1, "the graph has no pages")
-    check(lua.eval("overlappingBars()") == 0, "graph: no bar lies on another")
+    check(spec.snapshot.showGraph and 30 <= n <= 49, "HIST-010 history: a sample per half hour for 24 h (%d)" % n)
+    check("LAST 24 IN-GAME HOURS" in t and "NOW 10%" in t and "100%" in t, "HIST-011 HIST-012 graph text: %s" % [x for x in t if "%" in x or "HOURS" in x])
+    check(spec.layout.pages == 1, "HIST-011 the graph has no pages")
+    check(lua.eval("overlappingBars()") == 0, "DISP-050 graph: no bar lies on another")
 
     # nearly full from 10 %: red, an alert
     lua.execute("set(m, 'fullAt', 50) set(m, 'alerts', 2) StorageMonitor.refreshStorageMonitorData(m)")
-    check(spec.fullAt == 50 and len(spec.alertList) == 0, "10 % is not nearly full at 50 %")
+    check(spec.fullAt == 50 and len(spec.alertList) == 0, "SET-041 ALERT-001 10 % is not nearly full at 50 %")
     lua.execute("sNear.fillLevels[100] = 600000 StorageMonitor.refreshStorageMonitorData(m)")
-    check([spec.alertList[i].key for i in range(1, len(spec.alertList) + 1)] == ["full"], "60 % is nearly full at 50 %")
+    check([spec.alertList[i].key for i in range(1, len(spec.alertList) + 1)] == ["full"], "SET-041 ALERT-001 60 % is nearly full at 50 %")
     lua.execute("StorageMonitor.fullAt = 50 colorsOk = StorageMonitor.levelColor(60) == StorageMonitor.COLORS.full and StorageMonitor.levelColor(40) == StorageMonitor.COLORS.warn")
     check(g.colorsOk,
-          "colours follow the level: red from 50, amber from 35")
+          "SET-041 DISP-063 colors follow the level: red from 50, amber from 35")
     lua.execute("StorageMonitor.fullAt = 90")
 
     # price alert: wheat from $400 per 1000 l; the elevator pays $420
@@ -1403,10 +1407,10 @@ def test_history_and_settings(lua):
         set(m, "priceAlert", {fill = "WHEAT", price = 400})
         StorageMonitor.refreshStorageMonitorData(m)
     """)
-    check(g.noPrice == 1, "below the price: no price alert")
+    check(g.noPrice == 1, "ALERT-007 below the price: no price alert")
     texts_ = [spec.alertList[i].text for i in range(1, len(spec.alertList) + 1)]
-    check("Wheat sells for $420 at Grain Elevator" in texts_, "price alert: %s" % texts_)
-    check("Wheat sells for $420 at Grain Elevator" in list(g.notes.values()), "the price alert is a game message: %s" % list(g.notes.values()))
+    check("Wheat sells for $420 at Grain Elevator" in texts_, "ALERT-007 price alert: %s" % texts_)
+    check("Wheat sells for $420 at Grain Elevator" in list(g.notes.values()), "ALERT-020 the price alert is a game message: %s" % list(g.notes.values()))
 
     # slideshow: two screens, 10 s each
     lua.execute("""
@@ -1420,8 +1424,8 @@ def test_history_and_settings(lua):
         third = spec.target.name
     """)
     check(g.first == "Grain Silo" and g.second == "Multifruit Silo" and g.third == "Grain Silo",
-          "slideshow takes turns: %s, %s, %s" % (g.first, g.second, g.third))
-    check("2/2" in texts(lua) or "1/2" in texts(lua), "the slideshow counter in the header")
+          "SET-052 slideshow takes turns: %s, %s, %s" % (g.first, g.second, g.third))
+    check("2/2" in texts(lua) or "1/2" in texts(lua), "DISP-003 the slideshow counter in the header")
 
     # saved and synced: write and read the settings
     lua.execute("""
@@ -1438,10 +1442,10 @@ def test_history_and_settings(lua):
     """)
     back = g.back
     check(back.fullAt == 50 and back.priceAlert.fill == "WHEAT" and back.priceAlert.price == 400 and back.slideTime == 2
-          and len(back.slides) == 2 and back.slides[2][1] == 4, "settings stream round trip")
+          and len(back.slides) == 2 and back.slides[2][1] == 4, "SET-071 settings stream round trip")
     s2 = g.m2.spec_storageMonitor
     check(s2.fullAt == 50 and s2.priceAlert.price == 400 and s2.slideTime == 2 and len(s2.slides) == 2 and s2.slides[1][1] == 30,
-          "settings saved and loaded")
+          "SET-070 settings saved and loaded")
 
 
 V14 = r"""
@@ -1475,10 +1479,10 @@ end
 local f14 = {areaHa = 10} function f14:getId() return 14 end
 g_missionManager.missions = {open("Sowing", 20000, f14), open("Transport", 9000, nil)}
 MissionManager = {MAX_MISSIONS_PER_FARM = 3}
--- farms: mine and a richer neighbour
+-- farms: mine and a richer neighbor
 FarmManager = {SPECTATOR_FARM_ID = 0}
 local farms = {{farmId = 0, name = "Spectators", money = 0}, {farmId = 1, name = "DTM", money = 500000, loan = 0},
-               {farmId = 2, name = "Neighbours", money = 900000, loan = 100000}}
+               {farmId = 2, name = "Neighbors", money = 900000, loan = 100000}}
 g_farmManager = {getFarms = function() return farms end, getFarmById = function(self, id) return farms[id + 1] end}
 -- field outlines: field 12 a 100 x 100 square, field 7 a 50 x 100 strip next to it
 fields[1].getDensityMapPolygon = function() return {getVerticesList = function() return {0, 0, 100, 0, 100, 100, 0, 100} end} end
@@ -1496,51 +1500,51 @@ def test_v14(lua):
     g = lua.globals()
     spec = g.spec
     kinds = [c.kind for c in g.StorageMonitor.collectStorageCandidates(g.m).values()]
-    check(all(k in kinds for k in ["sellPlan", "profit", "openContracts", "farms", "fieldMap", "message"]), "new screens listed: %s" % kinds)
+    check(all(k in kinds for k in ["sellPlan", "profit", "openContracts", "farms", "fieldMap", "message"]), "FARM-001 new screens listed: %s" % kinds)
 
     lua.execute('showScreen("sellPlan")')
     t = texts(lua)
     panel = spec.snapshot.panel
     rows = {panel.rows[i].title: panel.rows[i] for i in range(1, len(panel.rows) + 1)}
     check(rows["Chaff"].sub == "Sell now: the best month" and rows["Wheat"].sub == "Best in 3 months: +20%",
-          "sell plan: chaff now, wheat in 3 months: %s / %s" % (rows["Chaff"].sub, rows["Wheat"].sub))
-    check(panel.rows[1].title == "Chaff", "sell now first")
-    check(abs(panel.valueBest - panel.valueNow - 705000 * 0.5 * 0.2) < 1, "waiting gains 20 %% of the wheat: %s" % (panel.valueBest - panel.valueNow))
+          "PRICE-021 sell plan: chaff now, wheat in 3 months: %s / %s" % (rows["Chaff"].sub, rows["Wheat"].sub))
+    check(panel.rows[1].title == "Chaff", "PRICE-022 sell now first")
+    check(abs(panel.valueBest - panel.valueNow - 705000 * 0.5 * 0.2) < 1, "PRICE-023 waiting gains 20 %% of the wheat: %s" % (panel.valueBest - panel.valueNow))
 
     lua.execute('showScreen("fields")')
     t = texts(lua)
     panel = spec.snapshot.panel
     check(abs(panel.harvestValue - 0.9 * 10 * 10000 * 1.5 * 0.5) < 1 and "~135000 l  $67,500" in t,
-          "field 12: 135,000 l of wheat worth $67,500: %s" % [x for x in t if x.startswith("~")])
-    check(panel.dryFor == 2 and "Dry for 2 h" in t, "harvest window: dry for 2 h (%s)" % panel.dryFor)
+          "FIELD-012 field 12: 135,000 l of wheat worth $67,500: %s" % [x for x in t if x.startswith("~")])
+    check(panel.dryFor == 2 and "Dry for 2 h" in t, "FIELD-021 WX-030 harvest window: dry for 2 h (%s)" % panel.dryFor)
 
     lua.execute('showScreen("profit")')
     t = texts(lua)
     panel = spec.snapshot.panel
-    check(panel.count == 1 and abs(panel.perHour - (100 * 1.0 - 200 * 0.2 - 30)) < 1e-6, "profit: $100 out - $40 in - $30 = $30/h (%s)" % panel.perHour)
-    check("+$30/h" in t and "$720" in t, "profit text (and $720 a day): %s" % t[:20])
+    check(panel.count == 1 and abs(panel.perHour - (100 * 1.0 - 200 * 0.2 - 30)) < 1e-6, "PROD-020 profit: $100 out - $40 in - $30 = $30/h (%s)" % panel.perHour)
+    check("+$30/h" in t and "$720" in t, "PROD-020 PROD-023 profit text (and $720 a day): %s" % t[:20])
 
     lua.execute('showScreen("openContracts")')
     t = texts(lua)
     panel = spec.snapshot.panel
     check(panel.count == 2 and panel.rows[1].title == "Sowing" and "$2,000/ha" in t and panel.running == 1 and panel.max == 3,
-          "contracts to take: sowing $2,000/ha first, 1 of 3 running: %s" % t[:24])
+          "CONTR-010 CONTR-011 CONTR-012 contracts to take: sowing $2,000/ha first, 1 of 3 running: %s" % t[:24])
 
     lua.execute('showScreen("farms")')
     t = texts(lua)
     panel = spec.snapshot.panel
     names = [panel.rows[i].title for i in range(1, len(panel.rows) + 1)]
-    check(names == ["Neighbours", "DTM (you)"] and panel.place == 2 and "#2" in t and "$900,000" in t,
-          "all farms: the richest first, mine marked: %s" % names)
+    check(names == ["Neighbors", "DTM (you)"] and panel.place == 2 and "#2" in t and "$900,000" in t,
+          "FARM-021 all farms: the richest first, mine marked: %s" % names)
 
     lua.execute('showScreen("fieldMap")')
     t = texts(lua)
     panel = spec.snapshot.panel
     runs = panel.map.runs
     ids = sorted(set(runs[i][5] for i in range(1, len(runs) + 1)))
-    check(len(runs) > 10 and ids == ["12", "3", "7"], "field map: runs of cells for fields 12 and 7 (outlines) and 3 (a square of its area) (%d runs, %s)" % (len(runs), ids))
-    check("12" in t and "7" in t and "Harvest" in t, "field map labels and legend: %s" % t[:24])
-    check(lua.eval("overlappingBars()") == 0, "field map: no bar lies on another")
+    check(len(runs) > 10 and ids == ["12", "3", "7"], "FIELD-030 field map: runs of cells for fields 12 and 7 (outlines) and 3 (a square of its area) (%d runs, %s)" % (len(runs), ids))
+    check("12" in t and "7" in t and "Harvest" in t, "FIELD-031 field map labels and legend: %s" % t[:24])
+    check(lua.eval("overlappingBars()") == 0, "DISP-050 field map: no bar lies on another")
 
     # message board
     lua.execute("""
@@ -1551,19 +1555,19 @@ def test_v14(lua):
         frame()
     """)
     t = texts(lua)
-    check("Nothing written yet" in list(g.emptyTexts.values()), "empty message board says so")
+    check("Nothing written yet" in list(g.emptyTexts.values()), "FARM-033 empty message board says so")
     check("Do not unload corn here" in t and "it is for the BGA" in t and "Written on day 12 at 14:30" in t,
-          "message board: two lines and when: %s" % t)
+          "FARM-031 FARM-032 message board: two lines and when: %s" % t)
 
     # only wheat: the big single-product view
     lua.execute("""
         set(m, "pick", {4, 0}) set(m, "only", {"WHEAT"}) m:rescanStorageMonitor() frame()
     """)
     t = texts(lua)
-    check(spec.snapshot.single is not None and spec.snapshot.single.title == "Wheat" and "WHEAT" in t, "one product: shown big")
-    check(lua.eval("overlappingBars()") == 0, "single product: no bar lies on another")
+    check(spec.snapshot.single is not None and spec.snapshot.single.title == "Wheat" and "WHEAT" in t, "SET-034 DISP-040 one product: shown big")
+    check(lua.eval("overlappingBars()") == 0, "DISP-050 single product: no bar lies on another")
     lua.execute("set(m, 'only', {}) m:rescanStorageMonitor() frame()")
-    check(spec.snapshot.single is None and spec.snapshot.count == 2, "all products again")
+    check(spec.snapshot.single is None and spec.snapshot.count == 2, "SET-032 all products again")
 
     # screens by hand: the next one in the pick list
     lua.execute("""
@@ -1574,7 +1578,7 @@ def test_v14(lua):
         StorageMonitor.onActionPrevScreen()
         back = spec.target.name
     """)
-    check(g.after != g.before and g.back == g.before, "next / previous screen: %s -> %s -> %s" % (g.before, g.after, g.back))
+    check(g.after != g.before and g.back == g.before, "KEY-021 next / previous screen: %s -> %s -> %s" % (g.before, g.after, g.back))
 
     # the server's history: a sample, an event to the players, saved and sent to a player joining
     lua.execute("""
@@ -1603,12 +1607,12 @@ def test_v14(lua):
         StorageMonitorGraphEvent.run(sentEvents[#sentEvents])
     """)
     h = spec.serverHistory
-    check(h is not None and h.key == "4.0,0.0" and len(h.graph) == 3, "server history: 3 samples for the silo extension (%s)" % (h and len(h.graph)))
-    check(len(g.sentEvents) == 3 and g.sentEvents[1].reset is True and g.sentEvents[2].reset is False, "a sample event each, the first starts the history")
-    check(len(g.m3.spec_storageMonitor.serverHistory.graph) == 3, "server history saved and loaded")
-    check(len(g.m4.spec_storageMonitor.serverHistory.graph) == 3, "server history sent to a player joining")
+    check(h is not None and h.key == "4.0,0.0" and len(h.graph) == 3, "HIST-030 HIST-032 server history: 3 samples for the silo extension (%s)" % (h and len(h.graph)))
+    check(len(g.sentEvents) == 3 and g.sentEvents[1].reset is True and g.sentEvents[2].reset is False, "HIST-031 a sample event each, the first starts the history")
+    check(len(g.m3.spec_storageMonitor.serverHistory.graph) == 3, "HIST-032 server history saved and loaded")
+    check(len(g.m4.spec_storageMonitor.serverHistory.graph) == 3, "HIST-032 SET-072 server history sent to a player joining")
     lua.execute("set(m, 'mode', 3) m:rescanStorageMonitor() StorageMonitor.refreshStorageMonitorData(m)")
-    check(spec.snapshot.graph is not None and len(spec.snapshot.graph) == 3, "the graph is the server's history")
+    check(spec.snapshot.graph is not None and len(spec.snapshot.graph) == 3, "HIST-033 the graph is the server's history")
 
 
 def test_visitor_sees_owner_farm(lua):
@@ -1628,14 +1632,14 @@ def test_visitor_sees_owner_farm(lua):
     spec = g.spec
     lua.execute('showScreen("fields")')
     panel = spec.snapshot.panel
-    check(panel.count == 3 and panel.ready == 1, "visitor: the owner's 3 fields, not the visitor's 1 (%s)" % panel.count)
+    check(panel.count == 3 and panel.ready == 1, "FARM-020 visitor: the owner's 3 fields, not the visitor's 1 (%s)" % panel.count)
     lua.execute('showScreen("fleet")')
     names = [spec.snapshot.panel.rows[i].title for i in range(1, len(spec.snapshot.panel.rows) + 1)]
-    check(names == ["Fendt 942", "Case Magnum"], "visitor: the owner's vehicles, not the neighbour's truck: %s" % names)
+    check(names == ["Fendt 942", "Case Magnum"], "FARM-020 visitor: the owner's vehicles, not the neighbor's truck: %s" % names)
     lua.execute('showScreen("farms")')
     panel = spec.snapshot.panel
     titles = [panel.rows[i].title for i in range(1, len(panel.rows) + 1)]
-    check(panel.place == 2 and titles == ["Neighbours (you)", "DTM"], "visitor: the board's place is the owner's, 'you' is the visitor: %s" % titles)
+    check(panel.place == 2 and titles == ["Neighbors (you)", "DTM"], "FARM-021 visitor: the board's place is the owner's, 'you' is the visitor: %s" % titles)
     lua.execute("""
         StorageMonitor.boardCache = {}
         showScreen("fields")
@@ -1645,9 +1649,9 @@ def test_visitor_sees_owner_farm(lua):
         StorageMonitor.boardCache = {}
         StorageMonitor.refreshStorageMonitorData(m)
     """)
-    check(len(g.notes) == 0, "visitor: no game messages from another farm's board (%s)" % list(g.notes.values()))
-    check(lua.eval("StorageMonitor.farmOverride") is None, "the farm is put back after reading")
-    check(lua.eval("StorageMonitor.getPlayerFarmId()") == 2, "outside a board the player's own farm")
+    check(len(g.notes) == 0, "ALERT-021 visitor: no game messages from another farm's board (%s)" % list(g.notes.values()))
+    check(lua.eval("StorageMonitor.farmOverride") is None, "FARM-020 the farm is put back after reading")
+    check(lua.eval("StorageMonitor.getPlayerFarmId()") == 2, "FARM-020 outside a board the player's own farm")
 
 
 def test_materials_never_kept(lua):
@@ -1694,9 +1698,9 @@ def test_materials_never_kept(lua):
         bGlass = materials[nodeMaterial[glass]].texture
     """)
     g = lua.globals()
-    check(g.badSets == 0, "no material id is used after the game freed it (%d times)" % g.badSets)
-    check(g.iconsShown > 0, "icons still shown (%d)" % g.iconsShown)
-    check(str(g.bGlass).endswith("screen_field.dds"), "the theme is on the glass: %s" % g.bGlass)
+    check(g.badSets == 0, "DISP-051 DISP-060 no material id is used after the game freed it (%d times)" % g.badSets)
+    check(g.iconsShown > 0, "DISP-051 icons still shown (%d)" % g.iconsShown)
+    check(str(g.bGlass).endswith("screen_field.dds"), "DISP-060 the theme is on the glass: %s" % g.bGlass)
 
 
 def test_two_faces(lua):
@@ -1720,11 +1724,11 @@ def test_two_faces(lua):
     """)
     g = lua.globals()
     spec = g.spec
-    check(len(spec.faces) == 2, "two faces")
-    check(g.frontBars > 0 and g.frontTexts > 0 and g.backBefore == 0, "in front: the front face only")
-    check(g.backBars > 0 and g.backTexts > 0 and g.frontAfter == 0, "behind: the back face, the front's bars hidden")
+    check(len(spec.faces) == 2, "DISP-081 two faces")
+    check(g.frontBars > 0 and g.frontTexts > 0 and g.backBefore == 0, "DISP-081 in front: the front face only")
+    check(g.backBars > 0 and g.backTexts > 0 and g.frontAfter == 0, "DISP-081 behind: the back face, the front's bars hidden")
     tex = [str(lua.eval("materials[nodeMaterial[%d]].texture" % spec.faces[i].glassNode)) for i in (1, 2)]
-    check(all(x.endswith("screen_field.dds") for x in tex), "theme on both glasses: %s" % tex)
+    check(all(x.endswith("screen_field.dds") for x in tex), "DISP-060 theme on both glasses: %s" % tex)
 
 
 def test_performance(lua):
@@ -1758,11 +1762,11 @@ def test_performance(lua):
         flipped[camera] = nil
     """)
     g = lua.globals()
-    check(g.farTarget == "Multifruit Silo", "a far monitor still finds its storage (rates, alerts)")
-    check(3 <= g.farReads <= 4, "far: a read every 10 s (%d in 30 s)" % g.farReads)
-    check(g.nearReads >= 29, "near: a read every second (%d in 30 s)" % g.nearReads)
-    check(g.headers == 8, "at most 8 monitors drawn (%d)" % g.headers)
-    check(g.awayTexts == 0, "monitors behind the camera are not drawn (%d texts)" % g.awayTexts)
+    check(g.farTarget == "Multifruit Silo", "DISP-084 a far monitor still finds its storage (rates, alerts)")
+    check(3 <= g.farReads <= 4, "DISP-084 far: a read every 10 s (%d in 30 s)" % g.farReads)
+    check(g.nearReads >= 29, "DISP-084 near: a read every second (%d in 30 s)" % g.nearReads)
+    check(g.headers == 8, "DISP-082 at most 8 monitors drawn (%d)" % g.headers)
+    check(g.awayTexts == 0, "DISP-081 monitors behind the camera are not drawn (%d texts)" % g.awayTexts)
 
 
 def test_errors_do_not_escape(lua):
@@ -1794,15 +1798,15 @@ def test_errors_do_not_escape(lua):
         StorageMonitor.drawStorageMonitor = realDraw
     """)
     g = lua.globals()
-    check(not g.ok1 and "boom" in str(g.err1), "the error reaches the game (and its log): %s" % g.err1)
-    check(g.ok2 and g.ok3, "after that the listener runs again without errors")
-    check(g.m.spec_storageMonitor.failed is True, "failing monitor is switched off")
-    check(g.otherWorking, "the other monitor keeps working")
+    check(not g.ok1 and "boom" in str(g.err1), "DISP-085 the error reaches the game (and its log): %s" % g.err1)
+    check(g.ok2 and g.ok3, "DISP-085 after that the listener runs again without errors")
+    check(g.m.spec_storageMonitor.failed is True, "DISP-085 failing monitor is switched off")
+    check(g.otherWorking, "DISP-085 the other monitor keeps working")
     check(g.StorageMonitor.farmOverride is None, "no farm override left behind")
-    check(not g.okDraw1 and g.okDraw2, "a draw error reaches the game once, then the listener runs again")
-    check(g.other.spec_storageMonitor.failed is True, "the monitor that failed to draw is switched off")
-    check(g.StorageMonitor.drawingMonitor is None, "nothing left half drawn")
-    check(sum(1 for l in g.logs.values() if "switched off" in l) == 2, "each logged once, not every frame")
+    check(not g.okDraw1 and g.okDraw2, "DISP-085 a draw error reaches the game once, then the listener runs again")
+    check(g.other.spec_storageMonitor.failed is True, "DISP-085 the monitor that failed to draw is switched off")
+    check(g.StorageMonitor.drawingMonitor is None, "DISP-085 nothing left half drawn")
+    check(sum(1 for l in g.logs.values() if "switched off" in l) == 2, "DISP-085 each logged once, not every frame")
 
 
 def test_layout_matches_texture(lua):
@@ -1820,8 +1824,8 @@ def test_layout_matches_texture(lua):
 def test_static():
     src = open(os.path.join(ROOT, "scripts", "StorageMonitor.lua"), encoding="utf-8").read()
     code = re.sub(r"--[^\n]*", "", src)
-    check("//" not in code, "no Lua 5.3 integer division")
-    check("goto" not in code, "no goto (Lua 5.1)")
+    check("//" not in code, "MOD-014 no Lua 5.3 integer division")
+    check("goto" not in code, "MOD-014 no goto (Lua 5.1)")
     keys = set(re.findall(r'getText\("([A-Za-z0-9_]+)"', src))
     keys |= set(re.findall(r'key = "([A-Za-z0-9_]+)"', src))
     keys |= set(re.findall(r'\bT\("([A-Za-z0-9_]+)"', src))       # local T = StorageMonitor.getText
@@ -1837,7 +1841,7 @@ def test_static():
         keys |= set(re.findall(r"\$l10n_([A-Za-z0-9_]+)", open(os.path.join(ROOT, "placeables", f), encoding="utf-8").read()))
     for lang, t in trans.items():
         for k in keys:
-            check('name="%s"' % k in t, "%s missing in %s" % (k, lang))
+            check('name="%s"' % k in t, "MOD-021 %s missing in %s" % (k, lang))
     test_all_languages()
 
 
@@ -1857,19 +1861,19 @@ def test_all_languages():
     for lang in LANGUAGES:
         path = os.path.join(ROOT, "translations", "translation_%s.xml" % lang)
         if not os.path.exists(path):
-            check(False, "translation_%s.xml missing" % lang)
+            check(False, "MOD-020 translation_%s.xml missing" % lang)
             continue
         texts_ = dict(read(lang))
         missing = [k for k, _ in en if k not in texts_]
-        check(not missing, "%s: %d texts missing (%s)" % (lang, len(missing), missing[:3]))
+        check(not missing, "MOD-020 %s: %d texts missing (%s)" % (lang, len(missing), missing[:3]))
         bad = [k for k, v in en if k in texts_ and placeholder.findall(v) != placeholder.findall(texts_[k])]
-        check(not bad, "%s: placeholders differ from English in %s" % (lang, bad[:5]))
+        check(not bad, "MOD-020 %s: placeholders differ from English in %s" % (lang, bad[:5]))
     mod = open(os.path.join(ROOT, "modDesc.xml"), encoding="utf-8").read()
     described = set(re.findall(r"<([a-z]{2})><!\[CDATA\[", mod))
-    check(described >= set(LANGUAGES), "modDesc description missing for %s" % sorted(set(LANGUAGES) - described))
+    check(described >= set(LANGUAGES), "MOD-005 modDesc description missing for %s" % sorted(set(LANGUAGES) - described))
 
 
-def main():
+def run():
     test_helpers(new_runtime())
     test_snapshot(new_runtime())
     test_list_layout(new_runtime())
@@ -1895,6 +1899,10 @@ def main():
     test_errors_do_not_escape(new_runtime())
     test_layout_matches_texture(new_runtime())
     test_static()
+
+
+def main():
+    run()
     if failures:
         print("%d FAILED" % len(failures))
         sys.exit(1)
