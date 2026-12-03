@@ -83,7 +83,7 @@ def render(count, out, theme=1, scene=None):
         return f.getlength(s) / PX * SCALE
 
     # product icons: the game's HUD images are packed in dataS.gar; with DTM_ICON_DIR set to a folder of
-    # <fill type name>.png images, the mockups show those instead of a coloured square
+    # <fill type name>.png images, the mockups show those instead of a colored square
     materials = {}
 
     def icon_for(name):
@@ -217,7 +217,7 @@ def render(count, out, theme=1, scene=None):
         elif sh["visible"]:
             x0, y0 = uv(sh["x"], sh["y"])
             x1, y1 = uv(sh["x"] + sh["w"], sh["y"] - sh["h"])
-            glow = g.StorageMonitor.BAR_GLOW       # the game gets colour x glow; show the colour itself
+            glow = g.StorageMonitor.BAR_GLOW       # the game gets color x glow; show the color itself
             d.rectangle([x0, y0, x1, y1], fill=tuple(int(min(1, v / glow) * 255) for v in sh["color"]) + (255,))
     for op in ops:
         if op[0] == "text":
@@ -231,7 +231,7 @@ def render(count, out, theme=1, scene=None):
     print("wrote", out, "(%d texts, %d bars)" % (sum(1 for o in ops if o[0] == "text"), sum(1 for sh in shapes.values() if sh["visible"])))
 
 
-SCALE = 1.5     # screen height in metres for the frame above (any value works)
+SCALE = 1.5     # screen height in meters for the frame above (any value works)
 ICON_DIR = os.environ.get("DTM_ICON_DIR")     # optional: <fill type name>.png images to draw as product icons
 NEW_KINDS = ("prices", "alert", "finance", "beehive")
 FARM_KINDS = ("fields", "weather", "fleet", "contracts", "allPens", "allProductions")
@@ -570,8 +570,8 @@ KIND_SCENES = {
     "prices": """
         sceneInfo = {}
         local names = {{"WHEAT", "Wheat", 412000, 0.42, "Grain Elevator", 1.08}, {"CANOLA", "Canola", 168500, 0.81, "Oil Mill", 0.95},
-                       {"BARLEY", "Barley", 96200, 0.37, "Grain Elevator", 1.02}, {"SOYBEAN", "Soybeans", 61800, 0.78, "Harbour", 1.12},
-                       {"MAIZE", "Corn", 40250, 0.36, "Biogas Plant", 0.97}, {"SORGHUM", "Sorghum", 18400, 0.40, "Harbour", 1.0},
+                       {"BARLEY", "Barley", 96200, 0.37, "Grain Elevator", 1.02}, {"SOYBEAN", "Soybeans", 61800, 0.78, "Harbor", 1.12},
+                       {"MAIZE", "Corn", 40250, 0.36, "Biogas Plant", 0.97}, {"SORGHUM", "Sorghum", 18400, 0.40, "Harbor", 1.0},
                        {"CHAFF", "Chaff", 2100, nil, nil, 1.0}}
         local levels, stations = {}, {}
         for i, n in ipairs(names) do

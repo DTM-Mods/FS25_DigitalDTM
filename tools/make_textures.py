@@ -45,7 +45,7 @@ LAYOUT = {
 }
 ROWS = 7
 
-# Colour themes: one screen texture each (textures/screen_<id>.dds). The text and bar colours of each theme
+# Color themes: one screen texture each (textures/screen_<id>.dds). The text and bar colors of each theme
 # are in StorageMonitor.THEMES (scripts/StorageMonitor.lua); keep the ids in the same order.
 THEMES = {
     "night": dict(bg=((9, 16, 29), (12, 22, 38)), header=((16, 38, 68), (13, 30, 54)), panel=(14, 27, 47),
@@ -161,7 +161,7 @@ def draw_background(theme="night"):
     return img.convert("RGB")
 
 
-SAMPLE = [  # title, litres, colour (as the Lua palette)
+SAMPLE = [  # title, liters, color (as the Lua palette)
     ("Wheat", 412000, (0.93, 0.76, 0.33)),
     ("Canola", 168500, (0.98, 0.90, 0.20)),
     ("Barley", 96200, (0.85, 0.66, 0.36)),
@@ -271,7 +271,7 @@ def main():
             preview.resize(TEX_SIZE, Image.LANCZOS).save(os.path.join(SRC, "monitor_preview_tex.png"))
         print("wrote", screen)
 
-    white = os.path.join(SRC, "monitor_white_diffuse.png")     # the live bars' texture (colour comes from the script)
+    white = os.path.join(SRC, "monitor_white_diffuse.png")     # the live bars' texture (color comes from the script)
     Image.new("RGBA", (16, 16), (255, 255, 255, 255)).save(white)
 
     if "--no-dds" in sys.argv:

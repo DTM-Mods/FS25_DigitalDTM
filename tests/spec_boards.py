@@ -326,6 +326,71 @@ def test_owner_farm_fallbacks():
           "FARM-020 without an owner: the player's farm, else the mission's, else farm 1 (%s %s %s)" % (g.spectatorOwned, g.missionFarm, g.farmOne))
 
 
+def test_all_farms():
+    lua = rt(HELPERS, """
+        FarmManager = {SPECTATOR_FARM_ID = 0}
+        -- farmland: two fields of farm 1 (10 + 2.5 ha), one of farm 2, a farmland of farm 1 without a field
+        local owners = {[1] = 1, [2] = 1, [3] = 2, [4] = 1}
+        g_farmlandManager = {getFarmlands = function() return {{id = 1, field = {areaHa = 10}}, {id = 2, field = {areaHa = 2.5}},
+                                                              {id = 3, field = {areaHa = 4}}, {id = 4}} end,
+                             getFarmlandOwner = function(self, id) return owners[id] end}
+        -- vehicles: two of farm 1 (one leased), an implement of farm 1, one of farm 2
+        VehiclePropertyState = {OWNED = 1, LEASED = 2, MISSION = 3}
+        local function veh(farm, extra)
+            local v = {typeName = "tractor", propertyState = 1}
+            function v:getOwnerFarmId() return farm end
+            function v:getIsControlled() return false end
+            for k, x in pairs(extra or {}) do v[k] = x end
+            return v
+        end
+        g_currentMission.vehicleSystem = {vehicles = {veh(1), veh(1, {propertyState = 2}), veh(1, {spec_attachable = {}}), veh(2)}}
+        -- animals: 24 + 6 of farm 1, 10 of farm 2
+        local function pen(farm, n)
+            local p = {}
+            function p:getOwnerFarmId() return farm end
+            function p:getNumOfAnimals() return n end
+            return p
+        end
+        g_currentMission.placeableSystem = {placeables = {pen(1, 24), pen(1, 6), pen(2, 10)}}
+        local neighbors = {farmId = 2, name = "Neighbors", money = 900000}
+        function neighbors:getColor() return {0.1, 0.2, 0.3} end
+        g_farmManager = {getFarms = function() return {{farmId = 0, name = "Spectators", money = 0},
+            {farmId = 1, name = "DTM", money = 450000}, neighbors, {farmId = 3}, {farmId = 4, name = "Broke", money = -1000}} end}
+        g_localPlayer.farmId = 4                -- the player looking is of farm 4, the board is farm 1's
+        panel = StorageMonitor.readFarms(1)
+        sum = StorageMonitor.boardSummary(panel)
+        cellsOf = {}
+        for _, c in ipairs(sum.cells) do table.insert(cellsOf, c[1] .. "=" .. c[2] .. "/" .. c[3]) end
+        -- first place, and a farm without a balance
+        g_farmManager = {getFarms = function() return {{farmId = 1, name = "DTM", money = 450000}, {farmId = 3}} end}
+        first = StorageMonitor.boardSummary(StorageMonitor.readFarms(1))
+        none = StorageMonitor.boardSummary(StorageMonitor.readFarms(3))
+    """)
+    g = lua.globals()
+    p = g.panel
+    rows = [p.rows[i] for i in range(1, len(p.rows) + 1)]
+    check([r.title for r in rows] == ["Neighbors", "DTM", "Broke (you)", "Farm 3"],
+          "FARM-040 a row per farm but the spectators, the richest first, no balance last, '(you)' for the player's: %s"
+          % [r.title for r in rows])
+    check(rows[1].sub == "2 fields (12.5 ha)  2 vehicles  30 animals" and rows[0].sub == "1 fields (4.0 ha)  1 vehicles  10 animals"
+          and rows[3].sub == "0 fields (0.0 ha)  0 vehicles  0 animals",
+          "FARM-040 fields on its farmland, its vehicles as My vehicles counts them, its animals: %s / %s" % (rows[1].sub, rows[0].sub))
+    check(rows[0].value == "$900,000" and rows[1].value == "$450,000" and rows[2].value == "-$1,000" and rows[3].value == "--"
+          and rows[1].valueColor == "accent" and rows[0].valueColor == "text" and rows[1].subColor == "text" and rows[0].subColor == "dim",
+          "FARM-040 the balance as the value ('--' without), the board's farm in accent: %s" % [r.value for r in rows])
+    check(list(rows[0].swatch.values()) == [0.1, 0.2, 0.3] and rows[1].swatch == "accent" and rows[2].swatch == "dim",
+          "FARM-040 the farm's color as the square, else accent for the board's farm and dim for the others")
+    check(rows[0].ratio == 1 and abs(rows[1].ratio - 0.5) < 1e-9 and rows[2].ratio == 0 and rows[3].ratio is None,
+          "FARM-040 the bar is the balance over the richest one's, none below 0: %s" % [r.ratio for r in rows])
+    s = g.sum
+    check(s.label == "MY PLACE" and s.big == "#2" and s.bigColor == "accent" and s.note == "of 4 farms"
+          and list(g.cellsOf.values()) == ["My balance=$450,000/accent", "Richest=Neighbors/text", "Farms=4/text"]
+          and list(s.heads.values()) == ["FARM", "FIELDS  VEHICLES  ANIMALS", "BALANCE"],
+          "FARM-041 MY PLACE #2 of 4 farms, my balance, the richest, the farms, the heads: %s %s" % (s.big, list(g.cellsOf.values())))
+    check(g.first.big == "#1" and g.first.bigColor == "ok" and g.none.cells[1][2] == "--",
+          "FARM-041 green when first; '--' without a balance: %s %s" % (g.first.big, g.none.cells[1][2]))
+
+
 def test_message_sizes():
     lua = rt(HELPERS, """
         showScreen("message")
@@ -1119,7 +1184,7 @@ def test_sell_plan():
 def run():
     for t in (test_farm_screens_order, test_farm_screens_available, test_farm_screens_anywhere, test_boards_have_no_extras,
               test_board_sort, test_empty_boards, test_board_rows_drawn, test_board_flags, test_board_top_panel, test_board_reads,
-              test_owner_farm_fallbacks, test_message_sizes,
+              test_owner_farm_fallbacks, test_all_farms, test_message_sizes,
               test_crop_stages, test_field_rows, test_field_needs, test_field_panel_and_notes, test_field_alerts_many, test_field_map,
               test_weather_types, test_weather_panel, test_weather_rows_and_alerts,
               test_fleet, test_my_contracts, test_contracts_to_take,

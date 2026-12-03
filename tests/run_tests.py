@@ -367,6 +367,17 @@ def test_snapshot(lua):
     s3 = lua.globals().snap3
     check(s3.capacity == 5000000 and s3["items"][1].percent == 83,
           "STORE-030 fermenting silo: 4,140,863 of 5,000,000 l = 83 %% (got %s, %s %%)" % (s3.capacity, s3["items"][1].percent))
+    # equal capacities, but it holds more than that one capacity (plus 1 l): each product has its own room
+    lua.execute("""
+        over = makeStorage({[100] = 800, [101] = 700}, 1000, {[100] = 1000, [101] = 1000})
+        snapOver = StorageMonitor.buildSnapshot({{storage = over}}, nil, function(i) return fillTypes[i] end)
+        edge = makeStorage({[100] = 600, [101] = 401}, 1000, {[100] = 1000, [101] = 1000})
+        snapEdge = StorageMonitor.buildSnapshot({{storage = edge}}, nil, function(i) return fillTypes[i] end)
+    """)
+    so, se = lua.globals().snapOver, lua.globals().snapEdge
+    check(so.capacity == 2000 and se.capacity == 1000,
+          "STORE-030 holding more than the one capacity plus 1 l adds up the products' capacities (%s), 1 l over still shares (%s)"
+          % (so.capacity, se.capacity))
 
 
 def test_list_layout(lua):
@@ -1029,16 +1040,21 @@ def test_alerts(lua):
     check(g.stripe > g.stripeOff, "ALERT-010 the stripe blinks (%s / %s bars)" % (g.stripe, g.stripeOff))
     lua.execute("set(m, 'alerts', 1) StorageMonitor.refreshStorageMonitorData(m) frame()")
     check(len(spec.alertList) == 0 and not any(x.startswith("!") for x in texts(lua)), "ALERT-011 alerts off")
-    # another farm's monitor never sends a message
+    # another farm's monitor never sends a message: farm 2's monitor shows farm 2's silo, which runs nearly full
+    # while the player (farm 1) is at this game
     lua.execute("""
         m2 = newMonitor(false)
         function m2:getOwnerFarmId() return 2 end
         set(m2, "alerts", 3)
+        neighborSilo = otherFarm.spec_silo.storages[1]
+        m2:rescanStorageMonitor()
         StorageMonitor.refreshStorageMonitorData(m2)
-        sNear.fillLevels[100] = 100 StorageMonitor.refreshStorageMonitorData(m2)
-        sNear.fillLevels[100] = 990000 StorageMonitor.announced = {} StorageMonitor.refreshStorageMonitorData(m2)
+        neighborSilo.fillLevels[100] = 99000 StorageMonitor.announced = {} StorageMonitor.refreshStorageMonitorData(m2)
+        m2Alert = m2.spec_storageMonitor.alertList[1]
     """)
-    check(len(g.notes) == 1, "ALERT-021 another farm's monitor: no message")
+    check(g.m2Alert is not None and g.m2Alert.text == "Nearly full: 99%" and len(g.notes) == 1,
+          "ALERT-021 another farm's monitor has a new alert (%s) but gives no message (%d)"
+          % (g.m2Alert and g.m2Alert.text, len(g.notes)))
 
 
 KINDS2 = r"""
@@ -1644,12 +1660,13 @@ def test_visitor_sees_owner_farm(lua):
         StorageMonitor.boardCache = {}
         showScreen("fields")
         StorageMonitor.announced = {}
-        fields[2].farmland.owner = 2       -- something changes: a new alert on the owner's board
-        fields[1].farmland.owner = 1
+        -- every alert of the owner's board is new since the last reading (it was known as none)
+        for screen in pairs(spec.alertKnownBy) do spec.alertKnownBy[screen] = {} end
         StorageMonitor.boardCache = {}
         StorageMonitor.refreshStorageMonitorData(m)
     """)
-    check(len(g.notes) == 0, "ALERT-021 visitor: no game messages from another farm's board (%s)" % list(g.notes.values()))
+    check(len(spec.alertList) >= 1 and len(g.notes) == 0,
+          "ALERT-021 visitor: %d new alerts on another farm's board, no game messages (%s)" % (len(spec.alertList), list(g.notes.values())))
     check(lua.eval("StorageMonitor.farmOverride") is None, "FARM-020 the farm is put back after reading")
     check(lua.eval("StorageMonitor.getPlayerFarmId()") == 2, "FARM-020 outside a board the player's own farm")
 

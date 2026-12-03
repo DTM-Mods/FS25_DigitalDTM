@@ -72,8 +72,8 @@ Monthly upkeep: $3
 
 A live screen for your silos, productions, animal pens, bunker silos, bale or pallet sheds, manure heaps, greenhouses and beehives, and for your whole farm: fields, weather, vehicles, contracts, money, a message board.
 
-Place it at a storage and it shows what is in it, in colour:
-- silos: how full in percent (green, amber, red from the level you set), used, free and total capacity, one bar with every product in its own colour
+Place it at a storage and it shows what is in it, in color:
+- silos: how full in percent (green, amber, red from the level you set), used, free and total capacity, one bar with every product in its own color
 - how fast it fills or empties ("+18,000 l/h") and when it is full or empty
 - productions: which lines run, which miss inputs or have a full output store; inputs (IN) and outputs (OUT), empty inputs in red; which input runs out first
 - animal pens: number of animals, food, water, straw, productivity and the tanks; how long the food lasts
@@ -85,11 +85,12 @@ Place it at a storage and it shows what is in it, in colour:
 
 Screens for the whole farm:
 - my fields: the crop on every field, how far it has grown, which are ready to harvest (first), withered or to sow, what each needs (lime, fertilizer, plowing, rolling, weeds), the expected harvest and its worth, and how long it stays dry
-- map of my fields: every field drawn in the colour of its crop's state
+- map of my fields: every field drawn in the color of its crop's state
 - weather: the temperature, the weather now, in the next hours and the next days, when it changes, and whether the crops are dry
 - my vehicles: helpers at work, fuel and damage of every vehicle; low fuel and damage first
 - my contracts, and contracts to take: the best reward per hectare first, and how many more your farm may take
 - all my animal pens and all my productions on one screen each, the ones that need you first
+- what my productions need: every input of every production, empty ones red and blinking, low ones amber, how much it takes to fill up and how much your silos hold
 - production profit: what every running production line earns per in-game hour, inputs, outputs and upkeep
 - when to sell: for every product in your silos the best month on the seasonal prices and how much more it is worth then
 - all farms: every farm on the server side by side, with money, fields, vehicles and animals
@@ -104,7 +105,7 @@ Slideshow: tick several screens and the monitor shows them in turn (10 to 60 sec
 
 Alerts: a blinking red stripe and a line in the footer when a silo is nearly full (from the level you set), an input is empty, animals run low on food or water, a tank is full, fields are ready to harvest (and rain is coming), a helper runs out of fuel, or a product sells for the price you wait for. Optionally also as a game message for everyone on the farm.
 
-Stand in front of it and press the activate key for its settings: the storage or farm screen, connected silos, screen size (0.8 to 6 m wide), brightness (5 levels, readable at night), colours (night blue, green, amber terminal, daylight), your own title, storage, prices or history, the products shown, alerts, the nearly full level, a price alert and the slideshow. Everyone on the server sees the same settings and they are saved with the game.
+Stand in front of it and press the activate key for its settings: the storage or farm screen, connected silos, screen size (0.8 to 12 m wide), height (Silo Mount, Wall Mount, Hanging: 0.5 to 12 m), brightness (5 levels, readable at night), colors (night blue, green, amber terminal, daylight), your own title, storage, prices or history, the products shown, alerts, the nearly full level, a price alert and the slideshow. Everyone on the server sees the same settings and they are saved with the game.
 
 Seven models (Buildings > Tools): Kiosk, Wall, Billboard, Two-Sided Billboard, Silo Mount, Wall Mount (flat on a building) and Hanging (on rods, for inside a shed).
 ```

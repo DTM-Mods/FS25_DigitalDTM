@@ -72,7 +72,7 @@ VARIANTS = {
 }
 RAISED = ("silo", "hang")       # mounts whose bottom edge stays put and that grow upwards
 
-MATERIALS = {   # name: (base colour, emission, roughness)
+MATERIALS = {   # name: (base color, emission, roughness)
     "monitor_frame": ((0.035, 0.038, 0.045), None, 0.45),
     "monitor_metal": ((0.30, 0.32, 0.35), None, 0.35),
     "monitor_base": ((0.10, 0.11, 0.12), None, 0.6),
@@ -115,8 +115,8 @@ def make_materials(screen_image):
     mat.diffuse_color = (0.05, 0.08, 0.13, 1.0)
     mat.use_backface_culling = True
 
-    # live bars: the game's glowShader in "staticLight" mode, whose glow colour the script sets per copy
-    # (emitColor), like vehicle dashboard lights; a plain white texture, the colour comes from emitColor
+    # live bars: the game's glowShader in "staticLight" mode, whose glow color the script sets per copy
+    # (emitColor), like vehicle dashboard lights; a plain white texture, the color comes from emitColor
     mat = bpy.data.materials.new("monitor_bar")
     mat.use_nodes = True
     nodes, links = mat.node_tree.nodes, mat.node_tree.links
@@ -225,7 +225,7 @@ def attrs(obj, **kw):
 
 
 def head(v):
-    """The screen unit around its own centre (glass centre at the origin, facing +z)."""
+    """The screen unit around its own center (glass center at the origin, facing +z)."""
     w = v["width"]
     h = w / 1.6
     b, d, hd = v["bezel"], v["depth"], v["housing"]
@@ -269,7 +269,7 @@ def mount(v):
             m.box((x - p / 2, 0.0, -p / 2), (x + p / 2, top, p / 2), "monitor_metal", skip=("-y",))
             m.box((x - p * 2, 0.0, -p * 3), (x + p * 2, 0.02, p * 3), "monitor_base", skip=("-y",))
         m.box((-v["post_x"], bottom_y - p * 1.4, -p * 0.3), (v["post_x"], bottom_y - p * 0.6, p * 0.3), "monitor_metal")
-    elif v["mount"] == "hang":   # in the mount node's space: screen centre at y = 0; two rods up to ceiling plates
+    elif v["mount"] == "hang":   # in the mount node's space: screen center at y = 0; two rods up to ceiling plates
         rod, r = v["rod"], 0.03
         top_y = h / 2 + b
         for sx in (-1, 1):
@@ -286,7 +286,7 @@ def mount(v):
             m.box((x - p * 2, 0.0, back_z - p * 3), (x + p * 2, 0.02, back_z + p * 1.2), "monitor_base", skip=("-y",))
         # cross bar under the screen
         m.box((-v["post_x"], bottom_y - p * 1.4, back_z - p * 0.8), (v["post_x"], bottom_y - p * 0.6, back_z - p * 0.2), "monitor_metal")
-    elif v["mount"] == "silo":   # in the mount node's space: screen centre at y = 0
+    elif v["mount"] == "silo":   # in the mount node's space: screen center at y = 0
         arm, a = v["arm"], max(0.05, b * 0.9)
         h2 = h / 2
         for sx in (-1, 1):
@@ -319,7 +319,7 @@ def build(name, v):
     two = v.get("two_sided", False)
     zo = (v["depth"] / 2 + v["housing"] + v["post"] / 2) if two else 0.0    # back to back, posts between
 
-    def place(p):      # head local -> model: tilt about x, then lift to the screen centre
+    def place(p):      # head local -> model: tilt about x, then lift to the screen center
         y = p.y * math.cos(tilt) - p.z * math.sin(tilt)
         z = p.y * math.sin(tilt) + p.z * math.cos(tilt)
         return Vector((p.x, y + cy, z + zo))
@@ -329,7 +329,7 @@ def build(name, v):
         return Vector((-q.x, q.y, -q.z))
 
     # Everything visible hangs below "mount", which the script scales to the chosen screen size: a silo
-    # mount from its bottom edge (the node sits at the screen centre), a free-standing one from the ground.
+    # mount from its bottom edge (the node sits at the screen center), a free-standing one from the ground.
     root = attrs(node("storageMonitor_" + name), clipDistance=float(v["clip"]))
     parent = node("mount", root, (0.0, v["center_y"] if silo else 0.0, 0.0))
     body, glass, glass_z = head(v)
@@ -363,7 +363,7 @@ def build(name, v):
               clipDistance=float(v["clip"]))
         screen = node("screen" + suffix, parent, tuple(fn(Vector((0.0, 0.0, glass_z)))), rot_x=v["tilt"], rot_y=rot_y)
         # 1 x 1 m rectangle, top-left corner at the node, spanning +x and -y, facing +z; hidden: the script
-        # copies it for every bar and sets each copy's place, size and colour
+        # copies it for every bar and sets each copy's place, size and color
         bar = Mesh()
         bar.quad([(0.0, -1.0, 0.0), (1.0, -1.0, 0.0), (1.0, 0.0, 0.0), (0.0, 0.0, 0.0)], "monitor_bar",
                  uv=((0.5, 0.5),) * 4)

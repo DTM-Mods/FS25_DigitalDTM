@@ -14,7 +14,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 TEXTURE_TOOL = r"C:\Program Files\GIANTS Software\GIANTS_Editor_10.0.14\tools\textureTool.exe"
 
-# name, screen width (m), draw distance (m), price, daily upkeep, raised mount (bottom edge height, centre to
+# name, screen width (m), draw distance (m), price, daily upkeep, raised mount (bottom edge height, center to
 # bottom edge of the model at size 1) or None, two-sided
 VARIANTS = [
     ("kiosk", 1.20, 30, 3500, 2, None, False),

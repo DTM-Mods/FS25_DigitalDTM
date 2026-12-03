@@ -2037,6 +2037,19 @@ def test_multiplayer_events():
     check(g.applied == 5 and g.forwardedOk,
           "SET-071 the server applies a player's change and passes it on to the others")
     check(g.noEcho, "SET-071 a player applies the server's change without sending it again")
+    # the server's history sample travels as a StorageMonitorGraphEvent: written on the server, read on a player's game
+    lua.execute("""
+        local gs = {}
+        StorageMonitorGraphEvent.new(m, "4.0,0.0", {t = 120.5, v = 600, cap = 1000}, true):writeStream(gs, nil)
+        StorageMonitorGraphEvent.new(m, "4.0,0.0", {t = 121, v = 640}, false):writeStream(gs, nil)
+        StorageMonitorGraphEvent.emptyNew():readStream(gs, {getIsServer = function() return true end})
+        StorageMonitorGraphEvent.emptyNew():readStream(gs, {getIsServer = function() return true end})
+        gh = m.spec_storageMonitor.serverHistory
+    """)
+    gh = g.gh
+    check(gh is not None and gh.key == "4.0,0.0" and len(gh.graph) == 2 and gh.graph[1].t == 120.5 and gh.graph[1].v == 600
+          and gh.graph[1].cap == 1000 and gh.graph[2].v == 640 and gh.graph[2].cap is None,
+          "HIST-031 a sample event read on a player's game puts the sample into the server's history (key, time, value, capacity)")
 
 
 # ---------------------------------------------------------------------------------------------------------------

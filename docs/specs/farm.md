@@ -1,7 +1,7 @@
 # Screens of the whole farm (FARM)
 The screens that show the whole farm instead of one building: which there are and when, how a board (a screen with
-rows instead of products) is laid out, whose farm a monitor shows, and the message board. Each board's own rows are
-in fields.md, weather.md, vehicles.md, contracts.md, productions.md, pens.md and prices.md.
+rows instead of products) is laid out, whose farm a monitor shows, the message board and the board of all farms. The
+other boards' own rows are in fields.md, weather.md, vehicles.md, contracts.md, productions.md, pens.md and prices.md.
 
 ## Which there are
 - **FARM-001** The farm's screens come after the storages nearby in the list of entries, in this order: "All silos of
@@ -55,3 +55,15 @@ in fields.md, weather.md, vehicles.md, contracts.md, productions.md, pens.md and
 - **FARM-032** The top panel says "Written on day <day> at <HH:MM>" of the in-game time it was written.
 - **FARM-033** Without a message the screen says "Nothing written yet" and "Stand here and press the activate key to
   write a message".
+
+## All farms
+- **FARM-040** "All farms" has a row per farm of the game but the spectators, titled with its name ("Farm <id>"
+  without one; "<name> (you)" for the farm of the player looking), with the farm's color as its square (else accent
+  for the board's farm, dim for the others). The middle text is "<n> fields (<area>)  <n> vehicles  <n> animals":
+  the fields on its farmland, its vehicles as My vehicles counts them (see FLEET-001) and the animals in its pens. The
+  value is its balance ("--" when the game doesn't give one), in the accent color for the board's farm, else the text
+  color. The richest farm comes first, farms without a balance last; the bar is the balance over the richest one's
+  (none below 0).
+- **FARM-041** The top panel: "MY PLACE" with the board's farm's place "#<n>" big (green when first, else accent;
+  "--" without one), the note "of <n> farms", and the cells "My balance" (accent, "--" without one), Richest (the
+  first farm's title) and Farms; the heads are FARM, "FIELDS  VEHICLES  ANIMALS" and BALANCE.
