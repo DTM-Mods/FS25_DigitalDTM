@@ -161,7 +161,6 @@
         <text name="storageMonitor_readyCaps" text="KLAR TIL HØST"/>
         <text name="storageMonitor_fieldsCount" text="Marker"/>
         <text name="storageMonitor_area" text="Areal"/>
-        <text name="storageMonitor_growing" text="Vokser"/>
         <text name="storageMonitor_toSow" text="Skal sås"/>
         <text name="storageMonitor_needWork" text="Kræver arbejde"/>
         <text name="storageMonitor_colField" text="MARK"/>
@@ -273,6 +272,7 @@
         <text name="storageMonitor_farms" text="Alle gårde"/>
         <text name="storageMonitor_fieldMap" text="Kort over mine marker"/>
         <text name="storageMonitor_alertHarvestRain" text="%d marker klar, regn om %d t"/>
+        <text name="storageMonitor_alertHarvestRainOne" text="%d mark klar, regn om %d t"/>
         <text name="storageMonitor_rainingNow" text="Det regner"/>
         <text name="storageMonitor_dryDay" text="Tørt en dag eller mere"/>
         <text name="storageMonitor_dryFor" text="Tørt i %d t"/>
@@ -308,7 +308,12 @@
         <text name="storageMonitor_colReward" text="BELØNNING"/>
         <text name="storageMonitor_noOpenContracts" text="Ingen ledige kontrakter lige nu"/>
         <text name="storageMonitor_myFarm" text="%s (dig)"/>
-        <text name="storageMonitor_farmParts" text="%d marker (%s)  %d køretøjer  %d dyr"/>
+        <text name="storageMonitor_farmFields" text="%d marker (%s)"/>
+        <text name="storageMonitor_farmFieldOne" text="%d mark (%s)"/>
+        <text name="storageMonitor_farmVehicles" text="%d køretøjer"/>
+        <text name="storageMonitor_farmVehicleOne" text="%d køretøj"/>
+        <text name="storageMonitor_farmAnimals" text="%d dyr"/>
+        <text name="storageMonitor_farmAnimalOne" text="%d dyr"/>
         <text name="storageMonitor_myPlace" text="MIN PLACERING"/>
         <text name="storageMonitor_ofFarms" text="af %d gårde"/>
         <text name="storageMonitor_myBalance" text="Min saldo"/>

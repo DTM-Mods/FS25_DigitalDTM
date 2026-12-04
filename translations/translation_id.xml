@@ -161,7 +161,6 @@
         <text name="storageMonitor_readyCaps" text="SIAP PANEN"/>
         <text name="storageMonitor_fieldsCount" text="Ladang"/>
         <text name="storageMonitor_area" text="Luas"/>
-        <text name="storageMonitor_growing" text="Tumbuh"/>
         <text name="storageMonitor_toSow" text="Perlu ditanam"/>
         <text name="storageMonitor_needWork" text="Perlu dikerjakan"/>
         <text name="storageMonitor_colField" text="LADANG"/>
@@ -273,6 +272,7 @@
         <text name="storageMonitor_farms" text="Semua pertanian"/>
         <text name="storageMonitor_fieldMap" text="Peta ladang saya"/>
         <text name="storageMonitor_alertHarvestRain" text="%d ladang siap, hujan dalam %d jam"/>
+        <text name="storageMonitor_alertHarvestRainOne" text="%d ladang siap, hujan dalam %d jam"/>
         <text name="storageMonitor_rainingNow" text="Sedang hujan"/>
         <text name="storageMonitor_dryDay" text="Kering sehari atau lebih"/>
         <text name="storageMonitor_dryFor" text="Kering selama %d jam"/>
@@ -308,7 +308,12 @@
         <text name="storageMonitor_colReward" text="IMBALAN"/>
         <text name="storageMonitor_noOpenContracts" text="Tidak ada kontrak tersedia saat ini"/>
         <text name="storageMonitor_myFarm" text="%s (Anda)"/>
-        <text name="storageMonitor_farmParts" text="%d ladang (%s)  %d kendaraan  %d hewan"/>
+        <text name="storageMonitor_farmFields" text="%d ladang (%s)"/>
+        <text name="storageMonitor_farmFieldOne" text="%d ladang (%s)"/>
+        <text name="storageMonitor_farmVehicles" text="%d kendaraan"/>
+        <text name="storageMonitor_farmVehicleOne" text="%d kendaraan"/>
+        <text name="storageMonitor_farmAnimals" text="%d hewan"/>
+        <text name="storageMonitor_farmAnimalOne" text="%d hewan"/>
         <text name="storageMonitor_myPlace" text="PERINGKAT SAYA"/>
         <text name="storageMonitor_ofFarms" text="dari %d pertanian"/>
         <text name="storageMonitor_myBalance" text="Saldo saya"/>

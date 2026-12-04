@@ -32,8 +32,8 @@ other boards' own rows are in fields.md, weather.md, vehicles.md, contracts.md, 
 - **FARM-014** A row to act on has a stripe in its color left of it; an urgent one blinks (on for 650 of every
   1000 ms).
 - **FARM-015** The top panel of a board shows a label, a big number in its color, an optional note under it, and up
-  to six cells (title and value) in two columns. A label too wide for its place first shrinks (down to size 0.019)
-  before it is shortened.
+  to six cells (title and value) in two columns. A label too wide for its place first shrinks until it fits whole
+  (down to size 0.019); only a label still too wide at 0.019 is shortened.
 - **FARM-016** My fields, the map and my vehicles are read at most every 10 seconds, and all farms likewise, once for
   all monitors of the same farm; the other boards are read at each reading of the monitor.
 
@@ -59,11 +59,11 @@ other boards' own rows are in fields.md, weather.md, vehicles.md, contracts.md, 
 ## All farms
 - **FARM-040** "All farms" has a row per farm of the game but the spectators, titled with its name ("Farm <id>"
   without one; "<name> (you)" for the farm of the player looking), with the farm's color as its square (else accent
-  for the board's farm, dim for the others). The middle text is "<n> fields (<area>)  <n> vehicles  <n> animals":
-  the fields on its farmland, its vehicles as My vehicles counts them (see FLEET-001) and the animals in its pens. The
-  value is its balance ("--" when the game doesn't give one), in the accent color for the board's farm, else the text
-  color. The richest farm comes first, farms without a balance last; the bar is the balance over the richest one's
-  (none below 0).
+  for the board's farm, dim for the others). The middle text is "<n> fields (<area>)  <n> vehicles  <n> animals",
+  each part in the singular for 1 ("1 field (<area>)", "1 vehicle", "1 animal"): the fields on its farmland, its
+  vehicles as My vehicles counts them (see FLEET-001) and the animals in its pens. The value is its balance ("--"
+  when the game doesn't give one), in the accent color for the board's farm, else the text color. The richest farm
+  comes first, farms without a balance last; the bar is the balance over the richest one's (none below 0).
 - **FARM-041** The top panel: "MY PLACE" with the board's farm's place "#<n>" big (green when first, else accent;
   "--" without one), the note "of <n> farms", and the cells "My balance" (accent, "--" without one), Richest (the
   first farm's title) and Farms; the heads are FARM, "FIELDS  VEHICLES  ANIMALS" and BALANCE.

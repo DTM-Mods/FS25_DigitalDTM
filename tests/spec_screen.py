@@ -730,6 +730,9 @@ def test_themes():
         end
         logs = {}
         set(m, "theme", 2) frame() frame() set(m, "theme", 2)
+        set(m, "theme", 3) frame() set(m, "theme", 2) frame() set(m, "theme", 3) frame()
+        local other = newMonitor(false, true)
+        set(other, "theme", 2) frame()
         setMaterialDiffuseMapFromFile = realDerive
         warn = 0
         for _, l in ipairs(logs) do if string.find(l, "theme texture", 1, true) then warn = warn + 1 end end
@@ -748,7 +751,8 @@ def test_themes():
     want = ["screen_night", "screen_field", "screen_amber", "screen_light"]
     check(all(t.count("textures/%s.dds" % w) == 2 for t, w in zip(tex, want)), "DISP-060 each theme's texture on every glass: %s" % tex)
     check(list(g.themeNames.values()) == ["Night blue", "Green", "Amber terminal", "Daylight"], "DISP-060 the four themes")
-    check(g.warn == 2, "DISP-060 a texture that doesn't load is logged once on each glass, not every frame (%d)" % g.warn)
+    check(g.warn == 2, "DISP-060 a texture that doesn't load is logged once for the game: not every frame, not per glass, "
+          "not when its theme is picked again (2 textures, %d lines)" % g.warn)
     check(lua.eval("isColor(pct, StorageMonitor.THEMES[4].colors.text)"), "DISP-061 Daylight: the percent in the text color")
     dc = list(g.dayIcon.values())
     lt = lua.eval("StorageMonitor.THEMES[4].colors.text")
@@ -1115,7 +1119,7 @@ def test_bunker_panels():
         StorageMonitor.refreshStorageMonitorData(m) frame()
         ready = T("100%")
         show("Bunker Row")
-        rowLabel = T("READY")
+        rowLabel = T("Ready")
         cell1 = T("1  Ready")
         cell2 = T("2  Filling")
         count = T("1/2")

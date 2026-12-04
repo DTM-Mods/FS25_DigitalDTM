@@ -161,7 +161,6 @@
         <text name="storageMonitor_readyCaps" text="GATA DE RECOLTAT"/>
         <text name="storageMonitor_fieldsCount" text="Câmpuri"/>
         <text name="storageMonitor_area" text="Suprafață"/>
-        <text name="storageMonitor_growing" text="Cresc"/>
         <text name="storageMonitor_toSow" text="De semănat"/>
         <text name="storageMonitor_needWork" text="Necesită lucru"/>
         <text name="storageMonitor_colField" text="CÂMP"/>
@@ -273,6 +272,7 @@
         <text name="storageMonitor_farms" text="Toate fermele"/>
         <text name="storageMonitor_fieldMap" text="Harta câmpurilor mele"/>
         <text name="storageMonitor_alertHarvestRain" text="Câmpuri gata de recoltat: %d, ploaie în %d h"/>
+        <text name="storageMonitor_alertHarvestRainOne" text="Câmpuri gata de recoltat: %d, ploaie în %d h"/>
         <text name="storageMonitor_rainingNow" text="Plouă acum"/>
         <text name="storageMonitor_dryDay" text="Uscat o zi sau mai mult"/>
         <text name="storageMonitor_dryFor" text="Uscat încă %d h"/>
@@ -308,7 +308,12 @@
         <text name="storageMonitor_colReward" text="RECOMPENSĂ"/>
         <text name="storageMonitor_noOpenContracts" text="Acum nu sunt contracte disponibile"/>
         <text name="storageMonitor_myFarm" text="%s (tu)"/>
-        <text name="storageMonitor_farmParts" text="câmpuri: %d (%s)  vehicule: %d  animale: %d"/>
+        <text name="storageMonitor_farmFields" text="câmpuri: %d (%s)"/>
+        <text name="storageMonitor_farmFieldOne" text="câmpuri: %d (%s)"/>
+        <text name="storageMonitor_farmVehicles" text="vehicule: %d"/>
+        <text name="storageMonitor_farmVehicleOne" text="vehicule: %d"/>
+        <text name="storageMonitor_farmAnimals" text="animale: %d"/>
+        <text name="storageMonitor_farmAnimalOne" text="animale: %d"/>
         <text name="storageMonitor_myPlace" text="LOCUL MEU"/>
         <text name="storageMonitor_ofFarms" text="total ferme: %d"/>
         <text name="storageMonitor_myBalance" text="Soldul meu"/>

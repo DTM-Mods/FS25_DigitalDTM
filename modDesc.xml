@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <modDesc descVersion="116" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://validation.gdn.giants-software.com/xml/fs25/modDesc.xsd">
     <author>DTM Mods, Fennell</author>
-    <version>1.4.2.2</version>
+    <version>1.4.2.3</version>
     <title>
         <en>Better Digital Display</en>
     </title>
@@ -79,6 +79,10 @@ Alerts: a blinking red stripe and a line in the footer when a silo is nearly ful
 Stand in front of it and press the activate key for its settings: the storage or farm screen, connected silos, screen size (0.8 to 12 m wide), height (Silo Mount, Wall Mount, Hanging: 0.5 to 12 m), brightness (5 levels, readable at night), colors (night blue, green, amber terminal, daylight), your own title, storage, prices or history, the products shown, alerts, the nearly full level, a price alert and the slideshow. Everyone on the server sees the same settings and they are saved with the game.
 
 Seven models (Buildings > Tools): Kiosk, Wall, Billboard, Two-Sided Billboard, Silo Mount, Wall Mount (flat on a building) and Hanging (on rods, for inside a shed).
+
+Changelog 1.4.2.3:
+- Fixed: one field, vehicle or animal is now written in the singular (the rain alert, All farms).
+- Fixed: a long title at the top of a board that shrinks to fit is no longer cut short by one letter.
 
 Changelog 1.4.2.2:
 - Fixed: another farm's animal pen no longer shows up as a silo.
@@ -160,6 +164,10 @@ Vor dem Bildschirm öffnet die Aktivieren-Taste seine Einstellungen: das Lager o
 
 Sieben Modelle (Gebäude > Werkzeuge): Kiosk, Wand, Großanzeige, Großanzeige beidseitig, Silohalterung, Wandhalterung (flach an einem Gebäude) und Hängend (an Stangen, für in der Halle).
 
+Changelog 1.4.2.3:
+- Behoben: Ein einzelnes Feld, Fahrzeug oder Tier steht jetzt in der Einzahl (Regenwarnung, Alle Höfe).
+- Behoben: Ein langer Titel oben auf einer Tafel, der zum Passen kleiner wird, wird nicht mehr um einen Buchstaben gekürzt.
+
 Changelog 1.4.2.2:
 - Behoben: Der Tierstall eines anderen Hofs erscheint nicht mehr als Silo.
 - Behoben: Ein Bildschirm, der keinem Hof gehört, schickt seine Warnungen jetzt auch als Spielmeldung.
@@ -238,6 +246,10 @@ Alertes : une bande rouge clignotante et une ligne en bas de l'écran quand un s
 Placez-vous devant et appuyez sur la touche d'activation pour ses réglages : l'écran de stockage ou de ferme, les silos reliés, la taille de l'écran (de 0,8 à 12 m de large), la luminosité (5 niveaux, lisible la nuit), les couleurs (bleu nuit, vert, terminal ambre, plein jour), votre propre titre, stockage, prix ou historique, les produits affichés, les alertes, le niveau « presque plein », une alerte de prix et le diaporama. Tous les joueurs du serveur voient les mêmes réglages, et ils sont sauvegardés avec la partie.
 
 Sept modèles (Bâtiments > Outils) : Kiosque, Mural, Panneau, Panneau double face, Fixation silo, Fixation murale (à plat sur un bâtiment) et Suspendu (sur tiges, pour l'intérieur d'un hangar).
+
+Changelog 1.4.2.3:
+- Corrigé : un seul champ, véhicule ou animal s'écrit maintenant au singulier (alerte de pluie, Toutes les fermes).
+- Corrigé : un long titre en haut d'un tableau, réduit pour tenir, n'est plus coupé d'une lettre.
 
 Changelog 1.4.2.2:
 - Corrigé : l'élevage d'une autre ferme n'apparaît plus comme un silo.
@@ -318,6 +330,10 @@ Ponte delante y pulsa la tecla de activar para abrir sus ajustes: la pantalla de
 
 Siete modelos (Edificios > Herramientas): Quiosco, Pared, Valla publicitaria, Valla de dos caras, Soporte de silo, Soporte de pared (plano sobre un edificio) y Colgante (con varillas, para el interior de una nave).
 
+Changelog 1.4.2.3:
+- Corregido: un solo campo, vehículo o animal ahora se escribe en singular (aviso de lluvia, Todas las granjas).
+- Corregido: un título largo arriba de un tablero, que se reduce para caber, ya no se corta por una letra.
+
 Changelog 1.4.2.2:
 - Corregido: el corral de otra granja ya no aparece como un silo.
 - Corregido: una pantalla que no pertenece a ninguna granja ahora también envía sus alertas como mensajes del juego.
@@ -396,6 +412,10 @@ Alertas: una franja roja parpadeante y una línea en la parte inferior de la pan
 Párate enfrente y presiona la tecla de activar para abrir su configuración: la pantalla de almacén o de granja, silos conectados, tamaño de pantalla (de 0.8 a 12 m de ancho), brillo (5 niveles, legible de noche), colores (azul noche, verde, terminal ámbar, luz de día), tu propio título, almacén, precios o historial, los productos mostrados, alertas, el nivel de casi lleno, una alerta de precio y la presentación. Todos en el servidor ven la misma configuración y se guarda con la partida.
 
 Siete modelos (Edificios > Herramientas): Quiosco, Pared, Cartel publicitario, Cartel de dos caras, Soporte de silo, Soporte de pared (plano sobre un edificio) y Colgante (con varillas, para el interior de un galpón).
+
+Changelog 1.4.2.3:
+- Corregido: un solo campo, vehículo o animal ahora se escribe en singular (aviso de lluvia, Todas las granjas).
+- Corregido: un título largo arriba de un tablero, que se reduce para caber, ya no se corta por una letra.
 
 Changelog 1.4.2.2:
 - Corregido: el corral de otra granja ya no aparece como un silo.
@@ -476,6 +496,10 @@ Coloque-se à frente dele e prima a tecla de ativar para abrir as definições: 
 
 Sete modelos (Edifícios > Ferramentas): Quiosque, Parede, Painel publicitário, Painel de dupla face, Suporte de silo, Suporte de parede (encostado a um edifício) e Suspenso (em varões, para o interior de um pavilhão).
 
+Changelog 1.4.2.3:
+- Corrigido: um só campo, veículo ou animal aparece agora no singular (alerta de chuva, Todas as quintas).
+- Corrigido: um título longo no topo de um painel, reduzido para caber, já não é cortado por uma letra.
+
 Changelog 1.4.2.2:
 - Corrigido: o curral de outra quinta já não aparece como um silo.
 - Corrigido: um ecrã que não pertence a nenhuma quinta agora também envia os seus alertas como mensagens do jogo.
@@ -554,6 +578,10 @@ Alertas: uma faixa vermelha piscando e uma linha no rodapé quando um silo está
 Fique na frente dela e aperte a tecla de ativar para abrir as configurações: a tela de armazém ou da fazenda, silos conectados, tamanho da tela (de 0,8 a 12 m de largura), brilho (5 níveis, legível à noite), cores (azul noite, verde, terminal âmbar, luz do dia), seu próprio título, armazém, preços ou histórico, os produtos exibidos, alertas, o nível de quase cheio, um alerta de preço e a apresentação. Todos no servidor veem as mesmas configurações, e elas são salvas com o jogo.
 
 Sete modelos (Construções > Ferramentas): Quiosque, Parede, Outdoor, Outdoor dupla face, Suporte de silo, Suporte de parede (rente a um prédio) e Suspenso (em hastes, para dentro de um galpão).
+
+Changelog 1.4.2.3:
+- Corrigido: um só campo, veículo ou animal agora aparece no singular (alerta de chuva, Todas as fazendas).
+- Corrigido: um título longo no topo de um painel, reduzido para caber, não é mais cortado por uma letra.
 
 Changelog 1.4.2.2:
 - Corrigido: o curral de outra fazenda não aparece mais como um silo.
@@ -634,6 +662,10 @@ Mettiti davanti e premi il tasto di attivazione per le sue impostazioni: la sche
 
 Sette modelli (Edifici > Strumenti): Chiosco, Parete, Cartellone, Cartellone bifacciale, Supporto per silo, Supporto a parete (aderente a un edificio) e Sospeso (su aste, per l'interno di un capannone).
 
+Changelog 1.4.2.3:
+- Corretto: un solo campo, veicolo o animale ora è scritto al singolare (avviso di pioggia, Tutte le fattorie).
+- Corretto: un titolo lungo in cima a un pannello, ridotto per starci, non viene più tagliato di una lettera.
+
 Changelog 1.4.2.2:
 - Corretto: il recinto di un'altra fattoria non compare più come silo.
 - Corretto: uno schermo che non appartiene a nessuna fattoria ora invia anche i suoi avvisi come messaggi di gioco.
@@ -712,6 +744,10 @@ Alertes : une bande rouge clignotante et une ligne en bas de l'écran quand un s
 Placez-vous devant et appuyez sur la touche d'activation pour ses paramètres : l'écran de stockage ou de ferme, les silos reliés, la taille de l'écran (de 0,8 à 12 m de large), la luminosité (5 niveaux, lisible la nuit), les couleurs (bleu nuit, vert, terminal ambre, plein jour), votre propre titre, stockage, prix ou historique, les produits affichés, les alertes, le niveau « presque plein », une alerte de prix et le diaporama. Tous les joueurs du serveur voient les mêmes paramètres, et ils sont sauvegardés avec la partie.
 
 Sept modèles (Bâtiments > Outils) : Kiosque, Mural, Panneau-réclame, Panneau-réclame double face, Fixation silo, Fixation murale (à plat sur un bâtiment) et Suspendu (sur tiges, pour l'intérieur d'un hangar).
+
+Changelog 1.4.2.3:
+- Corrigé : un seul champ, véhicule ou animal s'écrit maintenant au singulier (alerte de pluie, Toutes les fermes).
+- Corrigé : un long titre en haut d'un tableau, réduit pour tenir, n'est plus coupé d'une lettre.
 
 Changelog 1.4.2.2:
 - Corrigé : l'élevage d'une autre ferme n'apparaît plus comme un silo.
@@ -792,6 +828,9 @@ Stań przed nim i naciśnij klawisz aktywacji, aby otworzyć ustawienia: ekran m
 
 Siedem modeli (Budynki > Narzędzia): kiosk, ścienny, billboard, billboard dwustronny, na silos, na ścianę budynku (płasko na budynku) i wiszący (na prętach, do wnętrza magazynu).
 
+Changelog 1.4.2.3:
+- Poprawiono: długi tytuł u góry tablicy, zmniejszany, aby się zmieścił, nie jest już ucinany o jedną literę.
+
 Changelog 1.4.2.2:
 - Poprawiono: zagroda innego gospodarstwa nie pojawia się już jako silos.
 - Poprawiono: ekran, który nie należy do żadnego gospodarstwa, wysyła teraz także swoje ostrzeżenia jako komunikaty w grze.
@@ -870,6 +909,9 @@ Upozornění: blikající červený pruh a řádek v zápatí, když je silo té
 Postavte se před něj a stiskněte klávesu aktivace pro nastavení: obrazovka skladu nebo farmy, připojená sila, velikost obrazovky (šířka 0,8 až 12 m), jas (5 úrovní, čitelné i v noci), barvy (noční modrá, zelená, jantarový terminál, denní světlo), vlastní nadpis, sklad, ceny nebo historie, zobrazené produkty, upozornění, úroveň téměř plno, cenové upozornění a prezentace. Všichni na serveru vidí stejná nastavení a ukládají se spolu s hrou.
 
 Sedm modelů (Budovy > Nástroje): kiosk, nástěnný, billboard, oboustranný billboard, na silo, na zeď budovy (naplocho na budovu) a závěsný (na tyčích, dovnitř skladu).
+
+Changelog 1.4.2.3:
+- Opraveno: dlouhý nadpis nahoře na tabuli, který se zmenší, aby se vešel, už není zkrácen o jedno písmeno.
 
 Changelog 1.4.2.2:
 - Opraveno: výběh jiné farmy se už nezobrazuje jako silo.
@@ -950,6 +992,9 @@ Better Digital Display (подвесной)
 
 Семь моделей (Здания > Инструменты): киоск, стена, билборд, двусторонний билборд, на силос, на стену здания (вплотную к зданию) и подвесной (на штангах, для установки внутри склада).
 
+Changelog 1.4.2.3:
+- Исправлено: длинный заголовок вверху табло, уменьшенный, чтобы поместиться, больше не обрезается на одну букву.
+
 Changelog 1.4.2.2:
 - Исправлено: загон другой фермы больше не показывается как силос.
 - Исправлено: экран, который не принадлежит ни одной ферме, теперь тоже отправляет свои предупреждения как игровые сообщения.
@@ -1028,6 +1073,9 @@ Better Digital Display (підвісний)
 Станьте перед ним і натисніть клавішу дії, щоб відкрити налаштування: екран сховища чи ферми, під'єднані силоси, розмір екрана (ширина від 0,8 до 12 м), яскравість (5 рівнів, читається вночі), кольори (нічний синій, зелений, бурштиновий термінал, денне світло), власний заголовок, сховище, ціни чи історія, показані продукти, сповіщення, рівень «майже повно», цінове сповіщення та слайд-шоу. Усі на сервері бачать однакові налаштування, і вони зберігаються разом із грою.
 
 Сім моделей (Будівлі > Інструменти): кіоск, стіна, білборд, двосторонній білборд, на силос, на стіну будівлі (впритул до будівлі) і підвісний (на штангах, для встановлення всередині складу).
+
+Changelog 1.4.2.3:
+- Виправлено: довгий заголовок угорі табло, зменшений, щоб поміститися, більше не обрізається на одну літеру.
 
 Changelog 1.4.2.2:
 - Виправлено: загін іншої ферми більше не показується як силос.
@@ -1108,6 +1156,9 @@ Riasztások: villogó piros csík és egy sor a láblécben, ha egy siló majdne
 
 Hét modell (Épületek > Eszközök): kioszk, fali, óriásplakát, kétoldalas óriásplakát, silóra szerelt, épületfalra szerelt (laposan az épületen) és függesztett (rudakon, tárolón belülre).
 
+Changelog 1.4.2.3:
+- Javítva: egy tábla tetején lévő hosszú cím, amely kisebb lesz, hogy elférjen, már nem rövidül le egy betűvel.
+
 Changelog 1.4.2.2:
 - Javítva: egy másik gazdaság állattartó épülete már nem jelenik meg silóként.
 - Javítva: egy gazdasághoz sem tartozó képernyő mostantól a figyelmeztetéseit játéküzenetként is elküldi.
@@ -1186,6 +1237,9 @@ Alerte: o bandă roșie care clipește și un rând în subsol când un siloz e 
 Stai în fața lui și apasă tasta de activare pentru setări: ecranul de depozit sau de fermă, silozurile conectate, mărimea ecranului (0,8 până la 12 m lățime), luminozitatea (5 niveluri, lizibil noaptea), culorile (albastru de noapte, verde, terminal chihlimbar, lumina zilei), propriul titlu, depozit, prețuri sau istoric, produsele afișate, alerte, nivelul aproape plin, o alertă de preț și prezentarea. Toți cei de pe server văd aceleași setări și ele se salvează odată cu jocul.
 
 Șapte modele (Clădiri > Unelte): chioșc, perete, panou publicitar, panou publicitar dublu, pe siloz, pe peretele clădirii (lipit de clădire) și suspendat (pe tije, pentru interiorul unei magazii).
+
+Changelog 1.4.2.3:
+- Remediat: un titlu lung din partea de sus a unui panou, micșorat ca să încapă, nu mai este tăiat cu o literă.
 
 Changelog 1.4.2.2:
 - Remediat: țarcul de animale al altei ferme nu mai apare ca siloz.
@@ -1266,6 +1320,10 @@ Ga ervoor staan en druk op de activeertoets voor de instellingen: de opslag of h
 
 Zeven modellen (Gebouwen > Gereedschap): Kiosk, Muur, Reclamebord, Dubbelzijdig reclamebord, Silohouder, Wandhouder (plat op een gebouw) en Hangend (aan stangen, voor in een loods).
 
+Changelog 1.4.2.3:
+- Opgelost: één veld, voertuig of dier staat nu in het enkelvoud (regenwaarschuwing, Alle boerderijen).
+- Opgelost: een lange titel bovenaan een bord, die kleiner wordt om te passen, wordt niet meer een letter ingekort.
+
 Changelog 1.4.2.2:
 - Opgelost: het dierenverblijf van een andere boerderij verschijnt niet meer als silo.
 - Opgelost: een scherm dat bij geen enkele boerderij hoort, stuurt zijn waarschuwingen nu ook als spelbericht.
@@ -1344,6 +1402,10 @@ Advarsler: en blinkende rød stribe og en linje i bunden, når en silo er næste
 Stil dig foran den, og tryk på aktiveringstasten for indstillingerne: lageret eller gårdskærmen, forbundne siloer, skærmstørrelse (0,8 til 12 m bred), lysstyrke (5 niveauer, læsbar om natten), farver (natteblå, grøn, ravgul terminal, dagslys), din egen titel, lager, priser eller historik, de viste produkter, advarsler, niveauet for næsten fuld, en prisadvarsel og diasshowet. Alle på serveren ser de samme indstillinger, og de gemmes med spillet.
 
 Syv modeller (Bygninger > Værktøj): Kiosk, Væg, Reklameskilt, Dobbeltsidet reklameskilt, Siloholder, Vægbeslag (fladt på en bygning) og Hængende (på stænger, til inde i en hal).
+
+Changelog 1.4.2.3:
+- Rettet: én mark eller ét køretøj står nu i ental (regnadvarsel, Alle gårde).
+- Rettet: en lang titel øverst på en tavle, der bliver mindre for at passe, bliver ikke længere skåret et bogstav af.
 
 Changelog 1.4.2.2:
 - Rettet: en anden gårds dyrestald vises ikke længere som en silo.
@@ -1424,6 +1486,9 @@ Ställ dig framför den och tryck på aktiveringsknappen för inställningarna: 
 
 Sju modeller (Byggnader > Verktyg): Kiosk, Vägg, Reklamskylt, Dubbelsidig reklamskylt, Silofäste, Väggfäste (platt på en byggnad) och Hängande (i stänger, för inne i en hall).
 
+Changelog 1.4.2.3:
+- Åtgärdat: en lång rubrik överst på en tavla, som krymper för att få plats, kortas inte längre av med en bokstav.
+
 Changelog 1.4.2.2:
 - Åtgärdat: en annan gårds djurstall visas inte längre som en silo.
 - Åtgärdat: en skärm som inte tillhör någon gård skickar nu också sina varningar som meddelanden i spelet.
@@ -1502,6 +1567,10 @@ Varsler: en blinkende rød stripe og en linje nederst når en silo er nesten ful
 Stå foran den og trykk på aktiveringstasten for innstillingene: lageret eller gårdsskjermbildet, tilkoblede siloer, skjermstørrelse (0,8 til 12 m bred), lysstyrke (5 nivåer, lesbar om natten), farger (nattblå, grønn, ravgul terminal, dagslys), din egen tittel, lager, priser eller historikk, de viste produktene, varsler, nivået for nesten full, et prisvarsel og bildeserien. Alle på serveren ser de samme innstillingene, og de lagres med spillet.
 
 Sju modeller (Bygninger > Verktøy): Kiosk, Vegg, Reklametavle, Tosidig reklametavle, Siloholder, Veggfeste (flatt på en bygning) og Hengende (i stenger, for inne i en hall).
+
+Changelog 1.4.2.3:
+- Rettet: én jord står nå i entall (regnvarsel, Alle gårder).
+- Rettet: en lang tittel øverst på en tavle, som krymper for å få plass, blir ikke lenger kuttet med én bokstav.
 
 Changelog 1.4.2.2:
 - Rettet: en annen gårds dyrebinge vises ikke lenger som en silo.
@@ -1582,6 +1651,10 @@ Seiso sen edessä ja paina aktivointinäppäintä avataksesi asetukset: varasto 
 
 Seitsemän mallia (Rakennukset > Työkalut): Kioski, Seinä, Mainostaulu, Kaksipuolinen mainostaulu, Siiloteline, Seinäteline (litteänä rakennuksen seinällä) ja Riippuva (tankojen varassa, hallin sisälle).
 
+Changelog 1.4.2.3:
+- Korjattu: yksi pelto, ajoneuvo tai eläin kirjoitetaan nyt yksikössä (sadevaroitus, Kaikki tilat).
+- Korjattu: taulun yläreunan pitkä otsikko, joka pienenee mahtuakseen, ei enää lyhene yhdellä kirjaimella.
+
 Changelog 1.4.2.2:
 - Korjattu: toisen tilan eläinsuoja ei enää näy siilona.
 - Korjattu: näyttö, joka ei kuulu millekään tilalle, lähettää nyt myös varoituksensa pelin viesteinä.
@@ -1660,6 +1733,9 @@ Uyarılar: bir silo neredeyse dolduğunda (belirlediğin seviyeden itibaren), bi
 Önünde dur ve ayarlar için etkinleştirme tuşuna bas: depo ya da çiftlik ekranı, bağlı silolar, ekran boyutu (0,8 ila 12 m genişlik), parlaklık (5 seviye, gece okunabilir), renkler (gece mavisi, yeşil, kehribar terminal, gün ışığı), kendi başlığın, depo, fiyatlar ya da geçmiş, gösterilen ürünler, uyarılar, neredeyse dolu eşiği, fiyat uyarısı ve slayt gösterisi. Sunucudaki herkes aynı ayarları görür ve ayarlar oyunla birlikte kaydedilir.
 
 Yedi model (Binalar > Aletler): Kiosk, Duvar, Reklam Panosu, Çift Taraflı Reklam Panosu, Silo Montajlı, Duvar Montajlı (bir binaya düz olarak) ve Asılı (çubuklarla, bir sundurmanın içi için).
+
+Changelog 1.4.2.3:
+- Düzeltildi: bir panonun üstündeki, sığması için küçülen uzun başlık artık bir harf kısaltılmıyor.
 
 Changelog 1.4.2.2:
 - Düzeltildi: başka bir çiftliğin hayvan ağılı artık silo olarak görünmüyor.
@@ -1740,6 +1816,9 @@ Better Digital Display（吊り下げ）
 
 7種類のモデル（建物 > ツール）：キオスク、ウォール、看板、両面看板、サイロ取付、壁掛け（建物に平らに取り付け）、吊り下げ（ロッドで吊るす、倉庫内向け）。
 
+Changelog 1.4.2.3:
+- 修正：収まるように縮小されるボード上部の長いタイトルが、1文字欠けなくなりました。
+
 Changelog 1.4.2.2:
 - 修正：他の農場の畜舎がサイロとして表示されなくなりました。
 - 修正：どの農場にも属さない画面も、警告をゲーム内メッセージとして送るようになりました。
@@ -1818,6 +1897,9 @@ Better Digital Display (천장걸이형)
 모니터 앞에 서서 활성화 키를 누르면 설정이 열립니다: 저장소 또는 농장 화면, 연결된 사일로, 화면 크기(너비 0.8~12 m), 밝기(5단계, 밤에도 잘 보임), 색상(나이트 블루, 그린, 앰버 터미널, 주광), 직접 정하는 제목, 저장소·가격·기록 표시, 표시할 제품, 경고, 거의 가득 참 기준, 가격 알림, 슬라이드쇼. 서버의 모든 사람이 같은 설정을 보며, 설정은 게임과 함께 저장됩니다.
 
 7가지 모델(건물 > 도구): 키오스크, 월, 빌보드, 양면 빌보드, 사일로 거치형, 벽걸이형(건물 벽에 평평하게 부착), 천장걸이형(봉에 매달아 창고 안에 설치).
+
+Changelog 1.4.2.3:
+- 수정: 공간에 맞게 줄어드는 보드 상단의 긴 제목이 더 이상 한 글자 잘리지 않습니다.
 
 Changelog 1.4.2.2:
 - 수정: 다른 농장의 축사가 더 이상 사일로로 표시되지 않습니다.
@@ -1898,6 +1980,9 @@ Better Digital Display（悬挂）
 
 七种型号（建筑 > 工具）：信息亭、屏幕墙、广告牌、双面广告牌、筒仓挂装、壁挂（平贴在建筑上）和悬挂（用吊杆悬挂，适合棚屋内部）。
 
+Changelog 1.4.2.3:
+- 修复：面板顶部为适应宽度而缩小的长标题不再被截掉一个字。
+
 Changelog 1.4.2.2:
 - 修复：其他农场的畜栏不再显示为筒仓。
 - 修复：不属于任何农场的屏幕现在也会把警报作为游戏消息发送。
@@ -1976,6 +2061,9 @@ Better Digital Display（懸掛）
 站在它面前按下啟動鍵即可開啟設定：倉儲或農場畫面、相連的筒倉、螢幕尺寸（寬 0.8 到 12 公尺）、亮度（5 段，夜間也清晰可讀）、配色（夜藍、綠色、琥珀終端、日光）、自訂標題、倉儲／價格／歷史、顯示的產品、警報、快滿門檻、價格提醒和輪播。伺服器上的所有人看到的設定都相同，並隨遊戲一起儲存。
 
 七種型號（建築 > 工具）：資訊亭、螢幕牆、廣告看板、雙面廣告看板、筒倉掛裝、壁掛（平貼在建築上）和懸掛（以吊桿懸掛，適合棚屋內部）。
+
+Changelog 1.4.2.3:
+- 修正：面板頂部為適應寬度而縮小的長標題不再被截掉一個字。
 
 Changelog 1.4.2.2:
 - 修正：其他農場的畜欄不再顯示為筒倉。
@@ -2056,6 +2144,9 @@ Berdirilah di depannya dan tekan tombol aktivasi untuk pengaturannya: layar peny
 
 Tujuh model (Bangunan > Alat): Kios, Dinding Layar, Papan Reklame, Papan Reklame Dua Sisi, Dudukan Silo, Dudukan Dinding (rata pada bangunan), dan Gantung (pada batang, untuk di dalam gudang).
 
+Changelog 1.4.2.3:
+- Diperbaiki: judul panjang di bagian atas papan yang mengecil agar muat tidak lagi terpotong satu huruf.
+
 Changelog 1.4.2.2:
 - Diperbaiki: kandang hewan milik pertanian lain tidak lagi muncul sebagai silo.
 - Diperbaiki: layar yang bukan milik pertanian mana pun kini juga mengirim peringatannya sebagai pesan dalam game.
@@ -2134,6 +2225,9 @@ Cảnh báo: một dải đỏ nhấp nháy và một dòng ở chân màn hình
 Đứng trước nó và nhấn phím kích hoạt để mở cài đặt: màn hình kho hoặc trang trại, các xi-lô được kết nối, kích thước màn hình (rộng 0,8 đến 12 m), độ sáng (5 mức, đọc được vào ban đêm), màu sắc (xanh đêm, xanh lá, màn hình hổ phách, ánh sáng ban ngày), tiêu đề riêng của bạn, kho, giá hoặc lịch sử, sản phẩm hiển thị, cảnh báo, mức gần đầy, cảnh báo giá và trình chiếu. Mọi người trên máy chủ đều thấy cùng cài đặt và cài đặt được lưu cùng trò chơi.
 
 Bảy mẫu (Công trình > Công cụ): Ki-ốt, Tường màn hình, Bảng quảng cáo, Bảng quảng cáo hai mặt, Gắn xi-lô, Gắn tường (áp phẳng lên công trình) và Treo (trên thanh treo, dùng trong nhà kho).
+
+Changelog 1.4.2.3:
+- Đã sửa: tiêu đề dài ở đầu bảng, được thu nhỏ cho vừa, không còn bị cắt mất một chữ.
 
 Changelog 1.4.2.2:
 - Đã sửa: chuồng trại của nông trại khác không còn hiện như một silo.

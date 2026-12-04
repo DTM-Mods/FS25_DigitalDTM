@@ -161,7 +161,6 @@
         <text name="storageMonitor_readyCaps" text="LISTOS PARA COSECHAR"/>
         <text name="storageMonitor_fieldsCount" text="Campos"/>
         <text name="storageMonitor_area" text="Superficie"/>
-        <text name="storageMonitor_growing" text="Creciendo"/>
         <text name="storageMonitor_toSow" text="Por sembrar"/>
         <text name="storageMonitor_needWork" text="Con trabajo"/>
         <text name="storageMonitor_colField" text="CAMPO"/>
@@ -273,6 +272,7 @@
         <text name="storageMonitor_farms" text="Todas las granjas"/>
         <text name="storageMonitor_fieldMap" text="Mapa de mis campos"/>
         <text name="storageMonitor_alertHarvestRain" text="%d campos listos, lluvia en %d h"/>
+        <text name="storageMonitor_alertHarvestRainOne" text="%d campo listo, lluvia en %d h"/>
         <text name="storageMonitor_rainingNow" text="Está lloviendo"/>
         <text name="storageMonitor_dryDay" text="Seco un día o más"/>
         <text name="storageMonitor_dryFor" text="Seco durante %d h"/>
@@ -308,7 +308,12 @@
         <text name="storageMonitor_colReward" text="RECOMPENSA"/>
         <text name="storageMonitor_noOpenContracts" text="Ahora no hay contratos disponibles"/>
         <text name="storageMonitor_myFarm" text="%s (tú)"/>
-        <text name="storageMonitor_farmParts" text="%d campos (%s)  %d vehículos  %d animales"/>
+        <text name="storageMonitor_farmFields" text="%d campos (%s)"/>
+        <text name="storageMonitor_farmFieldOne" text="%d campo (%s)"/>
+        <text name="storageMonitor_farmVehicles" text="%d vehículos"/>
+        <text name="storageMonitor_farmVehicleOne" text="%d vehículo"/>
+        <text name="storageMonitor_farmAnimals" text="%d animales"/>
+        <text name="storageMonitor_farmAnimalOne" text="%d animal"/>
         <text name="storageMonitor_myPlace" text="MI PUESTO"/>
         <text name="storageMonitor_ofFarms" text="de %d granjas"/>
         <text name="storageMonitor_myBalance" text="Mi saldo"/>

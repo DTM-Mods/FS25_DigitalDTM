@@ -161,7 +161,6 @@
         <text name="storageMonitor_readyCaps" text="ГОТОВО К УБОРКЕ"/>
         <text name="storageMonitor_fieldsCount" text="Поля"/>
         <text name="storageMonitor_area" text="Площадь"/>
-        <text name="storageMonitor_growing" text="Растёт"/>
         <text name="storageMonitor_toSow" text="Под посев"/>
         <text name="storageMonitor_needWork" text="Нужна работа"/>
         <text name="storageMonitor_colField" text="ПОЛЕ"/>
@@ -273,6 +272,7 @@
         <text name="storageMonitor_farms" text="Все фермы"/>
         <text name="storageMonitor_fieldMap" text="Карта моих полей"/>
         <text name="storageMonitor_alertHarvestRain" text="Готово к уборке полей: %d, дождь через %d ч"/>
+        <text name="storageMonitor_alertHarvestRainOne" text="Готово к уборке полей: %d, дождь через %d ч"/>
         <text name="storageMonitor_rainingNow" text="Сейчас идёт дождь"/>
         <text name="storageMonitor_dryDay" text="Сухо сутки или дольше"/>
         <text name="storageMonitor_dryFor" text="Сухо ещё %d ч"/>
@@ -308,7 +308,12 @@
         <text name="storageMonitor_colReward" text="НАГРАДА"/>
         <text name="storageMonitor_noOpenContracts" text="Сейчас нет доступных контрактов"/>
         <text name="storageMonitor_myFarm" text="%s (вы)"/>
-        <text name="storageMonitor_farmParts" text="поля: %d (%s)  техника: %d  животные: %d"/>
+        <text name="storageMonitor_farmFields" text="поля: %d (%s)"/>
+        <text name="storageMonitor_farmFieldOne" text="поля: %d (%s)"/>
+        <text name="storageMonitor_farmVehicles" text="техника: %d"/>
+        <text name="storageMonitor_farmVehicleOne" text="техника: %d"/>
+        <text name="storageMonitor_farmAnimals" text="животные: %d"/>
+        <text name="storageMonitor_farmAnimalOne" text="животные: %d"/>
         <text name="storageMonitor_myPlace" text="МОЁ МЕСТО"/>
         <text name="storageMonitor_ofFarms" text="всего ферм: %d"/>
         <text name="storageMonitor_myBalance" text="Мой баланс"/>

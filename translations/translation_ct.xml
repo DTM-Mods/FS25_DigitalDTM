@@ -161,7 +161,6 @@
         <text name="storageMonitor_readyCaps" text="可收穫"/>
         <text name="storageMonitor_fieldsCount" text="田地"/>
         <text name="storageMonitor_area" text="面積"/>
-        <text name="storageMonitor_growing" text="生長中"/>
         <text name="storageMonitor_toSow" text="待播種"/>
         <text name="storageMonitor_needWork" text="需作業"/>
         <text name="storageMonitor_colField" text="田地"/>
@@ -273,6 +272,7 @@
         <text name="storageMonitor_farms" text="所有農場"/>
         <text name="storageMonitor_fieldMap" text="我的田地地圖"/>
         <text name="storageMonitor_alertHarvestRain" text="%d 塊田地可收穫，%d 小時後下雨"/>
+        <text name="storageMonitor_alertHarvestRainOne" text="%d 塊田地可收穫，%d 小時後下雨"/>
         <text name="storageMonitor_rainingNow" text="正在下雨"/>
         <text name="storageMonitor_dryDay" text="一天以上無雨"/>
         <text name="storageMonitor_dryFor" text="%d 小時無雨"/>
@@ -308,7 +308,12 @@
         <text name="storageMonitor_colReward" text="報酬"/>
         <text name="storageMonitor_noOpenContracts" text="目前沒有可接的合約"/>
         <text name="storageMonitor_myFarm" text="%s（你）"/>
-        <text name="storageMonitor_farmParts" text="%d 塊田地（%s）  %d 輛車  %d 隻動物"/>
+        <text name="storageMonitor_farmFields" text="%d 塊田地（%s）"/>
+        <text name="storageMonitor_farmFieldOne" text="%d 塊田地（%s）"/>
+        <text name="storageMonitor_farmVehicles" text="%d 輛車"/>
+        <text name="storageMonitor_farmVehicleOne" text="%d 輛車"/>
+        <text name="storageMonitor_farmAnimals" text="%d 隻動物"/>
+        <text name="storageMonitor_farmAnimalOne" text="%d 隻動物"/>
         <text name="storageMonitor_myPlace" text="我的排名"/>
         <text name="storageMonitor_ofFarms" text="共 %d 個農場"/>
         <text name="storageMonitor_myBalance" text="我的餘額"/>

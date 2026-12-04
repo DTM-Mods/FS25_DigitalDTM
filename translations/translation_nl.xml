@@ -161,7 +161,6 @@
         <text name="storageMonitor_readyCaps" text="OOGSTKLAAR"/>
         <text name="storageMonitor_fieldsCount" text="Velden"/>
         <text name="storageMonitor_area" text="Oppervlakte"/>
-        <text name="storageMonitor_growing" text="Groeiend"/>
         <text name="storageMonitor_toSow" text="Te zaaien"/>
         <text name="storageMonitor_needWork" text="Werk nodig"/>
         <text name="storageMonitor_colField" text="VELD"/>
@@ -273,6 +272,7 @@
         <text name="storageMonitor_farms" text="Alle boerderijen"/>
         <text name="storageMonitor_fieldMap" text="Kaart van mijn velden"/>
         <text name="storageMonitor_alertHarvestRain" text="%d velden oogstklaar, regen over %d u"/>
+        <text name="storageMonitor_alertHarvestRainOne" text="%d veld oogstklaar, regen over %d u"/>
         <text name="storageMonitor_rainingNow" text="Het regent"/>
         <text name="storageMonitor_dryDay" text="Een dag of langer droog"/>
         <text name="storageMonitor_dryFor" text="Droog voor %d u"/>
@@ -308,7 +308,12 @@
         <text name="storageMonitor_colReward" text="BELONING"/>
         <text name="storageMonitor_noOpenContracts" text="Nu geen contracten beschikbaar"/>
         <text name="storageMonitor_myFarm" text="%s (jij)"/>
-        <text name="storageMonitor_farmParts" text="%d velden (%s)  %d voertuigen  %d dieren"/>
+        <text name="storageMonitor_farmFields" text="%d velden (%s)"/>
+        <text name="storageMonitor_farmFieldOne" text="%d veld (%s)"/>
+        <text name="storageMonitor_farmVehicles" text="%d voertuigen"/>
+        <text name="storageMonitor_farmVehicleOne" text="%d voertuig"/>
+        <text name="storageMonitor_farmAnimals" text="%d dieren"/>
+        <text name="storageMonitor_farmAnimalOne" text="%d dier"/>
         <text name="storageMonitor_myPlace" text="MIJN PLAATS"/>
         <text name="storageMonitor_ofFarms" text="van %d boerderijen"/>
         <text name="storageMonitor_myBalance" text="Mijn saldo"/>

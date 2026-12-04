@@ -248,8 +248,18 @@ def test_board_top_panel():
         refresh()
         local d = TP("READY TO HARVEST")
         shrunk = d.size / SCALE
-        -- at 0.032 only 16 of its 30 characters would fit; shrunk, nearly all of them do
-        whole = #d.text >= 28
+        -- at 0.032 only 16 of its 30 characters would fit; shrunk, all of them do
+        whole = d.text == "READY TO HARVEST ON THIS FARM!"
+        wholeText = d.text
+        -- every label that fits at 0.019 or more is drawn whole (an exact fit would leave some a hair too wide)
+        cutLabels = {}
+        for n = 17, 30 do
+            local s = string.sub("READY TO HARVEST ON THIS FARM!", 1, n)
+            g_i18n.getText = function(self, k) return s end
+            refresh()
+            local dn = TP(string.sub(s, 1, 10))
+            if dn.text ~= s then table.insert(cutLabels, dn.text) end
+        end
         g_i18n.getText = function(self, k) return string.rep("VERYLONGWORD ", 6) end
         refresh()
         local d2 = TP("VERYLONG")
@@ -262,8 +272,10 @@ def test_board_top_panel():
     vs = sorted(set(c.split(",")[1] for c in cells))
     check(g.label is not None and lua.eval("isColor(big, C('ok'))") and len(cells) == 6 and len(us) == 2 and len(vs) == 3,
           "FARM-015 a label, the big number in its color and six cells in two columns: %s" % cells)
-    check(0.019 < g.shrunk < 0.032 and g.whole and abs(g.tiny - 0.019) < 1e-9 and g.cut,
-          "FARM-015 a long label shrinks (%.4f), not below 0.019, then is shortened" % g.shrunk)
+    check(0.019 < g.shrunk < 0.032 and g.whole, "FARM-015 a long label shrinks (%.4f) until it fits whole: %s" % (g.shrunk, g.wholeText))
+    cut = list(g.cutLabels.values())
+    check(cut == [], "FARM-015 every label of 17 to 30 letters that fits at 0.019 is drawn whole, none cut by a letter: %s" % cut)
+    check(abs(g.tiny - 0.019) < 1e-9 and g.cut, "FARM-015 a label too wide even at 0.019 is shortened (%.4f)" % g.tiny)
 
 
 def test_board_reads():
@@ -372,9 +384,10 @@ def test_all_farms():
     check([r.title for r in rows] == ["Neighbors", "DTM", "Broke (you)", "Farm 3"],
           "FARM-040 a row per farm but the spectators, the richest first, no balance last, '(you)' for the player's: %s"
           % [r.title for r in rows])
-    check(rows[1].sub == "2 fields (12.5 ha)  2 vehicles  30 animals" and rows[0].sub == "1 fields (4.0 ha)  1 vehicles  10 animals"
+    check(rows[1].sub == "2 fields (12.5 ha)  2 vehicles  30 animals" and rows[0].sub == "1 field (4.0 ha)  1 vehicle  10 animals"
           and rows[3].sub == "0 fields (0.0 ha)  0 vehicles  0 animals",
-          "FARM-040 fields on its farmland, its vehicles as My vehicles counts them, its animals: %s / %s" % (rows[1].sub, rows[0].sub))
+          "FARM-040 fields on its farmland, its vehicles as My vehicles counts them, its animals, in the singular for 1: %s / %s"
+          % (rows[1].sub, rows[0].sub))
     check(rows[0].value == "$900,000" and rows[1].value == "$450,000" and rows[2].value == "-$1,000" and rows[3].value == "--"
           and rows[1].valueColor == "accent" and rows[0].valueColor == "text" and rows[1].subColor == "text" and rows[0].subColor == "dim",
           "FARM-040 the balance as the value ('--' without), the board's farm in accent: %s" % [r.value for r in rows])
@@ -552,6 +565,24 @@ def test_field_alerts_many():
     """)
     check(lua.eval("ids") == "readyMany,withered_3" and lua.eval("many") == "5 fields ready to harvest",
           "FIELD-022 more than three fields ready: one alert; no rain: no rain alert (%s)" % lua.eval("ids"))
+
+
+def test_field_alert_rain():
+    lua = rt(HELPERS, """
+        function rainText()
+            for _, a in ipairs(spec.alertList) do if a.key == "harvestRain" then return a.text end end
+        end
+        showScreen("fields")
+        one = rainText()
+        local f = {farmland = {id = 21, owner = 1}, areaHa = 1, fieldState = {limeLevel = 1, plowLevel = 1, sprayLevel = 2, rollerLevel = 0, weedState = 0}}
+        function f:getCenterOfFieldWorldPosition() return 1200, 0 end
+        function f:getId() return 21 end
+        table.insert(fields, f)
+        refresh()
+        two = rainText()
+    """)
+    check(lua.eval("one") == "1 field ready, rain in 2 h" and lua.eval("two") == "2 fields ready, rain in 2 h",
+          "FIELD-022 the rain alert in the singular for one field: %s / %s" % (lua.eval("one"), lua.eval("two")))
 
 
 def test_field_map():
@@ -1185,7 +1216,8 @@ def run():
     for t in (test_farm_screens_order, test_farm_screens_available, test_farm_screens_anywhere, test_boards_have_no_extras,
               test_board_sort, test_empty_boards, test_board_rows_drawn, test_board_flags, test_board_top_panel, test_board_reads,
               test_owner_farm_fallbacks, test_all_farms, test_message_sizes,
-              test_crop_stages, test_field_rows, test_field_needs, test_field_panel_and_notes, test_field_alerts_many, test_field_map,
+              test_crop_stages, test_field_rows, test_field_needs, test_field_panel_and_notes, test_field_alerts_many, test_field_alert_rain,
+              test_field_map,
               test_weather_types, test_weather_panel, test_weather_rows_and_alerts,
               test_fleet, test_my_contracts, test_contracts_to_take,
               test_all_productions, test_needs_capacity_and_share, test_needs_low_boundary, test_profit, test_pens,

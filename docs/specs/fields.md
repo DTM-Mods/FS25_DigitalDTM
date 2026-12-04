@@ -37,7 +37,7 @@ harvest, the harvest window, and the map of the fields. Fields are the ones whos
   "Dry for <n> h" (amber at 6 h or less, else green), from the weather's forecast (see WX-030).
 - **FIELD-022** Alerts: "Field <n>: <crop> ready to harvest" for each field ready or to prepare (more than three:
   one "<count> fields ready to harvest"), then "Field <n>: the crop has withered", then "<count> fields ready, rain in
-  <h> h" when fields are ready and it rains within 6 hours.
+  <h> h" ("1 field ready, rain in <h> h" for one) when fields are ready and it rains within 6 hours.
 
 ## The map
 - **FIELD-030** "Map of my fields" draws every field of the farm in the lower panel as a grid of cells, 72 cells

@@ -43,5 +43,6 @@ language. The zip is `FS25_DigitalDTM.zip`; the savegame keys carry that name.
 - **MOD-021** Every text the scripts and the placeables use (including the texts built from a production line's or a
   bunker's state, and the `input_` text of every action) is in the English, German and French files.
 - **MOD-022** A text is the game's translation when there is one, else the script's own English, else its key. The
-  script's own English equals `translation_en.xml` for every text but two: `storageMonitor_bunker_ready` ("READY" in
-  the script, "Ready" in the file) and `storageMonitor_modeText` (the file also names the history).
+  script's own English equals `translation_en.xml` for every text.
+- **MOD-023** Every text of the translation files is used: by the scripts (also as a text built from a production
+  line's or a bunker's state), the placeables, the store data or modDesc, or as the `input_` text of an action.

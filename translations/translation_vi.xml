@@ -161,7 +161,6 @@
         <text name="storageMonitor_readyCaps" text="SẴN SÀNG THU HOẠCH"/>
         <text name="storageMonitor_fieldsCount" text="Ruộng"/>
         <text name="storageMonitor_area" text="Diện tích"/>
-        <text name="storageMonitor_growing" text="Đang lớn"/>
         <text name="storageMonitor_toSow" text="Cần gieo"/>
         <text name="storageMonitor_needWork" text="Cần làm"/>
         <text name="storageMonitor_colField" text="RUỘNG"/>
@@ -273,6 +272,7 @@
         <text name="storageMonitor_farms" text="Tất cả trang trại"/>
         <text name="storageMonitor_fieldMap" text="Bản đồ ruộng của tôi"/>
         <text name="storageMonitor_alertHarvestRain" text="%d ruộng sẵn sàng, mưa sau %d giờ"/>
+        <text name="storageMonitor_alertHarvestRainOne" text="%d ruộng sẵn sàng, mưa sau %d giờ"/>
         <text name="storageMonitor_rainingNow" text="Đang mưa"/>
         <text name="storageMonitor_dryDay" text="Khô ráo một ngày trở lên"/>
         <text name="storageMonitor_dryFor" text="Khô ráo trong %d giờ"/>
@@ -308,7 +308,12 @@
         <text name="storageMonitor_colReward" text="PHẦN THƯỞNG"/>
         <text name="storageMonitor_noOpenContracts" text="Hiện không có hợp đồng nào để nhận"/>
         <text name="storageMonitor_myFarm" text="%s (bạn)"/>
-        <text name="storageMonitor_farmParts" text="%d ruộng (%s)  %d xe  %d vật nuôi"/>
+        <text name="storageMonitor_farmFields" text="%d ruộng (%s)"/>
+        <text name="storageMonitor_farmFieldOne" text="%d ruộng (%s)"/>
+        <text name="storageMonitor_farmVehicles" text="%d xe"/>
+        <text name="storageMonitor_farmVehicleOne" text="%d xe"/>
+        <text name="storageMonitor_farmAnimals" text="%d vật nuôi"/>
+        <text name="storageMonitor_farmAnimalOne" text="%d vật nuôi"/>
         <text name="storageMonitor_myPlace" text="HẠNG CỦA TÔI"/>
         <text name="storageMonitor_ofFarms" text="trên %d trang trại"/>
         <text name="storageMonitor_myBalance" text="Số dư của tôi"/>

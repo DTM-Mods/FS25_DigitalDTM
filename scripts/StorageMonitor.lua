@@ -1272,10 +1272,13 @@ function StorageMonitor:applyLook()
                 if source ~= nil and source ~= 0 then
                     material = setMaterialDiffuseMapFromFile(source, StorageMonitor.MOD_DIR .. theme.texture, true, true, false)
                 end
+                -- a texture that doesn't load is logged once for the whole game, however often its theme is picked
+                -- again and on however many glasses
+                StorageMonitor.themeTextureLogged = StorageMonitor.themeTextureLogged or {}
                 if material ~= nil and material ~= 0 then
                     setMaterial(glass, material, 0)
-                elseif face.loggedTheme ~= theme.id then
-                    face.loggedTheme = theme.id
+                elseif not StorageMonitor.themeTextureLogged[theme.texture] then
+                    StorageMonitor.themeTextureLogged[theme.texture] = true
                     StorageMonitor.log("Warning: theme texture %s not loaded", tostring(theme.texture))
                 end
             end
@@ -2327,8 +2330,9 @@ function StorageMonitor.readFields(farmId)
     if weather ~= nil then
         panel.dryFor, panel.raining = weather.dryFor, weather.raining or weather.snowing or weather.hail
         if #readyRows > 0 and panel.dryFor ~= nil and panel.dryFor > 0 and panel.dryFor <= 6 then
-            table.insert(panel.problems, {id = "harvestRain", text = string.format(T("storageMonitor_alertHarvestRain",
-                "%d fields ready, rain in %d h"), #readyRows, panel.dryFor)})
+            local rainText = #readyRows == 1 and T("storageMonitor_alertHarvestRainOne", "%d field ready, rain in %d h")
+                or T("storageMonitor_alertHarvestRain", "%d fields ready, rain in %d h")
+            table.insert(panel.problems, {id = "harvestRain", text = string.format(rainText, #readyRows, panel.dryFor)})
         end
     end
     -- a message per field ready to harvest; one for all of them when there are many
@@ -3131,6 +3135,20 @@ local function farmColor(farm)
     return nil
 end
 
+-- the middle text of an All farms row: "<n> fields (<area>)  <n> vehicles  <n> animals", each in the singular for 1
+function StorageMonitor.farmParts(fields, area, vehicles, animals)
+    local T = StorageMonitor.getText
+    local function part(n, oneKey, one, manyKey, many)
+        if n == 1 then
+            return T(oneKey, one)
+        end
+        return T(manyKey, many)
+    end
+    return string.format(part(fields, "storageMonitor_farmFieldOne", "%d field (%s)", "storageMonitor_farmFields", "%d fields (%s)"), fields, area)
+        .. "  " .. string.format(part(vehicles, "storageMonitor_farmVehicleOne", "%d vehicle", "storageMonitor_farmVehicles", "%d vehicles"), vehicles)
+        .. "  " .. string.format(part(animals, "storageMonitor_farmAnimalOne", "%d animal", "storageMonitor_farmAnimals", "%d animals"), animals)
+end
+
 --- Every farm on the server side by side: balance (when the game shares it), fields, vehicles and animals; the
 -- richest first, the player's own farm marked.
 function StorageMonitor.readFarms(myFarmId)
@@ -3184,8 +3202,8 @@ function StorageMonitor.readFarms(myFarmId)
             end
             table.insert(panel.rows, {id = "farm" .. id, rank = 1, order = -(money or -math.huge), title = title,
                 swatch = farmColor(farm) or (mine and "accent" or "dim"),
-                sub = string.format(T("storageMonitor_farmParts", "%d fields (%s)  %d vehicles  %d animals"), fields[id] or 0,
-                    StorageMonitor.formatArea(hectares[id] or 0), vehicles[id] or 0, animals[id] or 0),
+                sub = StorageMonitor.farmParts(fields[id] or 0, StorageMonitor.formatArea(hectares[id] or 0), vehicles[id] or 0,
+                    animals[id] or 0),
                 subColor = mine and "text" or "dim",
                 value = money ~= nil and StorageMonitor.formatMoney(money) or "--", valueColor = mine and "accent" or "text",
                 money = money, loan = tonumber(farm.loan)})
@@ -4639,7 +4657,7 @@ function StorageMonitor:drawKindPanel(f, snapshot)
             ratioBar(f, x0, 0.235, x1, 0.285, single.percent / 100, COLORS[STATE_COLORS[single.state]])
             text(f, x0, 0.338, 0.034, single.text, COLORS[STATE_COLORS[single.state]], RenderText.ALIGN_LEFT, false)
         else
-            text(f, 0.070, 0.185, 0.032, T("storageMonitor_bunker_ready", "READY"), COLORS.dim, RenderText.ALIGN_LEFT, true)
+            text(f, 0.070, 0.185, 0.032, T("storageMonitor_bunker_ready", "Ready"), COLORS.dim, RenderText.ALIGN_LEFT, true)
             text(f, 0.070, 0.310, 0.100, string.format("%d/%d", panel.ready, #panel.bunkers),
                 panel.ready > 0 and COLORS.ok or COLORS.warn, RenderText.ALIGN_LEFT, true)
             for i, b in ipairs(panel.bunkers) do
@@ -4860,11 +4878,12 @@ function StorageMonitor:drawBoardPanel(f, snapshot)
     end
     local s = StorageMonitor.boardSummary(panel)
     snapshot.heads = s.heads
-    -- the label shrinks to fit (long words in some languages) before it is shortened
+    -- the label shrinks to fit (long words in some languages) before it is shortened; it shrinks 2 % more than the
+    -- exact fit, so rounding doesn't leave it a hair too wide and cut by a letter
     local labelSize = 0.032
     local labelW = textWidth(f, labelSize, s.label, true)
     if labelW > 0.32 then
-        labelSize = math.max(0.019, labelSize * 0.32 / labelW)
+        labelSize = math.max(0.019, labelSize * 0.32 / labelW * 0.98)
     end
     text(f, 0.070, 0.185, labelSize, fitted("boardLabel", s.label, labelSize, 0.32, true), COLORS.dim, RenderText.ALIGN_LEFT, true)
     bigNumber(f, s.big, colorOf(s.bigColor), 0.110)
@@ -5988,8 +6007,9 @@ function StorageMonitor.openMode(monitor)
     for i, mode in ipairs(StorageMonitor.MODES) do
         table.insert(options, StorageMonitor.getText(mode.key, mode.fallback) .. mark(i == spec.mode))
     end
-    StorageMonitor.showOptions(StorageMonitor.getText("storageMonitor_modeTitle", "Screen shows"),
-        StorageMonitor.getText("storageMonitor_modeText", "The storage, or today's best prices for what is in it (pick \"All silos of my farm\" for a price board of the whole farm):"),
+    local question = StorageMonitor.getText("storageMonitor_modeText",
+        "The storage, today's best prices for what is in it, or how full it was over the last in-game day (pick \"All silos of my farm\" for the whole farm):")
+    StorageMonitor.showOptions(StorageMonitor.getText("storageMonitor_modeTitle", "Screen shows"), question,
         options,
         function(index)
             if StorageMonitor.MODES[index] ~= nil then

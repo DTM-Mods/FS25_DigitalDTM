@@ -11,7 +11,7 @@ What to enter in the GIANTS ModHub upload form for this mod. Each text box below
 | Title English | Better Digital Display |
 | Title German | Better Digital Display |
 | Title French | Better Digital Display |
-| Version | `1` `0` `0` `0` |
+| Version | `1` `4` `2` `3` |
 | Author | DTM Mods, Fennell |
 | Manufacturer | Lizard |
 | Category 1 | Placeable > Miscellaneous |

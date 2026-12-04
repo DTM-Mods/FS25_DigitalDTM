@@ -1,5 +1,16 @@
 # Patch notes
 
+## 1.4.2.3
+
+- Fixed: one of something is now written in the singular: "1 field ready, rain in 2 h" (was "1 fields ready"), and
+  on the All farms screen "1 field", "1 vehicle" and "1 animal". Languages without a plural, or that put the number
+  after a label, read as before.
+- Fixed: a long title at the top of a board (a long translation of "READY TO HARVEST", for example) shrinks to fit,
+  but was sometimes still cut short by one letter. It now fits whole.
+- A screen texture of a theme that fails to load is written to the log once, not again each time the theme is picked.
+- Texts: the unused text "Growing" is gone from the translation files, and the script's own English for the bunker
+  silo's "Ready" and the "Screen shows" dialog now matches the English text file.
+
 ## 1.4.2.2
 
 - Fixed: another farm's animal pen whose storage is open to everyone showed up in the screen's list as a silo.

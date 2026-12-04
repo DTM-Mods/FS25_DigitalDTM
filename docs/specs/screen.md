@@ -55,8 +55,8 @@ icons are copies of the model's hidden templates. Screen positions are in design
 ## Looks
 - **DISP-060** There are four themes: Night blue, Green, Amber terminal and Daylight, each with its screen texture
   `textures/screen_<night|field|amber|light>.dds` on every glass of the monitor and its own colors. A new monitor in
-  Night blue keeps the model's own texture; a texture that doesn't load is logged once on each glass when the theme
-  is put on, not every frame.
+  Night blue keeps the model's own texture; a texture that doesn't load is logged once for the whole game: not every
+  frame, not once more per glass, not again when its theme is picked again.
 - **DISP-061** On Daylight the percentages and the icons are in the text color (pale product colors don't read on a
   light screen).
 - **DISP-062** The five brightness levels multiply the glow by 0.4, 0.7, 1.0, 1.5 and 2.2: the glass's `lightControl`

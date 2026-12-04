@@ -161,7 +161,6 @@
         <text name="storageMonitor_readyCaps" text="PŘIPRAVENO KE SKLIZNI"/>
         <text name="storageMonitor_fieldsCount" text="Pole"/>
         <text name="storageMonitor_area" text="Plocha"/>
-        <text name="storageMonitor_growing" text="Roste"/>
         <text name="storageMonitor_toSow" text="K setí"/>
         <text name="storageMonitor_needWork" text="Potřebuje práci"/>
         <text name="storageMonitor_colField" text="POLE"/>
@@ -273,6 +272,7 @@
         <text name="storageMonitor_farms" text="Všechny farmy"/>
         <text name="storageMonitor_fieldMap" text="Mapa mých polí"/>
         <text name="storageMonitor_alertHarvestRain" text="Pole ke sklizni: %d, déšť za %d h"/>
+        <text name="storageMonitor_alertHarvestRainOne" text="Pole ke sklizni: %d, déšť za %d h"/>
         <text name="storageMonitor_rainingNow" text="Právě prší"/>
         <text name="storageMonitor_dryDay" text="Sucho den nebo déle"/>
         <text name="storageMonitor_dryFor" text="Sucho ještě %d h"/>
@@ -308,7 +308,12 @@
         <text name="storageMonitor_colReward" text="ODMĚNA"/>
         <text name="storageMonitor_noOpenContracts" text="Teď nejsou žádné dostupné zakázky"/>
         <text name="storageMonitor_myFarm" text="%s (vy)"/>
-        <text name="storageMonitor_farmParts" text="pole: %d (%s)  vozidla: %d  zvířata: %d"/>
+        <text name="storageMonitor_farmFields" text="pole: %d (%s)"/>
+        <text name="storageMonitor_farmFieldOne" text="pole: %d (%s)"/>
+        <text name="storageMonitor_farmVehicles" text="vozidla: %d"/>
+        <text name="storageMonitor_farmVehicleOne" text="vozidla: %d"/>
+        <text name="storageMonitor_farmAnimals" text="zvířata: %d"/>
+        <text name="storageMonitor_farmAnimalOne" text="zvířata: %d"/>
         <text name="storageMonitor_myPlace" text="MÉ POŘADÍ"/>
         <text name="storageMonitor_ofFarms" text="celkem farem: %d"/>
         <text name="storageMonitor_myBalance" text="Můj zůstatek"/>

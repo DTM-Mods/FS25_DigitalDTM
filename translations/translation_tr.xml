@@ -161,7 +161,6 @@
         <text name="storageMonitor_readyCaps" text="HASADA HAZIR"/>
         <text name="storageMonitor_fieldsCount" text="Tarlalar"/>
         <text name="storageMonitor_area" text="Alan"/>
-        <text name="storageMonitor_growing" text="Büyüyen"/>
         <text name="storageMonitor_toSow" text="Ekilecek"/>
         <text name="storageMonitor_needWork" text="İş gereken"/>
         <text name="storageMonitor_colField" text="TARLA"/>
@@ -273,6 +272,7 @@
         <text name="storageMonitor_farms" text="Tüm çiftlikler"/>
         <text name="storageMonitor_fieldMap" text="Tarlalarımın haritası"/>
         <text name="storageMonitor_alertHarvestRain" text="%d tarla hazır, %d sa sonra yağmur"/>
+        <text name="storageMonitor_alertHarvestRainOne" text="%d tarla hazır, %d sa sonra yağmur"/>
         <text name="storageMonitor_rainingNow" text="Şu an yağmur yağıyor"/>
         <text name="storageMonitor_dryDay" text="Bir gün ya da daha uzun kuru"/>
         <text name="storageMonitor_dryFor" text="%d sa kuru"/>
@@ -308,7 +308,12 @@
         <text name="storageMonitor_colReward" text="ÖDÜL"/>
         <text name="storageMonitor_noOpenContracts" text="Şu an alınabilecek sözleşme yok"/>
         <text name="storageMonitor_myFarm" text="%s (sen)"/>
-        <text name="storageMonitor_farmParts" text="%d tarla (%s)  %d araç  %d hayvan"/>
+        <text name="storageMonitor_farmFields" text="%d tarla (%s)"/>
+        <text name="storageMonitor_farmFieldOne" text="%d tarla (%s)"/>
+        <text name="storageMonitor_farmVehicles" text="%d araç"/>
+        <text name="storageMonitor_farmVehicleOne" text="%d araç"/>
+        <text name="storageMonitor_farmAnimals" text="%d hayvan"/>
+        <text name="storageMonitor_farmAnimalOne" text="%d hayvan"/>
         <text name="storageMonitor_myPlace" text="SIRAM"/>
         <text name="storageMonitor_ofFarms" text="%d çiftlik içinde"/>
         <text name="storageMonitor_myBalance" text="Bakiyem"/>

@@ -161,7 +161,6 @@
         <text name="storageMonitor_readyCaps" text="収穫可能"/>
         <text name="storageMonitor_fieldsCount" text="畑"/>
         <text name="storageMonitor_area" text="面積"/>
-        <text name="storageMonitor_growing" text="生育中"/>
         <text name="storageMonitor_toSow" text="種まき待ち"/>
         <text name="storageMonitor_needWork" text="作業が必要"/>
         <text name="storageMonitor_colField" text="畑"/>
@@ -273,6 +272,7 @@
         <text name="storageMonitor_farms" text="全農場"/>
         <text name="storageMonitor_fieldMap" text="自分の畑の地図"/>
         <text name="storageMonitor_alertHarvestRain" text="%d 枚の畑が収穫可能、%d 時間後に雨"/>
+        <text name="storageMonitor_alertHarvestRainOne" text="%d 枚の畑が収穫可能、%d 時間後に雨"/>
         <text name="storageMonitor_rainingNow" text="雨が降っています"/>
         <text name="storageMonitor_dryDay" text="1日以上雨なし"/>
         <text name="storageMonitor_dryFor" text="%d 時間雨なし"/>
@@ -308,7 +308,12 @@
         <text name="storageMonitor_colReward" text="報酬"/>
         <text name="storageMonitor_noOpenContracts" text="現在受注できる契約はありません"/>
         <text name="storageMonitor_myFarm" text="%s（自分）"/>
-        <text name="storageMonitor_farmParts" text="畑 %d（%s）  車両 %d  動物 %d"/>
+        <text name="storageMonitor_farmFields" text="畑 %d（%s）"/>
+        <text name="storageMonitor_farmFieldOne" text="畑 %d（%s）"/>
+        <text name="storageMonitor_farmVehicles" text="車両 %d"/>
+        <text name="storageMonitor_farmVehicleOne" text="車両 %d"/>
+        <text name="storageMonitor_farmAnimals" text="動物 %d"/>
+        <text name="storageMonitor_farmAnimalOne" text="動物 %d"/>
         <text name="storageMonitor_myPlace" text="自分の順位"/>
         <text name="storageMonitor_ofFarms" text="全 %d 農場中"/>
         <text name="storageMonitor_myBalance" text="自分の残高"/>

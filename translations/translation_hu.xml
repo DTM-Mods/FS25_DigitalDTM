@@ -161,7 +161,6 @@
         <text name="storageMonitor_readyCaps" text="ARATHATÓ"/>
         <text name="storageMonitor_fieldsCount" text="Földek"/>
         <text name="storageMonitor_area" text="Terület"/>
-        <text name="storageMonitor_growing" text="Növekszik"/>
         <text name="storageMonitor_toSow" text="Vetésre vár"/>
         <text name="storageMonitor_needWork" text="Munka kell"/>
         <text name="storageMonitor_colField" text="FÖLD"/>
@@ -273,6 +272,7 @@
         <text name="storageMonitor_farms" text="Összes farm"/>
         <text name="storageMonitor_fieldMap" text="Földjeim térképe"/>
         <text name="storageMonitor_alertHarvestRain" text="%d föld aratható, %d ó múlva eső"/>
+        <text name="storageMonitor_alertHarvestRainOne" text="%d föld aratható, %d ó múlva eső"/>
         <text name="storageMonitor_rainingNow" text="Most esik"/>
         <text name="storageMonitor_dryDay" text="Egy napig vagy tovább száraz"/>
         <text name="storageMonitor_dryFor" text="Még %d ó száraz"/>
@@ -308,7 +308,12 @@
         <text name="storageMonitor_colReward" text="JUTALOM"/>
         <text name="storageMonitor_noOpenContracts" text="Most nincs elérhető szerződés"/>
         <text name="storageMonitor_myFarm" text="%s (te)"/>
-        <text name="storageMonitor_farmParts" text="%d föld (%s)  %d jármű  %d állat"/>
+        <text name="storageMonitor_farmFields" text="%d föld (%s)"/>
+        <text name="storageMonitor_farmFieldOne" text="%d föld (%s)"/>
+        <text name="storageMonitor_farmVehicles" text="%d jármű"/>
+        <text name="storageMonitor_farmVehicleOne" text="%d jármű"/>
+        <text name="storageMonitor_farmAnimals" text="%d állat"/>
+        <text name="storageMonitor_farmAnimalOne" text="%d állat"/>
         <text name="storageMonitor_myPlace" text="HELYEZÉSEM"/>
         <text name="storageMonitor_ofFarms" text="%d farmból"/>
         <text name="storageMonitor_myBalance" text="Egyenlegem"/>

@@ -237,7 +237,7 @@ def test_texts():
     g = lua.globals()
     check((g.a, g.b, g.c) == ("TRANSLATED", "fallback", "unknown"), "MOD-022 getText order: %s" % [g.a, g.b, g.c])
 
-    # MOD-022 the script's English equals translation_en.xml, but for two texts
+    # MOD-022 the script's English equals translation_en.xml
     src = read("scripts/StorageMonitor.lua")
     en = en_texts()
     q = r'"((?:[^"\\]|\\.)*)"'
@@ -251,9 +251,27 @@ def test_texts():
     for state, text_ in (("filling", "Filling"), ("fermenting", "Fermenting"), ("ready", "Ready")):
         pairs.add(("storageMonitor_bunker_" + state, text_))
     differ = sorted({k for k, v in pairs if en.get(k) != v.replace('\\"', '"')})
-    check(differ == ["storageMonitor_bunker_ready", "storageMonitor_modeText"],
-          "MOD-022 the script's English differs from translation_en.xml only for two texts: %s" % differ)
+    check(differ == [], "MOD-022 the script's English equals translation_en.xml for every text: %s differ" % differ)
     check(len(pairs) > 300, "MOD-022 the comparison saw the script's texts (%d)" % len(pairs))
+
+
+def test_texts_used():
+    # MOD-023 every text of the translation files is used somewhere
+    keys = set(en_texts())
+    used = set()
+    sources = [read(os.path.join("scripts", n)) for n in os.listdir(os.path.join(ROOT, "scripts")) if n.endswith(".lua")]
+    sources += [read(os.path.join("placeables", n)) for n in os.listdir(os.path.join(ROOT, "placeables")) if n.endswith(".xml")]
+    sources.append(read("modDesc.xml"))
+    for src in sources:
+        used |= {k for k in keys if re.search(r'["$_]' + re.escape(k) + r'["<\s]', src) or ('"%s"' % k) in src}
+    # the texts built from a state, and an action's input_ text
+    lua = R.new_runtime()
+    for table_, prefix in (("LINE_TEXTS", "storageMonitor_line_"), ("BUNKER_TEXTS", "storageMonitor_bunker_")):
+        used |= {prefix + s for s in lua.eval("StorageMonitor.%s" % table_).keys()}
+    used |= {"input_" + a.get("name") for a in mod_desc().findall("actions/action")}
+    unused = sorted(keys - used)
+    check(unused == [], "MOD-023 every text of the translation files is used: %s unused" % unused)
+    check(len(keys & used) > 300, "MOD-023 the check saw the texts (%d)" % len(keys & used))
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -378,5 +396,6 @@ def run():
     test_loading()
     test_lua51_only()
     test_texts()
+    test_texts_used()
     test_models()
     test_readme_table()

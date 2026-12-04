@@ -161,7 +161,6 @@
         <text name="storageMonitor_readyCaps" text="KORJUUVALMIIT"/>
         <text name="storageMonitor_fieldsCount" text="Pellot"/>
         <text name="storageMonitor_area" text="Pinta-ala"/>
-        <text name="storageMonitor_growing" text="Kasvamassa"/>
         <text name="storageMonitor_toSow" text="Kylvettävä"/>
         <text name="storageMonitor_needWork" text="Vaatii työtä"/>
         <text name="storageMonitor_colField" text="PELTO"/>
@@ -273,6 +272,7 @@
         <text name="storageMonitor_farms" text="Kaikki tilat"/>
         <text name="storageMonitor_fieldMap" text="Peltojeni kartta"/>
         <text name="storageMonitor_alertHarvestRain" text="%d peltoa valmiina, sadetta %d h päästä"/>
+        <text name="storageMonitor_alertHarvestRainOne" text="%d pelto valmiina, sadetta %d h päästä"/>
         <text name="storageMonitor_rainingNow" text="Sataa nyt"/>
         <text name="storageMonitor_dryDay" text="Kuivaa vähintään vuorokauden"/>
         <text name="storageMonitor_dryFor" text="Kuivaa %d h"/>
@@ -308,7 +308,12 @@
         <text name="storageMonitor_colReward" text="PALKKIO"/>
         <text name="storageMonitor_noOpenContracts" text="Ei avoimia sopimuksia juuri nyt"/>
         <text name="storageMonitor_myFarm" text="%s (sinä)"/>
-        <text name="storageMonitor_farmParts" text="%d peltoa (%s)  %d ajoneuvoa  %d eläintä"/>
+        <text name="storageMonitor_farmFields" text="%d peltoa (%s)"/>
+        <text name="storageMonitor_farmFieldOne" text="%d pelto (%s)"/>
+        <text name="storageMonitor_farmVehicles" text="%d ajoneuvoa"/>
+        <text name="storageMonitor_farmVehicleOne" text="%d ajoneuvo"/>
+        <text name="storageMonitor_farmAnimals" text="%d eläintä"/>
+        <text name="storageMonitor_farmAnimalOne" text="%d eläin"/>
         <text name="storageMonitor_myPlace" text="SIJOITUKSENI"/>
         <text name="storageMonitor_ofFarms" text="/ %d tilaa"/>
         <text name="storageMonitor_myBalance" text="Saldoni"/>

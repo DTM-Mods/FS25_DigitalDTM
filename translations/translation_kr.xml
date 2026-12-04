@@ -161,7 +161,6 @@
         <text name="storageMonitor_readyCaps" text="수확 가능"/>
         <text name="storageMonitor_fieldsCount" text="밭"/>
         <text name="storageMonitor_area" text="면적"/>
-        <text name="storageMonitor_growing" text="자라는 중"/>
         <text name="storageMonitor_toSow" text="파종 필요"/>
         <text name="storageMonitor_needWork" text="작업 필요"/>
         <text name="storageMonitor_colField" text="밭"/>
@@ -273,6 +272,7 @@
         <text name="storageMonitor_farms" text="모든 농장"/>
         <text name="storageMonitor_fieldMap" text="내 밭 지도"/>
         <text name="storageMonitor_alertHarvestRain" text="밭 %d곳 수확 가능, %d시간 후 비"/>
+        <text name="storageMonitor_alertHarvestRainOne" text="밭 %d곳 수확 가능, %d시간 후 비"/>
         <text name="storageMonitor_rainingNow" text="비 오는 중"/>
         <text name="storageMonitor_dryDay" text="하루 이상 비 없음"/>
         <text name="storageMonitor_dryFor" text="%d시간 동안 비 없음"/>
@@ -308,7 +308,12 @@
         <text name="storageMonitor_colReward" text="보상"/>
         <text name="storageMonitor_noOpenContracts" text="지금 받을 수 있는 계약이 없습니다"/>
         <text name="storageMonitor_myFarm" text="%s (나)"/>
-        <text name="storageMonitor_farmParts" text="밭 %d개 (%s)  차량 %d대  동물 %d마리"/>
+        <text name="storageMonitor_farmFields" text="밭 %d개 (%s)"/>
+        <text name="storageMonitor_farmFieldOne" text="밭 %d개 (%s)"/>
+        <text name="storageMonitor_farmVehicles" text="차량 %d대"/>
+        <text name="storageMonitor_farmVehicleOne" text="차량 %d대"/>
+        <text name="storageMonitor_farmAnimals" text="동물 %d마리"/>
+        <text name="storageMonitor_farmAnimalOne" text="동물 %d마리"/>
         <text name="storageMonitor_myPlace" text="내 순위"/>
         <text name="storageMonitor_ofFarms" text="농장 %d곳 중"/>
         <text name="storageMonitor_myBalance" text="내 잔액"/>
