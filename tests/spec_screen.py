@@ -2231,7 +2231,10 @@ def test_more_entries():
         end
         hidden1 = placeable("Hidden Building", 7, 7)
         hidden2 = placeable("Other Building", 8, 8)
-        for _, p in ipairs({theirShed, theirPen, hidden1, hidden2}) do table.insert(g_currentMission.placeableSystem.placeables, p) end
+        -- another farm's pen whose storage is open to everyone
+        openPen = placeable("Their Open Pen", 3, 2, 2)
+        openPen.spec_husbandry = {storage = makeStorage({[100] = 10}, 1000, {}, 3, 2, 0)}
+        for _, p in ipairs({theirShed, theirPen, openPen, hidden1, hidden2}) do table.insert(g_currentMission.placeableSystem.placeables, p) end
         local pp1, pp2 = point(hidden1, "Point Name"), point(hidden2, nil)
         g_currentMission.productionChainManager = {getProductionPointsForFarmId = function() return {pp1, pp2} end}
         m = newMonitor(false)
@@ -2241,6 +2244,7 @@ def test_more_entries():
     """)
     names = lua.eval("list").split("|")
     check("Their Shed" not in names and "Their Pen" not in names, "STORE-002 another farm's shed and pen are no entries: %s" % names)
+    check("Their Open Pen" not in names, "STORE-002 another farm's pen is no entry, also when its storage is open to everyone: %s" % names)
     check("Point Name" in names and "Other Building" in names and lua.eval("kind") == "production",
           "STORE-021 a listed production the walk did not find: its own entry, named after its point, else its building")
     roles = lua.eval("roles")

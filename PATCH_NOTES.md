@@ -1,5 +1,12 @@
 # Patch notes
 
+## 1.4.2.2
+
+- Fixed: another farm's animal pen whose storage is open to everyone showed up in the screen's list as a silo.
+  Animal pens are only listed for the farm that owns them.
+- Fixed: a screen that belongs to no farm (owned by the spectators) shows your own farm, but never sent its alerts
+  as game messages, even with "On the screen and as a message". It now does, like a screen of your own farm.
+
 ## 1.4.2.1
 
 - Bigger screens: the size setting now goes up to 12 m wide (7.2, 8.4, 9.6 and 12 m are new). The Kiosk

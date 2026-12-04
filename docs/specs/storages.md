@@ -7,8 +7,8 @@ a monitor looks as the farm that owns it (see FARM-020).
   extension, an animal pen, a production, a bunker silo, a bale or pallet shed and a manure heap. It is named after
   the building ("Storage" when the building has no name). The monitor itself is never an entry.
 - **STORE-002** Only storages the farm may see are taken: owned by the farm, by nobody, or open to everyone
-  (`AccessHandler.EVERYONE`); another farm's storage is left out. Bunker silos, sheds, animal pens and their food
-  count only when the farm owns the building.
+  (`AccessHandler.EVERYONE`); another farm's storage is left out. Bunker silos, sheds, animal pens (a pen's own
+  storage too, even when it is open to everyone) and their food count only when the farm owns the building.
 - **STORE-003** The distance is measured on the ground (x and z) from the monitor to the building or to the nearest
   of its storages. Only entries within the model's search radius (40 m) are offered, nearest first; entries less
   than 1 cm apart are sorted by name.

@@ -1621,14 +1621,15 @@ function StorageMonitor:collectStorageCandidates()
             if p.spec_siloExtension ~= nil then
                 take(p.spec_siloExtension.storage)
             end
-            if p.spec_husbandry ~= nil then
+            local ownFarm = p.getOwnerFarmId ~= nil and p:getOwnerFarmId() == farmId
+            -- an animal pen counts only when the farm owns it, even when its storage is open to everyone
+            if p.spec_husbandry ~= nil and ownFarm then
                 take(p.spec_husbandry.storage)
             end
             local pp = p.spec_productionPoint ~= nil and p.spec_productionPoint.productionPoint or nil
             if pp ~= nil then
                 take(pp.storage)
             end
-            local ownFarm = p.getOwnerFarmId ~= nil and p:getOwnerFarmId() == farmId
             local food = p.spec_husbandryFood
             local hasFood = food ~= nil and type(food.fillLevels) == "table" and ownFarm
             local isHusbandry = (p.spec_husbandryAnimals ~= nil or p.spec_husbandry ~= nil) and ownFarm
@@ -3579,8 +3580,9 @@ function StorageMonitor.computeAlerts(target, snapshot, opts)
 end
 
 -- a game message for each alert that is new since the last read of that screen (a slideshow keeps one list
--- per screen; a screen read for the first time announces nothing), on the monitor's own farm only, at most
--- once per storage and alert every ALERT_REPEAT (several monitors at one storage give one message)
+-- per screen; a screen read for the first time announces nothing), on the monitor's own farm only (a monitor
+-- without an owner or of the spectators shows the player's own farm), at most once per storage and alert every
+-- ALERT_REPEAT (several monitors at one storage give one message)
 function StorageMonitor.announceAlerts(monitor, target, alerts)
     local spec = monitor.spec_storageMonitor
     if spec.alertKnownBy == nil then
@@ -3596,7 +3598,7 @@ function StorageMonitor.announceAlerts(monitor, target, alerts)
     if known == nil or spec.alerts < 3 or g_currentMission == nil or g_currentMission.addIngameNotification == nil then
         return
     end
-    local owner = call(monitor, "getOwnerFarmId")
+    local owner = StorageMonitor.monitorFarmId(monitor)
     if owner ~= nil and owner ~= realPlayerFarmId() then
         return
     end

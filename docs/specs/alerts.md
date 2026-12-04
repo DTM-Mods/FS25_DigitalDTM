@@ -29,6 +29,7 @@ own alerts are in their areas (FIELD-022, WX-031, FLEET-021, PEN-011, PROD-002, 
 - **ALERT-020** With "On the screen and as a message" each alert that is new since the last reading of that screen
   becomes a critical game message "<title>: <alert>" (the price alert: its text alone); what is already there at a
   screen's first reading is not announced.
-- **ALERT-021** Only a monitor of the player's own farm gives messages; a monitor of another farm never does.
+- **ALERT-021** Only a monitor of the player's own farm gives messages; a monitor of another farm never does. A
+  monitor without an owner or owned by the spectators shows the player's own farm (FARM-020) and gives messages too.
 - **ALERT-022** The same alert at the same screen is announced at most once every 10 minutes, also from several
   monitors; a price alert once for all monitors.

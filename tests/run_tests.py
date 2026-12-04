@@ -1055,6 +1055,18 @@ def test_alerts(lua):
     check(g.m2Alert is not None and g.m2Alert.text == "Nearly full: 99%" and len(g.notes) == 1,
           "ALERT-021 another farm's monitor has a new alert (%s) but gives no message (%d)"
           % (g.m2Alert and g.m2Alert.text, len(g.notes)))
+    # a monitor of the spectators (farm 0) shows the player's own farm: its new alert is announced
+    lua.execute("""
+        m3 = newMonitor(false)
+        function m3:getOwnerFarmId() return 0 end
+        set(m3, "alerts", 3)
+        m3:rescanStorageMonitor()
+        sNear.fillLevels[100] = 100000 StorageMonitor.refreshStorageMonitorData(m3)
+        sNear.fillLevels[100] = 990000 StorageMonitor.announced = {} StorageMonitor.refreshStorageMonitorData(m3)
+    """)
+    check(len(g.notes) == 2 and g.notes[2].text == "Multifruit Silo: Nearly full: 99%",
+          "ALERT-021 a monitor of the spectators shows the player's farm and gives the message: %s"
+          % [g.notes[i].text for i in range(1, len(g.notes) + 1)])
 
 
 KINDS2 = r"""
